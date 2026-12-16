@@ -9,11 +9,12 @@ import statistics
 import sys
 from pathlib import Path
 
-ORDER = ['S1', 'S1*', 'S2', 'L0', 'L1', 'L2', 'R1', 'R2']
+ORDER = ['S1', 'S1*', 'S2', 'Ssw', 'L0', 'L1', 'L2', 'L2sw', 'R1', 'R2']
 NAMES = {
     'S1': 'S1 Symfony, raw SQL (his)', 'S1*': 'S1* Symfony, raw SQL (his), best workers',
     'S2': 'S2 Symfony, Doctrine ORM', 'L0': 'L0 Laravel, Eloquent (his)', 'L1': 'L1 Laravel tuned, Eloquent',
     'L2': 'L2 Laravel tuned, raw SQL', 'R1': 'R1 Laravel Rust, ORM (his)', 'R2': 'R2 Laravel Rust, raw SQL',
+    'Ssw': 'Ssw Symfony on Swoole, raw SQL (his)', 'L2sw': 'L2sw Laravel on Octane Swoole, raw SQL',
 }
 rounds = [Path(p) for p in sys.argv[1:]]
 RN = [r.name.replace('round-', 'R') for r in rounds]

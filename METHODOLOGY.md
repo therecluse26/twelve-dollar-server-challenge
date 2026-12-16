@@ -218,6 +218,29 @@ $10 for the whole benchmark, pilots included). If it doesn't, the 3 rounds and t
 - The L1/L2 preload list is broader than S1's (all request-path packages vs the container's classes), because Laravel
   writes no list.
 
+## Swoole batch (added 2026-12-16, before it ran)
+
+Added while the 3 scored rounds ran, after a question about the PHP server: in `php-symfony-swoole-gnugat`'s results,
+Symfony on Swoole serves more users than on FrankenPHP, and the scored matrix tests Laravel only on FrankenPHP. This
+section is committed before the batch runs. The main rounds' plan above is unchanged.
+
+- **Entries** (`bench/entries-swoole.conf`):
+  - L2: `php-laravel-rawsql-therecluse26`, as in the main rounds, at its shipped 2 workers. The anchor.
+  - Ssw: `php-symfony-swoole-gnugat`, unmodified.
+  - L2sw: `php-laravel-rawsql-swoole-therecluse26`, L2 with only its server changed: Octane on Swoole, with Ssw's
+    `install.sh` byte for byte (PHP 8.5 from the PPA, Swoole 6.3.1) and Ssw's Swoole settings (base mode, 1 worker,
+    no task workers, coroutines off, a 4,096 backlog, no worker restarts). It passes `test/test.sh` 42/42.
+- **What it shows**: L2 → L2sw, what the server is worth for Laravel; Ssw → L2sw, the framework on the same server
+  with the same SQL. Both comparisons are within the batch, on the same pairs. Across batches, only the anchor L2
+  ties the batch to the main rounds.
+- **Plan**: the main rounds' plan, without the worker sweep (L2 runs at 2 workers, the Swoole entries at 1): tests,
+  audit, saturation, fixed rate, score. 3 rounds in parallel, one pair each, on the same instance types.
+  `run-all.sh` with `ENTRIES=entries-swoole.conf BATCH=swoole`. Results in `results/swoole/round-N/`.
+- **Budget**: about 2.7 hours a round, so 3 × 2.7 h × $0.435 ≈ $3.50, capped at $4 (`CAP_USD=4`). The user raised
+  the total budget slightly for it, to about $12.
+- **The audit** reads Ssw's and L2sw's PHP settings with PHP's built-in server (`php -S`) and the entry's ini folder,
+  since they don't run on FrankenPHP.
+
 ## Pilots (before the scored rounds, not scored)
 
 Three pilot runs (shorter durations, S1, L1 and R2 measured; every entry tested and audited) tested the harness on

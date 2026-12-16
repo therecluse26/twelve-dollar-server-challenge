@@ -31,6 +31,8 @@ ids() { awk '!/^#/ && NF { print $1 }' "$REPO/bench/entries.conf"; }
 # PHP entries install FrankenPHP, its PHP shim and Composer to the same paths: each entry's set is saved after its
 # install.sh and restored before each of its builds and runs.
 PHP_TOOLCHAIN=(usr/local/bin/frankenphp usr/local/bin/frankenphp-php usr/local/lib/frankenphp-php usr/local/bin/composer)
+# Swoole entries use the PPA's PHP, installed system-wide by the same install.sh: only their Composer is saved
+toolchain_paths() { case "$KIND" in rust) ;; *-swoole) echo usr/local/bin/composer ;; *) echo "${PHP_TOOLCHAIN[@]}" ;; esac; }
 restore_toolchain() { [ "$KIND" = rust ] || tar -C / -xf "$TOOLCHAINS/$1.tar"; }
 
 cpu_busy_pct() { # cpu_busy_pct <seconds>: the whole box's CPU use over that time
@@ -119,7 +121,7 @@ setup() {
       log "setup: $id install.sh failed (try $try)"; sleep 20
     done
     $ok || { tail -30 "/srv/bench/install-$id.log"; exit 1; }
-    [ "$KIND" = rust ] || tar -C / -cf "$TOOLCHAINS/$id.tar" "${PHP_TOOLCHAIN[@]}"
+    [ "$KIND" = rust ] || tar -C / -cf "$TOOLCHAINS/$id.tar" $(toolchain_paths)
   done
   for id in $(ids); do
     entry "$id"
@@ -165,7 +167,7 @@ case "${1:-}" in
                     for k in instance-id instance-type ami-id placement/availability-zone; do \
                       echo "$k=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/$k)"; done)" \
       --arg tools "$(for id in $(ids); do entry "$id"; restore_toolchain "$id"; \
-                      case $KIND in rust) echo "$id: $(rustc --version)";; *) echo "$id: $(frankenphp version) sha256=$(sha256sum /usr/local/bin/frankenphp | cut -c1-64)";; esac; done)" \
+                      case $KIND in rust) echo "$id: $(rustc --version)";; *-swoole) echo "$id: PHP $(php -r 'echo PHP_VERSION;'), Swoole $(php -r 'echo phpversion("swoole");')";; *) echo "$id: $(frankenphp version) sha256=$(sha256sum /usr/local/bin/frankenphp | cut -c1-64)";; esac; done)" \
       '{lscpu:$lscpu, uname:$uname, os:$os, nproc:$nproc, mem_bytes:$mem, imds:$imds, toolchains:$tools}' ;;
   *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

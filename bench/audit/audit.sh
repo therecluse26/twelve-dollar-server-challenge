@@ -8,6 +8,8 @@
 # untouched. Rust entries run unmodified, traced with bpftrace uprobes on SQLite's C API.
 set -euo pipefail
 ID="$1"; SRC="$2"; KIND="$3"; OUT="$4"
+# FW: the framework, for the SQL log overlay. PHP: FrankenPHP's PHP, or the PPA's for the Swoole entries
+FW="${KIND%-swoole}"; PHP=frankenphp-php; [[ "$KIND" == *-swoole ]] && PHP=php
 HERE="$(cd "$(dirname "$0")" && pwd)"; SERVER="$HERE/../aws/server.sh"
 mkdir -p "$OUT"
 LOG="$OUT/$ID.sql.log"; : > "$LOG"; chmod 666 "$LOG"
@@ -16,23 +18,23 @@ COPY=/srv/bench/audit/$ID
 composer_dump() { # same autoloader mode as the entry's build.sh
   local mode=--optimize
   grep -q 'classmap-authoritative' "$COPY/build.sh" && mode=--classmap-authoritative
-  runuser -u bench -- bash -lc "cd '$COPY' && frankenphp-php /usr/local/bin/composer dump-autoload --no-dev $mode -q"
+  runuser -u bench -- bash -lc "cd '$COPY' && $PHP /usr/local/bin/composer dump-autoload --no-dev $mode -q"
 }
 
-case "$KIND" in
+case "$FW" in
   symfony|laravel)
     rm -rf "$COPY"; mkdir -p /srv/bench/audit; cp -a "$SRC" "$COPY"; chown -R bench:bench "$COPY"
-    if [ "$KIND" = symfony ]; then
+    if [ "$FW" = symfony ]; then
       sed "s#__AUDIT_LOG__#$LOG#" "$HERE/AuditSqlLogMiddleware.php" > "$COPY/src/AuditSqlLogMiddleware.php"
       chown bench:bench "$COPY/src/AuditSqlLogMiddleware.php"
       composer_dump
-      runuser -u bench -- bash -lc "cd '$COPY' && rm -rf var/cache && APP_ENV=prod APP_DEBUG=0 SQLITE_PATH=/nonexistent/feed.db frankenphp-php bin/console cache:warmup -q"
+      runuser -u bench -- bash -lc "cd '$COPY' && rm -rf var/cache && APP_ENV=prod APP_DEBUG=0 SQLITE_PATH=/nonexistent/feed.db $PHP bin/console cache:warmup -q"
     else
       sed "s#__AUDIT_LOG__#$LOG#" "$HERE/AuditSqlLogProvider.php" > "$COPY/app/Providers/AuditSqlLogProvider.php"
       sed -i 's#^];#    App\\Providers\\AuditSqlLogProvider::class,\n];#' "$COPY/bootstrap/providers.php"
       chown -R bench:bench "$COPY"
       composer_dump
-      runuser -u bench -- bash -lc "cd '$COPY' && rm -f bootstrap/cache/*.php && frankenphp-php artisan package:discover -q && frankenphp-php artisan route:cache -q && frankenphp-php artisan event:cache -q"
+      runuser -u bench -- bash -lc "cd '$COPY' && rm -f bootstrap/cache/*.php && $PHP artisan package:discover -q && $PHP artisan route:cache -q && $PHP artisan event:cache -q"
     fi
     DIR="$COPY" ;;
   rust) DIR="$SRC" ;;
@@ -90,20 +92,22 @@ PID="$(systemctl show -p MainPID --value bench-entry)"
 [ -n "$BPF_PID" ] && { kill -INT "$BPF_PID" 2>/dev/null || true; wait "$BPF_PID" 2>/dev/null || true; }
 bash "$SERVER" stop "$OUT/$ID.server.log"
 
-case "$KIND" in
+case "$FW" in
   symfony|laravel)
     # The php.ini in effect: the same binary and SAPI (FrankenPHP), with the entry's PHP_INI_SCAN_DIR and APP_DIR
     # (so its preload runs too), serving bench/audit/phpinfo.php
     mkdir -p /srv/bench/phpinfo && cp "$HERE/phpinfo.php" /srv/bench/phpinfo/index.php && chmod -R a+rX /srv/bench/phpinfo
     runuser -u bench -- env APP_DIR="$SRC" PHP_INI_SCAN_DIR=":$SRC/php.d" SQLITE_PATH=/srv/bench/seed/feed.db \
-      APP_ENV=prod HOME=/home/bench frankenphp php-server --root /srv/bench/phpinfo --listen 127.0.0.1:9999 \
+      APP_ENV=prod HOME=/home/bench $( [ "$PHP" = php ] && echo "php -S 127.0.0.1:9999 -t /srv/bench/phpinfo" \
+        || echo "frankenphp php-server --root /srv/bench/phpinfo --listen 127.0.0.1:9999") \
       > "$OUT/$ID.phpinfo-server.log" 2>&1 &
     INFO_PID=$!
     for _ in $(seq 40); do curl -sf -o "$OUT/$ID.php.json" http://127.0.0.1:9999/ && break; sleep 0.5; done
     curl -sf -o "$OUT/$ID.phpinfo.html" "http://127.0.0.1:9999/?html=1" || true
-    kill "$INFO_PID" 2>/dev/null || true; pkill -u bench -f 'php-server' 2>/dev/null || true
+    kill "$INFO_PID" 2>/dev/null || true; pkill -u bench -f 'php-server|php -S 127.0.0.1:9999' 2>/dev/null || true
     [ -f "$SRC/composer.lock" ] && jq '[.packages[] | {name, version}]' "$SRC/composer.lock" > "$OUT/$ID.packages.json"
-    frankenphp version > "$OUT/$ID.versions.txt" ;;
+    if [ "$PHP" = php ]; then { php -v; php --ri swoole | head -8; } > "$OUT/$ID.versions.txt"
+    else frankenphp version > "$OUT/$ID.versions.txt"; fi ;;
   rust)
     python3 "$HERE/bpf2sql.py" < "$LOG" > "$OUT/$ID.sql.txt"
     {

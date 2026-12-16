@@ -15,6 +15,10 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 REGION="${REGION:-us-east-1}" AZS="${AZS:-us-east-1a us-east-1b us-east-1d us-east-1c us-east-1f}" SERVER_TYPE="${SERVER_TYPE:-c7i.large}"
 K6_TYPE="${K6_TYPE:-m6a.2xlarge}" SERVER_MARKET="${SERVER_MARKET:-on-demand}" K6_MARKET="${K6_MARKET:-on-demand}" MAX_HOURS="${MAX_HOURS:-10}" CAP_USD="${CAP_USD:-10}"
 PILOT="${PILOT:-0}" ROUNDS="${ROUNDS:-3}" FIRST_ROUND="${FIRST_ROUND:-1}"
+# ENTRIES: the entry list under bench/ (sent to the instances as bench/entries.conf). BATCH: results go to
+# results/<BATCH>/round-N instead of results/round-N.
+ENTRIES="${ENTRIES:-entries.conf}" BATCH="${BATCH:-}"
+RESDIR="$ROOT/results${BATCH:+/$BATCH}"
 K6_VERSION=2.4.0 K6_SHA256=5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87
 [ "$PILOT" = 1 ] && ROUNDS=1
 RUN_ID="bench-$(date -u +%Y%m%d-%H%M%S)"
@@ -48,10 +52,11 @@ trap cleanup EXIT
 # ------------------------------------------------------------------ what runs
 COMMIT="$(git rev-parse HEAD)"; DIRTY="$(git status --porcelain | grep -qv '^??' && echo dirty || echo clean)"
 [ "$PILOT" = 1 ] || [ "$DIRTY" = clean ] || { echo "scored runs need a clean, committed tree (METHODOLOGY.md)"; exit 1; }
-ENTRY_DIRS=($(awk '!/^#/ && NF { print "submissions/" $2 }' bench/entries.conf))
+ENTRY_DIRS=($(awk '!/^#/ && NF { print "submissions/" $2 }' "bench/$ENTRIES"))
 git ls-files --cached --others --exclude-standard -z -- bench seed test schema.sql SPEC.md README.md METHODOLOGY.md "${ENTRY_DIRS[@]}" \
-  | tar --null -T - -czf "$WORK/repo.tgz"
-log "run $RUN_ID: commit $COMMIT ($DIRTY), rounds $FIRST_ROUND..$((FIRST_ROUND + ROUNDS - 1)), pilot=$PILOT, server $SERVER_MARKET, k6 $K6_MARKET"
+  | { if [ "$ENTRIES" = entries.conf ]; then cat; else grep -zv '^bench/entries\.conf$'; fi; } \
+  | tar --null -T - --transform "s#^bench/${ENTRIES//./\\.}\$#bench/entries.conf#" -czf "$WORK/repo.tgz"
+log "run $RUN_ID: commit $COMMIT ($DIRTY), rounds $FIRST_ROUND..$((FIRST_ROUND + ROUNDS - 1)), pilot=$PILOT, entries $ENTRIES, batch ${BATCH:-main}, server $SERVER_MARKET, k6 $K6_MARKET"
 
 # ------------------------------------------------------------------ network, key, AMI
 MYIP="$(curl -fsS --retry 5 --retry-all-errors https://checkip.amazonaws.com)"
@@ -156,7 +161,7 @@ done
 # ------------------------------------------------------------------ wait, copy results, watch cost and spot
 fetch() { # fetch <round>
   local r="$1" sip spriv kip kips dst; read -r sip spriv kip kips < "$WORK/round-$r.hosts"
-  dst="$ROOT/results/round-$r"; [ "$PILOT" = 1 ] && dst="$ROOT/results/pilot"; mkdir -p "$dst"
+  dst="$RESDIR/round-$r"; [ "$PILOT" = 1 ] && dst="$RESDIR/pilot"; mkdir -p "$dst"
   rsync -a -e "ssh ${SSH_OPTS[*]}" "ubuntu@$kip:/srv/bench/results/$(basename "$dst")/" "$dst/" 2>/dev/null || true
   rsync -a -e "ssh ${SSH_OPTS[*]}" "ubuntu@$kip:/srv/bench/orchestrate-$r.log" "$dst/orchestrate.log" 2>/dev/null || true
   cp "$WORK/round-$r.instances.json" "$dst/instances.json"
@@ -166,7 +171,7 @@ while true; do
   sleep 120
   all_done=true
   for r in "${!SRV[@]}"; do
-    dst="$ROOT/results/round-$r"; [ "$PILOT" = 1 ] && dst="$ROOT/results/pilot"
+    dst="$RESDIR/round-$r"; [ "$PILOT" = 1 ] && dst="$RESDIR/pilot"
     if ! fetch "$r"; then
       all_done=false
       # A failed AWS call gives an empty state: only a stop state of either instance aborts the round
