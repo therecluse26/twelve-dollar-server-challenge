@@ -1,0 +1,81 @@
+
+   INFO  Configuration cached successfully.  
+
+
+   INFO  Server running….  
+
+
+  Local: http://0.0.0.0:80 
+
+  Press Ctrl+C to stop the server
+
+   WARN  admin endpoint disabled.  
+
+   WARN  PHP Warning: Can't preload unlinked class Carbon\PHPStan\MacroExtension: Unknown interface PHPStan\Reflection\MethodsClassReflectionExtension in vendor/nesbot/carbon/src/Carbon/PHPStan/MacroExtension.php on line 35.  
+
+   WARN  PHP Warning: Can't preload unlinked class Carbon\PHPStan\MacroMethodReflection: Unknown interface PHPStan\Reflection\MethodReflection in vendor/nesbot/carbon/src/Carbon/PHPStan/MacroMethodReflection.php on line 24.  
+
+   WARN  PHP Warning: Can't preload unlinked class Illuminate\Broadcasting\Mercure\CachingTokenProvider: Unknown interface Symfony\Component\Mercure\Jwt\TokenProviderInterface in vendor/laravel/framework/src/Illuminate/Broadcasting/Mercure/CachingTokenProvider.php on line 10.  
+
+   WARN  PHP Warning: Can't preload unlinked class Laravel\Octane\Tables\OpenSwooleTable: Unknown parent Swoole\Table in vendor/laravel/octane/src/Tables/OpenSwooleTable.php on line 7.  
+
+   WARN  PHP Warning: Can't preload unlinked class Laravel\Octane\Tables\SwooleTable: Unknown parent Swoole\Table in vendor/laravel/octane/src/Tables/SwooleTable.php on line 7.  
+
+   WARN  PHP Warning: Can't preload unlinked class Laravel\Octane\WorkerExceptionInspector: Unknown parent Whoops\Exception\Inspector in vendor/laravel/octane/src/WorkerExceptionInspector.php on line 8.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpFoundation\Session\Storage\Handler\IdentityMarshaller: Unknown interface Symfony\Component\Cache\Marshaller\MarshallerInterface in vendor/symfony/http-foundation/Session/Storage/Handler/IdentityMarshaller.php on line 19.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\Bundle\BundleAdapter: Unknown interface Symfony\Component\HttpKernel\Bundle\BundleInterface in vendor/symfony/http-kernel/Bundle/BundleAdapter.php on line 22.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\Bundle\BundleInterface: Unknown interface Symfony\Component\DependencyInjection\Kernel\BundleInterface in vendor/symfony/http-kernel/Bundle/BundleInterface.php on line 19.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\Bundle\BundleInterface: Unknown interface Symfony\Component\DependencyInjection\Kernel\BundleInterface in vendor/symfony/http-kernel/Bundle/BundleInterface.php on line 19.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\CacheWarmer\SerializeControllerResultCacheWarmer: Unknown parent Symfony\Component\Cache\CacheWarmer\AbstractPhpFileCacheWarmer in vendor/symfony/http-kernel/CacheWarmer/SerializeControllerResultCacheWarmer.php on line 27.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\HttpKernelBrowser: Unknown parent Symfony\Component\BrowserKit\AbstractBrowser in vendor/symfony/http-kernel/HttpKernelBrowser.php on line 30.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\Kernel: Unknown parent Symfony\Component\DependencyInjection\Kernel\AbstractKernel in vendor/symfony/http-kernel/Kernel.php on line 34.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\HttpKernel\KernelInterface: Unknown interface Symfony\Component\DependencyInjection\Kernel\KernelInterface in vendor/symfony/http-kernel/KernelInterface.php on line 25.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeClassLoader: Unknown interface Symfony\Component\Config\Loader\LoaderInterface in vendor/symfony/routing/Loader/AttributeClassLoader.php on line 56.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeDirectoryLoader: Unknown parent Symfony\Component\Routing\Loader\AttributeFileLoader in vendor/symfony/routing/Loader/AttributeDirectoryLoader.php on line 24.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeFileLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/AttributeFileLoader.php on line 26.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeFileLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/AttributeFileLoader.php on line 26.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeRouteControllerLoader: Unknown parent Symfony\Component\Routing\Loader\AttributeClassLoader in vendor/symfony/routing/Loader/AttributeRouteControllerLoader.php on line 23.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeClassLoader: Unknown interface Symfony\Component\Config\Loader\LoaderInterface in vendor/symfony/routing/Loader/AttributeClassLoader.php on line 56.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\AttributeServicesLoader: Unknown parent Symfony\Component\Config\Loader\Loader in vendor/symfony/routing/Loader/AttributeServicesLoader.php on line 22.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\ClosureLoader: Unknown parent Symfony\Component\Config\Loader\Loader in vendor/symfony/routing/Loader/ClosureLoader.php on line 24.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\ContainerLoader: Unknown parent Symfony\Component\Routing\Loader\ObjectLoader in vendor/symfony/routing/Loader/ContainerLoader.php on line 21.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\ObjectLoader: Unknown parent Symfony\Component\Config\Loader\Loader in vendor/symfony/routing/Loader/ObjectLoader.php on line 23.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\DelegatingLoader: Unknown parent Symfony\Component\Config\Loader\DelegatingLoader in vendor/symfony/routing/Loader/DelegatingLoader.php on line 26.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\DirectoryLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/DirectoryLoader.php on line 18.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\GlobFileLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/GlobFileLoader.php on line 22.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\ObjectLoader: Unknown parent Symfony\Component\Config\Loader\Loader in vendor/symfony/routing/Loader/ObjectLoader.php on line 23.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\PhpFileLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/PhpFileLoader.php on line 32.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\Psr4DirectoryLoader: Unknown parent Symfony\Component\Config\Loader\Loader in vendor/symfony/routing/Loader/Psr4DirectoryLoader.php on line 26.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Loader\YamlFileLoader: Unknown parent Symfony\Component\Config\Loader\FileLoader in vendor/symfony/routing/Loader/YamlFileLoader.php on line 28.  
+
+   WARN  PHP Warning: Can't preload unlinked class Symfony\Component\Routing\Matcher\ExpressionLanguageProvider: Unknown interface Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface in vendor/symfony/routing/Matcher/ExpressionLanguageProvider.php on line 23.  
+
+   WARN  HTTP/2 skipped because it requires TLS.  
+
+   WARN  HTTP/3 skipped because it requires TLS.  
+

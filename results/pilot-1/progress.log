@@ -1,0 +1,22 @@
+[17:40:17 +0.0m] setup (install, build, seed) on the server
+[18:05:21 +25.1m] test S1: passed=42 failed=0
+[18:05:38 +25.4m] test S2: passed=42 failed=0
+[18:05:56 +25.7m] test L0: passed=42 failed=0
+[18:06:16 +26.0m] test L1: passed=42 failed=0
+[18:06:35 +26.3m] test L2: passed=42 failed=0
+[18:06:50 +26.5m] test R1: passed=42 failed=0
+[18:07:04 +26.8m] test R2: passed=42 failed=0
+[18:07:42 +27.4m] audit S1: audit S1 done: 158 log lines
+[18:08:22 +28.1m] audit S2: audit S2 done: 66 log lines
+[18:09:04 +28.8m] audit L0: audit L0 done: 72 log lines
+[18:09:51 +29.6m] audit L1: audit L1 done: 72 log lines
+[18:10:38 +30.4m] audit L2: audit L2 done: 156 log lines
+[18:11:11 +30.9m] audit R1: audit R1 done: 337 log lines
+[18:11:44 +31.5m] audit R2: audit R2 done: 103 log lines
+[18:12:20 +32.1m] sweep-S1-4w: 5491.8 req/s p95=9.94ms k6cpu=13.4%
+[18:12:38 +32.4m] sweep-L1-4w FAILED: sweep-L1-4w: start failed: {'error': '{"entry":"L1","workers":"4","healthy_after_s":4.157393627,"idle_busy_pct":.20,"idle_ok":true}\n'}
+[18:12:58 +32.7m] sweep-L1-1w FAILED: sweep-L1-1w: start failed: {'error': '{"entry":"L1","workers":"1","healthy_after_s":4.155437146,"idle_busy_pct":.20,"idle_ok":true}\n'}
+[18:13:14 +33.0m] sweep-S1-1w FAILED: sweep-S1-1w: start failed: {'error': '{"entry":"S1","workers":"1","healthy_after_s":1.138622320,"idle_busy_pct":.09,"idle_ok":true}\n'}
+[18:13:51 +33.6m] sweep-S1-2w: 5790.6 req/s p95=8.82ms k6cpu=15.5%
+[18:14:30 +34.2m] sweep-L1-2w: 701.3 req/s p95=49.89ms k6cpu=1.2%
+[18:14:30 +34.2m] sweep best: {'S1': '2', 'L1': '2'}

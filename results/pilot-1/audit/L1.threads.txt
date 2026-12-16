@@ -1,0 +1,5 @@
+== processes (pid, threads, rss kB, command)
+  21812    5 120096 /usr/local/bin/frankenphp php-cli /usr/local/lib/frankenphp-php/argv.php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=80 --admin-port=2019 --caddyfile=Caddyfile --workers=2 --max-requests=500
+  21834   11 196552 /usr/local/bin/frankenphp run -c /srv/bench/audit/L1/Caddyfile
+== startup log lines about threads and workers
+   WARN  PHP Warning: Can't preload unlinked class Laravel\Octane\WorkerExceptionInspector: Unknown parent Whoops\Exception\Inspector in vendor/laravel/octane/src/WorkerExceptionInspector.php on line 8.  

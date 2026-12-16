@@ -1,0 +1,77 @@
+TRACING
+### warm-up GET /feed
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` order by `posts`.`created_at` desc, `posts`.`id` desc limit 20  -- params []
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by `likes...`post_id  -- params [500000, 499999, 499998, 499997, 499996, 499995, 499994, 499993, 499992, 499991, 499990, 499989, 499988, 499987, 499986, 499985, 499984, 499983, 499982, 499981]
+### -> 200
+### warm-up GET /posts/2
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [2]
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?)  -- params [17516]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?) group by `likes`.`post_id`  -- params [2]
+### -> 200
+### warm-up GET /feed
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` order by `posts`.`created_at` desc, `posts`.`id` desc limit 20  -- params []
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by `likes...`post_id  -- params [500000, 499999, 499998, 499997, 499996, 499995, 499994, 499993, 499992, 499991, 499990, 499989, 499988, 499987, 499986, 499985, 499984, 499983, 499982, 499981]
+### -> 200
+### warm-up GET /posts/2
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [2]
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?)  -- params [17516]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?) group by `likes`.`post_id`  -- params [2]
+### -> 200
+### warm-up GET /feed
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` order by `posts`.`created_at` desc, `posts`.`id` desc limit 20  -- params []
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by `likes...`post_id  -- params [500000, 499999, 499998, 499997, 499996, 499995, 499994, 499993, 499992, 499991, 499990, 499989, 499988, 499987, 499986, 499985, 499984, 499983, 499982, 499981]
+### -> 200
+### warm-up GET /posts/2
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [2]
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?)  -- params [17516]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?) group by `likes`.`post_id`  -- params [2]
+### -> 200
+### warm-up GET /feed
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` order by `posts`.`created_at` desc, `posts`.`id` desc limit 20  -- params []
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by `likes...`post_id  -- params [500000, 499999, 499998, 499997, 499996, 499995, 499994, 499993, 499992, 499991, 499990, 499989, 499988, 499987, 499986, 499985, 499984, 499983, 499982, 499981]
+### -> 200
+### warm-up GET /posts/2
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [2]
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?)  -- params [17516]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?) group by `likes`.`post_id`  -- params [2]
+### -> 200
+### warm-up POST /posts
+insert into `posts` (`body`, `user_id`) values (?, ?) returning `id`, `body`, `user_id`, `created_at`  -- params [1]
+### -> 201
+### warm-up POST /posts/2/like
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [2]
+insert or ignore into `likes` (`user_id`, `post_id`) values (?, ?)  -- params [1, 2]
+### -> 201
+### ===== audited requests =====
+### GET /feed
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` order by `posts`.`created_at` desc, `posts`.`id` desc limit 20  -- params []
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  -- params [1, 22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by `likes...`post_id  -- params [500001, 500000, 499999, 499998, 499997, 499996, 499995, 499994, 499993, 499992, 499991, 499990, 499989, 499988, 499987, 499986, 499985, 499984, 499983, 499982]
+### -> 200
+### GET /posts/1
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [1]
+select `users`.`id`, `users`.`username`, `users`.`created_at`, `users`.`id` as `laravel_through_key` from `users` where `users`.`id` in (?)  -- params [10241]
+select `likes`.`post_id` as `laravel_through_key`, count(*) as `laravel_aggregate` from `likes` where `likes`.`post_id` in (?) group by `likes`.`post_id`  -- params [1]
+### -> 200
+### GET /posts/999999999 (404)
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [999999999]
+### -> 404
+### POST /posts
+insert into `posts` (`body`, `user_id`) values (?, ?) returning `id`, `body`, `user_id`, `created_at`  -- params [1]
+### -> 201
+### POST /posts/1/like (first, 201)
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [1]
+insert or ignore into `likes` (`user_id`, `post_id`) values (?, ?)  -- params [1, 1]
+### -> 201
+### POST /posts/1/like (repeat, 200)
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [1]
+insert or ignore into `likes` (`user_id`, `post_id`) values (?, ?)  -- params [1, 1]
+### -> 200
+### POST /posts/999999999/like (404)
+select `posts`.`id`, `posts`.`body`, `posts`.`user_id`, `posts`.`created_at` from `posts` where `posts`.`id` = ? limit 1  -- params [999999999]
+### -> 404
+### ===== end =====

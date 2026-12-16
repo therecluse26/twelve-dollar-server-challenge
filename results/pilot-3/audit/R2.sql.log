@@ -1,0 +1,103 @@
+Attaching 11 probes...
+TRACING
+### warm-up GET /feed
+PREPARE 74e0c002af38 394
+CHUNK SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..
+CHUNK r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?)
+END 74e0c002af38
+BIND 74e0c002af38 1 20
+EXEC 74e0c002af38
+### -> 200
+### warm-up GET /posts/2
+PREPARE 74e0c0057518 310
+CHUNK SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..
+CHUNK ) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?)reqH
+END 74e0c0057518
+BIND 74e0c0057518 1 2
+EXEC 74e0c0057518
+### -> 200
+### warm-up GET /feed
+BIND 74e0c002af38 1 20
+EXEC 74e0c002af38
+### -> 200
+### warm-up GET /posts/2
+BIND 74e0c0057518 1 2
+EXEC 74e0c0057518
+### -> 200
+### warm-up GET /feed
+BIND 74e0c002af38 1 20
+EXEC 74e0c002af38
+### -> 200
+### warm-up GET /posts/2
+BIND 74e0c0057518 1 2
+EXEC 74e0c0057518
+### -> 200
+### warm-up GET /feed
+BIND 74e0c002af38 1 20
+EXEC 74e0c002af38
+### -> 200
+### warm-up GET /posts/2
+BIND 74e0c0057518 1 2
+EXEC 74e0c0057518
+### -> 200
+### warm-up POST /posts
+PREPARE 74e0c002d148 72
+CHUNK INSERT INTO posts (user_id, body) VALUES (?, ?) RETURNING id, created_atµ
+END 74e0c002d148
+BIND 74e0c002d148 1 1
+EXEC 74e0c002d148
+### -> 201
+### warm-up POST /posts/2/like
+PREPARE 74e0c002df88 96
+CHUNK INSERT INTO likes (user_id, post_id) SELECT ?, id FROM posts WHERE id = ? ON CONFLICT DO NOTHING.post_id5
+END 74e0c002df88
+BIND 74e0c002df88 1 1
+BIND 74e0c002df88 2 2
+EXEC 74e0c002df88
+### -> 201
+### ===== audited requests =====
+### GET /feed
+BIND 74e0c002af38 1 20
+EXEC 74e0c002af38
+### -> 200
+### GET /posts/1
+BIND 74e0c0057518 1 1
+EXEC 74e0c0057518
+### -> 200
+### GET /posts/999999999 (404)
+BIND 74e0c0057518 1 999999999
+EXEC 74e0c0057518
+### -> 404
+### POST /posts
+BIND 74e0c002d148 1 1
+EXEC 74e0c002d148
+### -> 201
+### POST /posts/1/like (first, 201)
+BIND 74e0c002df88 1 1
+BIND 74e0c002df88 2 1
+EXEC 74e0c002df88
+### -> 201
+### POST /posts/1/like (repeat, 200)
+BIND 74e0c002df88 1 1
+BIND 74e0c002df88 2 1
+EXEC 74e0c002df88
+PREPARE 74e0c00364f8 32
+CHUNK SELECT 1 FROM posts WHERE id = ?
+END 74e0c00364f8
+BIND 74e0c00364f8 1 1
+EXEC 74e0c00364f8
+### -> 200
+### POST /posts/999999999/like (404)
+BIND 74e0c002df88 1 1
+BIND 74e0c002df88 2 999999999
+EXEC 74e0c002df88
+BIND 74e0c00364f8 1 999999999
+EXEC 74e0c00364f8
+### -> 404
+### ===== end =====
+
+
+
+
+
+
