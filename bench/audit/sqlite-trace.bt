@@ -1,0 +1,28 @@
+// AUDIT ONLY (bench/audit/audit.sh): every SQL statement a Rust entry prepares, binds and executes, from uprobes on
+// SQLite's C API in the unmodified binary (__BIN__). bpf2sql.py turns this into one line per execution.
+BEGIN { printf("TRACING\n"); }
+
+uprobe:__BIN__:sqlite3_prepare_v3 { @sql[tid] = arg1; @len[tid] = arg2; @pp[tid] = arg4; }
+uprobe:__BIN__:sqlite3_prepare_v2 { @sql[tid] = arg1; @len[tid] = arg2; @pp[tid] = arg3; }
+uretprobe:__BIN__:sqlite3_prepare_v3, uretprobe:__BIN__:sqlite3_prepare_v2 /@pp[tid]/ {
+  $s = *(uint64 *)@pp[tid];
+  $p = @sql[tid];
+  $n = (int64)@len[tid];
+  if ($n < 0 || $n > 1200) { $n = 1200; }
+  printf("PREPARE %llx %d\n", $s, $n);
+  if ($n > 0)    { printf("CHUNK %s\n", str($p, 200)); }
+  if ($n > 200)  { printf("CHUNK %s\n", str($p + 200, 200)); }
+  if ($n > 400)  { printf("CHUNK %s\n", str($p + 400, 200)); }
+  if ($n > 600)  { printf("CHUNK %s\n", str($p + 600, 200)); }
+  if ($n > 800)  { printf("CHUNK %s\n", str($p + 800, 200)); }
+  if ($n > 1000) { printf("CHUNK %s\n", str($p + 1000, 200)); }
+  printf("END %llx\n", $s);
+  @fresh[$s] = 1;
+  delete(@sql[tid]); delete(@len[tid]); delete(@pp[tid]);
+}
+uprobe:__BIN__:sqlite3_bind_int64 { printf("BIND %llx %d %lld\n", arg0, arg1, arg2); }
+uprobe:__BIN__:sqlite3_bind_text  { printf("BIND %llx %d '%s'\n", arg0, arg1, str(arg2, 80)); }
+uprobe:__BIN__:sqlite3_reset      { @fresh[arg0] = 1; }
+uprobe:__BIN__:sqlite3_finalize   { delete(@fresh[arg0]); }
+uprobe:__BIN__:sqlite3_step /@fresh[arg0]/ { printf("EXEC %llx\n", arg0); delete(@fresh[arg0]); }
+END { clear(@fresh); clear(@sql); clear(@len); clear(@pp); }

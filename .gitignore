@@ -1,5 +1,9 @@
 seed/feed.db*
 seed/tokens.json
 seed/tsv/
-results/
 .DS_Store
+
+# bench/aws/run-all.sh: per-run work files (SSH key, repo tarball)
+/results/.aws-*/
+/results/message-to-loic.md
+__pycache__/

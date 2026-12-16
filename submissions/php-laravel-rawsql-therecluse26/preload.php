@@ -24,7 +24,12 @@ $prefixes = [
 $prefixes = array_map(static fn (string $prefix): string => (realpath($prefix) ?: $prefix).'/', $prefixes);
 
 // Classes that only exist for the console, testing or other servers than FrankenPHP: never on the request path
-$skip = '~/(Console|Testing|Tests?|Swoole|RoadRunner|Commands|DependencyInjection)/|Bundle\.php$|/vendor/symfony/(console|var-dumper|process|finder|mailer|css-selector)/~';
+// Also skipped: classes whose parent isn't installed (PHPStan, Mercure, Swoole tables, Whoops), which PHP can't preload
+$skip = '~/(Console|Testing|Tests?|Swoole|RoadRunner|Commands|DependencyInjection|PHPStan|Mercure|Tables)/|Bundle\.php$'
+    .'|/vendor/symfony/(console|var-dumper|process|finder|mailer|css-selector)/'
+    .'|/vendor/symfony/http-kernel/(Bundle/|CacheWarmer/|Kernel\.php|KernelInterface\.php|HttpKernelBrowser\.php)'
+    .'|/vendor/symfony/routing/(Loader/|Matcher/ExpressionLanguageProvider\.php)'
+    .'|/vendor/symfony/http-foundation/Session/|/vendor/laravel/octane/src/WorkerExceptionInspector\.php~';
 
 $loaded = 0;
 $skipped = 0;

@@ -1,0 +1,243 @@
+# Methodology: Symfony, Laravel PHP and Laravel Rust, like for like
+
+Pre-registered: this file is committed and pushed before the first scored run. Any change after the first scored run
+goes in [Deviations](#deviations), dated, with its reason, and the affected runs are redone for every entry.
+
+**The results are reported as measured, whatever they show.** Every scored run is kept. Failed, aborted or invalid
+runs are listed with the reason.
+
+## Why
+
+Loïc Faugeron's post ["Symfony PHP faster than Laravel Rust"](https://gnugat.github.io/2026/12/16/symfony-php-faster-than-laravel-rust.html)
+compares his entries in this challenge. His Symfony entry (`php-symfony-gnugat`) reads with hand-written SQL and has
+SQLite write the response JSON. His Laravel PHP (`php-laravel-gnugat`) and Laravel Rust (`rust-laravel-gnugat`) ports
+go through their ORMs. His Symfony entry also gets php.ini, preload and JIT tuning that his Laravel PHP entry doesn't.
+
+This benchmark changes one variable at a time: the same frameworks with and without an ORM, and Laravel PHP with
+Symfony's tuning, all on the same hardware.
+
+## The matrix
+
+Upstream: `arjaythedev/twelve-dollar-server-challenge` at `7d06dcc9c4bba30ad3f84ab8bfeda9012640c2a0`. His entries
+are run unmodified from that commit.
+
+| ID | Folder (`submissions/`) | Framework | Data layer | Source |
+|---|---|---|---|---|
+| S1 | `php-symfony-gnugat` | Symfony 8.2, FrankenPHP worker | his raw SQL, SQLite writes the JSON | his, **unmodified** |
+| S2 | `php-symfony-orm-therecluse26` | same | Doctrine ORM | S1, data layer only |
+| L0 | `php-laravel-gnugat` | Laravel 13, Octane on FrankenPHP | Eloquent | his, **unmodified** (reference) |
+| L1 | `php-laravel-eloquent-therecluse26` | same | Eloquent | L0 tuned like S1 |
+| L2 | `php-laravel-rawsql-therecluse26` | same | raw SQL, S1's statements | L1, data layer only |
+| R1 | `rust-laravel-gnugat` | Laravel Rust 0.3 | Laravel Rust ORM | his, **unmodified** |
+| R2 | `rust-laravel-rawsql-therecluse26` | same | raw SQL, S1's statements | R1, data layer only |
+
+Not run: his ReactPHP and Swoole Symfony entries, and Octane on Swoole. They are out of scope for this run (time and
+budget). The write-up says so, since his headline number (2,946 req/s) is the ReactPHP entry.
+
+### Raw variant (S1, L2, R2)
+
+S1's statements, byte for byte where the driver allows (`POST_SQL` is the `json_object(...)` subquery of S1's
+`src/Repository/PostRepository.php`):
+
+| Endpoint | Statements |
+|---|---|
+| `GET /feed` | `SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (<POST_SQL> ORDER BY p.created_at DESC, p.id DESC LIMIT ?)`, returned as the body |
+| `GET /posts/:id` | `SELECT json_object('post', json(post)) FROM (<POST_SQL> WHERE p.id = ?)`, returned as the body |
+| `POST /posts` | `INSERT INTO posts (user_id, body) VALUES (?, ?) RETURNING id, created_at`, response from the framework's JSON encoder |
+| `POST /posts/:id/like` | `INSERT INTO likes (user_id, post_id) SELECT ?, id FROM posts WHERE id = ? ON CONFLICT DO NOTHING`, then `SELECT 1 FROM posts WHERE id = ?` only when no row was inserted |
+
+### ORM variant (S2, L1, R1)
+
+The framework's ORM, idiomatically, with no N+1:
+
+- Reads hydrate models with the author eager-loaded and the like count aggregated in SQL. Eloquent:
+  `Post::with('user')->withCount('likes')` (L0's code). Laravel Rust: `.with(Post::user).with_count(Post::likes)`
+  (R1's code). Doctrine: a fetch join on the author and a `COUNT` subselect in DQL (Doctrine has no `withCount`).
+  Models are mapped to the framework's normal output (API resource, serde struct, JsonStreamer DTO).
+- `POST /posts` goes through the ORM: Eloquent `create`, Laravel Rust `create!`, Doctrine `persist` + `flush`.
+- `POST /posts/:id/like` finds the post through the ORM (404 if missing), then inserts the like with an
+  insert-or-ignore through the query layer.
+- Differences inherent to an ORM are allowed and documented, never "fixed" for one side. Known in advance: L0/L1 and
+  R1 read one post with 3 queries (find, load the user, load the count), S2 with 1 (DQL with a join and a subselect),
+  because that is each ORM's idiomatic call; Doctrine's `flush()` wraps the INSERT in a transaction.
+
+### What each new entry changes
+
+- **S2** = S1 plus `doctrine/orm` (`composer require`, pinned in `composer.lock`) and `phpstan/phpdoc-parser` (TypeInfo
+  needs it to read `list<PostView>` when JsonStreamer generates the feed's writer at cache warmup), the entities from
+  his history (PR #136, commit `48e3783`, `src/Entity/`), the ORM mapping in `config/packages/doctrine.yaml` from the
+  same commit, the repositories, and the 4 data calls in `PostController`. Everything else is S1's, unchanged:
+  `CreatePostPayload::fromRequest()`, JsonStreamer, the firewall on `POST /posts` only, persistent connections, the
+  statement-reuse and pragma middlewares, the Caddyfile, `php.d`, the worker settings. His `local-bench/` tooling is not
+  copied.
+- **L1** = L0 with S1's setup:
+  - S1's FrankenPHP 1.13.5 release binary (PHP 8.5.12), cosign and Composer releases, cosign-verified as S1.
+  - S1's `php.d/symfony.prod.ini`, value for value, with a Laravel preload file (Laravel has no container preload
+    list: `preload.php` loads the request-path packages' classes from Composer's class map).
+  - `composer install --no-dev --classmap-authoritative`, plus `config:cache`, `route:cache`, `event:cache`.
+  - Octane on FrankenPHP with 2 workers (FrankenPHP's default on 1 CPU, as S1), restarted every 500 requests (as S1's
+    symfony/runtime runner), and a Caddyfile equal to S1's (`rewrite` + `php`, no `try_files`, no compression, no
+    access log, admin off) passed to Octane with `--caddyfile`.
+  - Persistent PDO connections and S1's pragmas only (`synchronous=NORMAL`, `busy_timeout=5000`; no
+    `foreign_keys=ON`, which L0 sets and S1 doesn't).
+  - A prepared-statement pool equal to S1's DBAL middleware (same rules and limits).
+  - S1's hand-written input check (no validator).
+  - Unchanged from L0: the routes, the API-only middleware stack (no session, cookies, CSRF or views; `auth:jwt` only
+    on the two POST routes), the JWT guard, the error rendering, Eloquent and the API resources, logging at `warning`
+    to stderr, `APP_ENV=production`, `APP_DEBUG=false`.
+- **L2** = L1 with the models and resources removed and S1's statements in two repository classes.
+- **R2** = R1 with the models removed and the handlers using `db::query!` with S1's statements, built with the pinned
+  Rust 1.99.1. Router, guard, validation, error responder, pool, pragmas, release profile and
+  `SERVER_MAX_CONNECTIONS=0` are R1's.
+
+### Equivalence audit (before scoring, in every round)
+
+Each round starts with an audit of every entry: one request of each kind, and the SQL each one sends. PHP entries are
+audited from a copy with one extra file, a SQL logger (`bench/audit/`): a DBAL driver middleware for Symfony, a
+`DB::listen` provider for Laravel. The data-access code is untouched, so the SQL is the same as in the scored runs.
+FrankenPHP's binary links SQLite statically and is stripped, so it can't be traced from outside. Rust entries are traced
+unmodified, with bpftrace uprobes on `sqlite3_prepare_v3` and `sqlite3_step`. The audit also records each stack's
+versions, its SQLite version, its thread or worker counts, and for PHP the php.ini in effect (`phpinfo()` and OPcache
+status from the same binary, SAPI and ini folder).
+
+Raw variants must match S1 exactly. ORM variants must show eager loading and no N+1. An entry that differs from its
+definition is fixed before any scored run.
+
+## Hardware
+
+- **Server**: AWS `c7i.large` launched with `CoreCount=1, ThreadsPerCore=1`: exactly 1 vCPU, not burstable. Ubuntu
+  24.04 x86_64 (Canonical's current AMI), gp3 root volume, 2 GiB limit for the app (below).
+- **Load generator**: `m6a.2xlarge` (8 vCPU, 32 GB: k6 needs about 250 KB per user, and an entry may reach 60,000
+  users), in the same availability zone and cluster placement group as its server. The zones are tried in the order
+  `us-east-1a`, `b`, `d`, `c`, `f` until both instances of a pair launch. k6 v2.4.0 (release tarball, sha256
+  `5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87`). The k6 box gets 2 extra private IPs, and k6
+  spreads its users over 3 source IPs (`--local-ips`), so no run runs out of ports. Kernel settings are changed only on
+  the k6 box (`ip_local_port_range`, file limits).
+- **Both instances are on-demand**, so no run is interrupted. Spot was tried first: it had no `c7i.large` capacity,
+  and AWS reclaimed the spot k6 box (`m7i.2xlarge`) 19 minutes into a pilot. AWS's spot placement scores for
+  8-vCPU, 32-GB types were 3 or less out of 10 in us-east-1, us-east-2 and us-west-2 that day. `m6a.2xlarge` is the
+  cheapest on-demand x86 type with 8 vCPUs and 32 GB. The k6 box is the same for every entry, and its CPU use is
+  checked in every run (below). An instance that stops mid-round aborts the round. It's listed, and the round is
+  redone on a new pair.
+- **One pair of instances per round**: the 3 rounds run in parallel, each on its own pair and placement group. Within a
+  round, every entry runs on the same pair. Instance ids, AMI, kernel and `lscpu` are recorded per pair.
+- No T-family instances. Absolute numbers are higher than on the challenge's DigitalOcean droplet (a c7i core is
+  faster). The comparison is between entries on identical hardware.
+
+Each entry runs as a transient systemd service (`systemd-run`), as the unprivileged user `bench`, with
+`MemoryMax=2G`, `MemorySwapMax=0`, `LimitNOFILE=65535` and `AmbientCapabilities=CAP_NET_BIND_SERVICE`, serving
+`0.0.0.0:80` directly (no Nginx), with `JWT_SECRET=twelve-dollar-challenge` and `SQLITE_PATH` on a fresh copy of the
+seed. Nothing else on the server is tuned (challenge rule 11).
+
+## Procedure
+
+### Setup of each pair
+
+1. Every entry's `install.sh` runs once as root. Entries with different FrankenPHP releases (L0 ships 1.13.6, the
+   others 1.13.5) install to the same paths, so after each `install.sh` the installed files are saved, and they are
+   restored before every run of that entry: each entry always runs on the toolchain its own `install.sh` installs.
+2. Every entry's `build.sh` runs as `bench`.
+3. `seed/make-seed.sh` builds `seed/feed.db`. Its content check must print OK.
+4. Every entry must pass `test/test.sh` 42/42 on the server. An entry that fails isn't scored, and the failure is
+   reported.
+5. The equivalence audit.
+
+### Before each run
+
+Stop the previous service, drop the page cache, copy a fresh `seed/feed.db` (sha256 checked against the setup's),
+restore the entry's toolchain, start the entry, wait for `/health` (at most 60 s), then check that the server is idle
+(under 2% CPU for 10 s). Every measured run starts on a fresh process and a fresh database.
+
+### Measurements
+
+Concurrency numbers are k6 virtual users (VUs).
+
+1. **Worker sweep** (PHP entries S1, S2, L1, L2): saturation (below) at 32 VUs, 20 s warm-up, 60 s measured, with 1,
+   2 and 4 FrankenPHP workers. S1 and S2 get `num N` in their Caddyfile's `worker` block, from a copy made for the
+   sweep. L1 and L2 read `WORKERS`. The best setting is the one with the most requests per second. A setting within 2%
+   of 2 workers (the default) counts as a tie, and the tie goes to 2. Each round uses its own sweep's best setting.
+   S1 is scored at its shipped setting (FrankenPHP's default, 2 workers) and, when its best setting differs, also as
+   S1\* at its best. L0 runs only at its shipped setting (4 workers). R1 and R2 keep their single process and Tokio's
+   defaults.
+2. **Saturated throughput**: `bench/sat.js` (the same request mix as `bench/load.js`, no think time) at 32 and 64
+   VUs, each on a fresh start, 20 s warm-up then 90 s measured. Reported: req/s, p50/p95/p99, error rate.
+3. **Latency at a fixed rate**: `bench/rate.js` (the same mix, `constant-arrival-rate`), 20 s warm-up then 2 minutes,
+   at the same request rate for every entry of the round: 50% of the slowest entry's saturated req/s at 32 VUs in
+   that round. Reported: p50/p95/p99, error rate.
+4. **CPU per request and peak memory**: the service's cgroup `cpu.stat` `usage_usec`, read before and after the
+   measured part of the 32-VU saturation run, divided by the requests k6 completed in it. Peak memory: the cgroup's
+   `memory.peak` at the end of that run.
+5. **The challenge score** (README's procedure), with `bench/load.js` unchanged and its own pass rule (p95 < 500 ms,
+   p99 < 1 s, errors < 1%, k6's exit code):
+   - Search: steps of `RAMP_UP=30s DURATION=60s`, each on a fresh start. The steps follow the README's sequence:
+     2,500 users, doubling until a step fails, then bisecting to within 250 users (midpoints rounded down to a
+     multiple of 250). Shortcut: the doubling starts at the largest 2,500 × 2^k at or below half of the
+     throughput-based estimate (the entry's saturated req/s at 32 VUs ÷ 0.098, since `load.js` sends about 0.098
+     req/s per user). The steps it skips are ones the entry passes at half its capacity. If a skipped-to first step
+     fails, the search falls back to the full sequence from 2,500.
+   - Confirm: on a fresh start, the README's warm-up (1,000 users for 2 minutes, not scored), then `bench/load.js` with
+     its defaults (60 s ramp, 5-minute hold) at the search's result. On a fail, step down 2.5% of the search's result
+     (rounded down to a multiple of 250, at least 250 users) and confirm again, for at most 5 confirm runs.
+   - Every step and confirm run also records the server's CPU use (cgroup `usage_usec` over the run) and peak memory,
+     to show what limits each entry at its score.
+   - **The score is the most users that pass the 5-minute hold.** The harness can't go past 64,000 users (port and file
+     limits): an entry that passes 64,000 is reported as "≥ 64,000".
+   - Users are what the challenge scores. `load.js` sends about 0.098 req/s per user for every entry, so req/s is
+     reported only as a check.
+
+Every k6 run also records the k6 box's CPU use (from `/proc/stat`, every second). **A run where the k6 box averages
+over 70% CPU is invalid** (the generator could be the bottleneck): it's listed and redone on a larger k6 instance.
+
+### Order and repetitions
+
+3 rounds. In each round the order of entries is random within each phase (sweep, saturation, fixed rate, score), from
+a seed recorded in the round's results (`round-N`, Python's `random.Random`). Phases run in that order, because the
+fixed rate needs the round's saturation results.
+
+The result per entry and metric is **the median of the 3 rounds**, with min and max. If an entry's 3 rounds disagree
+by more than 10% (max − min over the median) on its score or on its saturated req/s at 32 VUs, 2 more rounds of the
+whole matrix are run, and the result is the median of 5, as long as the budget allows it (AWS spend is capped at
+$10 for the whole benchmark, pilots included). If it doesn't, the 3 rounds and their spread are reported as is.
+
+## Outputs
+
+- `RESULTS.md`: the tables per metric and round, medians, the equivalence audit, versions.
+- `results/round-N/`: every k6 summary (JSON and text), server logs, cgroup readings, k6 CPU samples, `lscpu`,
+  instance metadata, audit logs, `phpinfo()` per PHP entry, and the order seed.
+- `bench/aws/run-all.sh`: provisions the instances with the AWS CLI, runs everything, copies the results back and
+  terminates the instances (a `trap` terminates them on any exit; each instance also shuts itself down, and is then
+  terminated, after a fixed time limit).
+
+## Limitations known in advance
+
+- AWS `c7i.large` with 1 vCPU, not the DigitalOcean droplet: faster per core, different network.
+- SQLite versions differ by stack: FrankenPHP's binary links its own SQLite, rusqlite bundles another. Each is that
+  stack's real setup, so it's recorded, not changed.
+- The search steps are shorter (60 s hold) than the README's 5-minute runs, and the doubling may start above 2,500.
+  The score itself always needs a 5-minute hold to pass.
+- The L1/L2 preload list is broader than S1's (all request-path packages vs the container's classes), because Laravel
+  writes no list.
+
+## Pilots (before the scored rounds, not scored)
+
+Three pilot runs (shorter durations, S1, L1 and R2 measured; every entry tested and audited) tested the harness on
+AWS before any scored run. They changed the plan above, before it was committed:
+
+- The k6 box moved from spot to on-demand `m6a.2xlarge`: AWS reclaimed the spot k6 box 19 minutes into a pilot.
+- The confirm step-down was 250 users. In the pilot, S1's search result was 31,250 users, and the confirm runs
+  failed at 31,250, 31,000, 30,750 and 30,500 users before passing at 30,250, its 5th and last try. Near its limit,
+  1% more users moved S1's p95 by more than 100 ms, so a fixed 250-user step (0.8% of S1's result) could leave an
+  entry with no score. The step-down became 2.5% of the result.
+- 16-VU saturation was dropped (every entry was already saturated at 16 VUs, at 99% server CPU), and the warm-ups and
+  measured parts were shortened (sweep 90 s → 60 s, saturation 2 min → 90 s, fixed rate 3 min → 2 min), to keep the
+  3 rounds within the budget. A scored round takes about 5.5 hours.
+- Fixed: harness bugs (numbers without a leading zero in the start report, an aborted round on an empty AWS
+  answer, a missing retry for downloads), the `phpinfo()` JSON of preloading entries, and L1/L2's preload list
+  (it now skips the 28 classes whose parent packages aren't installed, which PHP warned about at every start).
+
+The pilots' raw results are in `results/pilot-1/` (stopped during the sweep by a harness bug) and `results/pilot-3/`
+(pilot 2 lost its k6 box during setup), for transparency. They ran with other durations and are not comparable.
+
+## Deviations
+
+None yet.
