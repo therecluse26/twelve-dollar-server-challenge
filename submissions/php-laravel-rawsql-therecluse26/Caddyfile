@@ -1,0 +1,23 @@
+# php-symfony-gnugat's Caddyfile, for Octane: Octane passes the worker script's folder (APP_PUBLIC_PATH), the worker
+# count (CADDY_SERVER_WORKER_DIRECTIVE) and the listening address (CADDY_SERVER_SERVER_NAME) in the environment.
+# Octane's own Caddyfile also compresses responses, logs requests, checks the filesystem for every request (try_files)
+# and keeps the admin API on: php-symfony-gnugat's does none of these.
+{
+	auto_https off
+	admin off
+
+	frankenphp {
+		worker {
+			file "{$APP_PUBLIC_PATH}/frankenphp-worker.php"
+			{$CADDY_SERVER_WORKER_DIRECTIVE}
+		}
+	}
+}
+
+{$CADDY_SERVER_SERVER_NAME} {
+	bind {$HOST}
+	root "{$APP_PUBLIC_PATH}"
+	# An API without static files: no try_files filesystem checks, everything goes to Laravel
+	rewrite * /frankenphp-worker.php
+	php
+}
