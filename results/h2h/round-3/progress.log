@@ -1,0 +1,15 @@
+[06:09:11 +0.0m] setup (install, build, seed) on the server
+[06:38:06 +28.9m] test R1: passed=42 failed=0
+[06:38:20 +29.2m] test R2: passed=42 failed=0
+[06:38:34 +29.4m] test Sre: passed=42 failed=0
+[06:39:11 +30.0m] audit R1: audit R1 done: 337 log lines
+[06:39:43 +30.5m] audit R2: audit R2 done: 103 log lines
+[06:40:18 +31.1m] audit Sre: no output
+[06:40:19 +31.1m] sweep best: {}
+[06:42:23 +33.2m] sat-R2-32vu: 9988.9 req/s p95=4.37ms 99.5us/req peak=64MiB k6cpu=24.8%
+[06:44:26 +35.3m] sat-R2-64vu: 9908.5 req/s p95=8.29ms 100.3us/req peak=71MiB k6cpu=25.2%
+[06:46:29 +37.3m] sat-R1-32vu: 8089.3 req/s p95=6.11ms 122.9us/req peak=46MiB k6cpu=19.7%
+[06:48:32 +39.4m] sat-R1-64vu: 7867.1 req/s p95=12.1ms 126.9us/req peak=48MiB k6cpu=21.0%
+[06:50:35 +41.4m] sat-Sre-32vu: 9621.5 req/s p95=3.73ms 101.6us/req peak=67MiB k6cpu=22.0%
+[06:52:38 +43.5m] sat-Sre-64vu: 9565.7 req/s p95=7.35ms 102.3us/req peak=68MiB k6cpu=23.8%
+[06:52:39 +43.5m] round done

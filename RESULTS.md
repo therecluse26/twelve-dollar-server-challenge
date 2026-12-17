@@ -21,7 +21,9 @@ it as CSV (`results/export/`).
 | L1: Laravel, Eloquent, tuned | main | 5,250 | 655 | 1,524 |
 | L0: Laravel, Eloquent (his) | main | 4,500 | 536 | 1,865 |
 
-Medians of 3 rounds. Rows from different batches ran on different pairs; each batch's anchor entries reproduce
+Medians of 3 rounds, from the batches without warm-ups (see the deviations). The [head-to-head batch](#head-to-head-batch)
+puts R1, R2 and Sre on the same pairs, with warm-ups: R2 94, Sre 99 and R1 116 µs per request. Rows from different
+batches ran on different pairs; each batch's anchor entries reproduce
 within 5% of their req/s in the other batches. The scores from 48,000 users up sit at a shared limit near
 50,000 users (finding 6 of the main rounds, finding 5 of the Swoole batch), so CPU per request ranks those 4 entries.
 
@@ -32,8 +34,8 @@ within 5% of their req/s in the other batches. The scores from 48,000 users up s
 - **Hardware**: per round, one `c7i.large` server with 1 core (Intel Xeon Platinum 8488C) and one `m6a.2xlarge` k6
   box (AMD EPYC 7R13), on-demand, in one cluster placement group in `us-east-1a`.
 - **Tests**: every entry passed `test/test.sh` 42/42 in every round.
-- **Cost**: about $5.80 for the 3 rounds, $1.01 for the pilots. With the 2 batches below ($2.58 and $2.39) and the
-  stopped Swoole run ($0.74), about $12.52 in all.
+- **Cost**: about $5.80 for the 3 rounds, $1.01 for the pilots. With the 3 batches below ($2.58, $2.39 and $0.99)
+  and the stopped Swoole run ($0.74), about $13.51 in all.
 
 ### Summary
 
@@ -125,9 +127,15 @@ the 3 rounds are reported with their spread.
 
 ## Deviations
 
-None in the 3 scored rounds. The Swoole and ReactPHP batches were added to METHODOLOGY.md, and committed, before
-they ran. The Swoole batch's first run was stopped and redone in full, for a defect in L2sw (below, and
-METHODOLOGY.md's Deviations).
+- **No warm-ups in the main rounds, the Swoole batch and the ReactPHP batch.** Every warm-up stopped at once: k6
+  v2.4.0 has no `--no-summary` flag, and the harness passed it (all 197 `*-warm.txt` logs show
+  `unknown flag: --no-summary`). So every measured run started right after a fresh start. Found and fixed
+  (`--summary-mode=disabled`) before the head-to-head batch's first warm-up. Its effect, measured there: about 8% more
+  CPU per request, about the same for R1, R2 and Sre (finding 4 of the head-to-head batch). The comparisons within
+  each batch hold; the absolute CPU per request of those batches is probably about 8% high.
+- The Swoole, ReactPHP and head-to-head batches were added to METHODOLOGY.md, and committed, before they ran.
+- The Swoole batch's first run was stopped and redone in full, for a defect in L2sw (below, and METHODOLOGY.md's
+  Deviations).
 
 ## Swoole batch
 
@@ -192,8 +200,8 @@ US Eastern (109 minutes, about $2.39). Every entry passed 42/42 in every round.
    per request than R1 (108 µs against 126 µs), serves 14% more requests per second saturated (9,026 against
    7,922), and scores 7% more users (51,250 against 48,000). R1 uses Laravel Rust's ORM. With S1's raw SQL, Laravel
    Rust (R2) uses 7% less CPU per request than Sre (101 µs against 108 µs) and serves 9% more requests per second
-   (9,874 against 9,026). These compare different pairs; the anchors put the batches within 2.5% to 4% of each
-   other.
+   (9,874 against 9,026). These compare different pairs. The [head-to-head batch](#head-to-head-batch) measures
+   the 3 on the same pairs, with the same order.
 4. **The scores sit at the shared limit near 50,000 users.** Sre stops between 50,250 and 51,500 users, with the
    server's CPU 55% busy at its score. Ssw, R1 and R2 stop in the same band. The scores near 50,000 don't separate
    these 4 entries; their CPU per request does.
@@ -204,6 +212,63 @@ US Eastern (109 minutes, about $2.39). Every entry passed 42/42 in every round.
    saturated req/s 14%. 2 more rounds would cost about $1.60, past the budget's ceiling, so they weren't run.
 7. **Sre's droplet ratio is a little lower.** It scores 51,250 here and 30,000 on the leaderboard (×1.71), against
    ×1.79 to ×2.18 for his other entries. The shared limit near 50,000 users may cap it here.
+
+## Head-to-head batch
+
+R1 (his Laravel Rust entry, unmodified), R2 (Laravel Rust with S1's SQL) and Sre (his Symfony ReactPHP entry,
+unmodified), 3 rounds on 3 new pairs: run `bench-20261217-060747`, from commit `2506a2e`, 17 December 01:08 to
+01:53 US Eastern (45 minutes, about $0.99). Saturation only (METHODOLOGY.md, "Head-to-head batch"). Every entry
+passed 42/42 in every round. Its warm-ups ran; those of the earlier batches didn't (see the deviations).
+
+| | Entry | Saturated req/s (32 VUs) | CPU µs per request | p99 (32 VUs) |
+|---|---|--:|--:|--:|
+| R2 | Laravel Rust, raw SQL | 10,616 | 94 | 5.0 ms |
+| Sre | Symfony on ReactPHP, raw SQL (his, unmodified) | 9,911 | 99 | 4.3 ms |
+| R1 | Laravel Rust, ORM (his, unmodified) | 8,638 | 116 | 6.6 ms |
+
+1. **On the same pairs, the order holds in every round.** Per round, R2 uses 5.5%, 5.2% and 2.1% less CPU per
+   request than Sre. Sre uses 15.8%, 14.5% and 17.3% less than R1.
+2. **His ReactPHP entry beats his Laravel Rust entry.** Sre serves 15% more requests per second than R1, at 14%
+   less CPU per request. His post's headline holds for the entries he submitted.
+3. **Laravel Rust beats it when it runs the same SQL.** R2 serves 7% more requests per second than Sre, at 5% less
+   CPU per request. The gap is small: Laravel Rust's ORM costs R1 more (19% more CPU per request than R2) than
+   Rust gains over PHP here.
+4. **The missing warm-ups cost every entry about the same.** Against the earlier batches, which had no warm-ups,
+   CPU per request is 7.2% lower for R2, 8.3% for R1 and 8.5% for Sre. The batches also ran on different pairs,
+   so not all of this is the warm-up. The shift is the same for all 3, so the earlier batches' comparisons hold.
+   Their absolute CPU per request is probably about 8% high.
+
+### Where the CPU goes (local profile)
+
+`perf` on a laptop (AMD Ryzen 7 7840HS), each server pinned to 1 core, `bench/sat.js` at 32 VUs
+(`bench/profile/`, `results/h2h/profile/`). The laptop's clock speed changes under load, so these give the shares of
+the work, not the CPU per request.
+
+| Share of server CPU | R2 | R1 | Sre |
+|---|--:|--:|--:|
+| The language's own code (Rust: app, framework, async runtime; PHP: interpreter, JIT, extensions) | 18.5% | 34.7% | 56.5% |
+| SQLite | 39.2% | 12.2% | 20.0% |
+| Kernel (TCP, system calls) | 27.4% | 32.4% | 19.3% |
+| libc (malloc, memcpy, locks) | 13.8% | 19.5% | 3.3% |
+| System calls per request | 10.0 | 13.2 | 6.8 |
+
+5. **Rust's own code is a small part of the work.** In R2 it is 18.5% of the CPU. Most of the rest is SQLite and
+   the kernel, which cost the same whatever language calls them. So Rust's speed applies to about a fifth of R2's
+   work, and to about a third of R1's.
+6. **Laravel Rust pays costs that Sre avoids.** Each has a cause in the code or the counters:
+   - **R2 compiles its SQL on every request**: about 10% of its CPU (`sqlite3RunParser`, `yy_reduce`,
+     `resolveExprStep`). Laravel Rust keeps compiled statements only for queries it marks `persistent`, and its raw
+     `db::query!` calls aren't. R1's profile shows no SQL compiling, so its ORM's queries are kept. Sre keeps its statements in a pool
+     (`src/Doctrine/StatementReuse/`).
+   - **The Rust entries read database pages with system calls**: 4.3 (R2) and 3.4 (R1) `pread64` calls per
+     request, against 0.01 for Sre. Sre's one connection keeps its pages in SQLite's cache. A likely cause is
+     Laravel Rust's pool of several connections, where one connection's write makes the others read pages again.
+     This is not confirmed.
+   - **The Rust entries hand work between threads**: 1.5 (R2) and 3.7 (R1) `futex` calls per request, against 0
+     for Sre, which runs on one thread. On 1 core, Laravel Rust's async runtime runs 4 threads.
+7. **So a PHP entry can beat a Rust framework here.** Sre's PHP code is slower than Rust code, but it is about half
+   of Sre's work. Sre makes fewer system calls, reuses its compiled SQL, and keeps its pages cached. On 1 core with
+   SQLite, those choices matter about as much as the language.
 
 ## Tables: the 3 scored rounds
 
@@ -460,3 +525,39 @@ Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 2,497
   - round-1 `step-S1-40000u`: server ('cg',): rc=2
   - round-2 `step-S1-40000u`: server ('cg',): rc=2
   - round-3 `step-S1-40000u`: server ('cg',): rc=2
+
+## Tables: the head-to-head batch
+
+
+### Saturated throughput (bench/sat.js, no think time, 90 s measured)
+
+#### 32 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,911 | 9,622 | 9,948 | 9,948 | 9,911 | 9,622 | 3.1 | 3.6 | 4.3 | 0.00% |
+| R1 Laravel Rust, ORM (his) | 8,638 | 8,089 | 8,639 | 8,639 | 8,638 | 8,089 | 3.5 | 5.7 | 6.6 | 0.00% |
+| R2 Laravel Rust, raw SQL | 10,616 | 9,989 | 10,845 | 10,845 | 10,616 | 9,989 | 2.9 | 4.1 | 5.0 | 0.00% |
+
+#### 64 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,994 | 9,566 | 10,184 | 9,994 | 10,184 | 9,566 | 6.1 | 6.9 | 16.5 | 0.00% |
+| R1 Laravel Rust, ORM (his) | 8,436 | 7,867 | 8,538 | 8,436 | 8,538 | 7,867 | 7.4 | 11.2 | 13.0 | 0.00% |
+| R2 Laravel Rust, raw SQL | 10,688 | 9,908 | 10,736 | 10,688 | 10,736 | 9,908 | 5.8 | 7.6 | 8.7 | 0.00% |
+
+### CPU per request and peak memory (32-VU saturation run)
+
+| Entry | CPU µs/request (median) | range | server CPU use | peak memory MiB (median) | range |
+|---|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 99 | 97–102 | 97% | 68 | 68–68 |
+| R1 Laravel Rust, ORM (his) | 116 | 116–123 | 99% | 47 | 46–48 |
+| R2 Laravel Rust, raw SQL | 94 | 92–100 | 99% | 58 | 51–64 |
+
+### Validity checks
+
+- Highest mean k6-box CPU in any run: 25.7% (sat-R2-64vu). Runs above 70% are invalid: none.
+- Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
+- Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): none.
+- Failed or excluded runs: none.

@@ -1,0 +1,12 @@
+{
+  "seed": "round-1",
+  "python_random": "random.Random(seed)",
+  "phases": {
+    "sweep": [],
+    "saturation": [
+      "R2",
+      "R1",
+      "Sre"
+    ]
+  }
+}
