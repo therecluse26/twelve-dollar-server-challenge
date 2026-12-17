@@ -137,7 +137,6 @@ for e in entries_present('rate'):
 out.append(table(['Entry', 'p50 ms', 'p95 ms', 'p95 range', 'p99 ms', 'p99 range', 'errors', 'achieved req/s'], rows))
 
 # ------------------------------------------------------------------ worker sweep
-out.append('\n## Worker sweep (32 VUs, 60 s, req/s)\n')
 rows = []
 for e in ['S1', 'S2', 'L1', 'L2']:
     sw = [load(r, 'sweep.json') for r in rounds]
@@ -146,7 +145,9 @@ for e in ['S1', 'S2', 'L1', 'L2']:
     for r, s in zip(RN, sw):
         v = s.get('req_per_s', {}).get(e, {})
         rows.append([NAMES[e], r, fmt(v.get('1')), fmt(v.get('2')), fmt(v.get('4')), s.get('best', {}).get(e, '–')])
-out.append(table(['Entry', 'Round', '1 worker', '2 workers', '4 workers', 'best'], rows))
+if rows:  # a batch without a sweep has none
+    out.append('\n## Worker sweep (32 VUs, 60 s, req/s)\n')
+    out.append(table(['Entry', 'Round', '1 worker', '2 workers', '4 workers', 'best'], rows))
 
 # ------------------------------------------------------------------ search steps
 out.append('\n## Score search steps (users: pass or FAIL)\n')

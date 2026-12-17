@@ -94,19 +94,64 @@ the 3 rounds are reported with their spread.
 - The SQLite versions differ by stack: 3.45.2 in FrankenPHP's binary, 3.54.1 bundled with rusqlite.
 - The score search holds each step for 60 s. Only the confirm run holds for the README's 5 minutes.
 - The Laravel preload list is broader than S1's (2,410 classes against 727), because Laravel writes no list.
-- Not run: his Symfony ReactPHP entry, Laravel Go and Bash. The Swoole batch below adds his Symfony Swoole entry and
-  Laravel on Octane's Swoole server.
+- Not run in the main rounds: his Symfony Swoole and ReactPHP entries, Laravel Go and Bash. The Swoole and ReactPHP
+  batches below add his Swoole and ReactPHP entries, and Laravel on Octane's Swoole server. Laravel Go and Bash
+  weren't run.
 - The OOM journal for S1 was read over SSH during the run and copied by hand. The harness doesn't save it.
 
 ## Deviations
 
-None in the 3 scored rounds. The Swoole batch was added to METHODOLOGY.md, and committed, before it ran.
+None in the 3 scored rounds. The Swoole and ReactPHP batches were added to METHODOLOGY.md, and committed, before
+they ran. The Swoole batch's first run was stopped and redone in full, for a defect in L2sw (below, and
+METHODOLOGY.md's Deviations).
 
 ## Swoole batch
 
-Running: see [METHODOLOGY.md](METHODOLOGY.md#swoole-batch-added-2026-12-16-before-it-ran).
+L2 (Laravel on FrankenPHP, the anchor), Ssw (his Symfony Swoole entry, unmodified) and L2sw (L2 on Octane's Swoole
+server, with Ssw's PHP build and Swoole settings), 3 rounds on 3 new pairs: run `bench-20261217-013652`, from commit
+`ab91190`, 20:37 to 22:36 US Eastern (118 minutes, about $2.58). Every entry passed 42/42 in every round. No run
+failed, and no result spread more than 10% between rounds.
 
-## Tables (3 scored rounds)
+| | Entry | Score (users) | Saturated req/s (32 VUs) | CPU µs per request | p99 at a fixed rate |
+|---|---|--:|--:|--:|--:|
+| Ssw | Symfony on Swoole, raw SQL (his, unmodified) | 50,250 | 8,416 | 116 | 5.0 ms |
+| L2sw | Laravel on Octane's Swoole server, S1's raw SQL | 11,500 | 1,457 | 679 | 23.8 ms |
+| L2 | Laravel on FrankenPHP, S1's raw SQL (the anchor) | 10,500 | 1,292 | 773 | 2.8 ms |
+
+1. **The anchor reproduces.** L2 scores 10,250 to 10,500 users here, inside its 9,750 to 11,500 in the main rounds.
+2. **Swoole gains Laravel about 10%.** On the same pairs, L2sw scores 10% more users than L2, serves 13% more
+   requests per second saturated, and uses 12% less CPU per request.
+3. **On the same Swoole build and settings, Symfony serves 5.8 times Laravel's requests per second** (8,416 against
+   1,457), at 5.9 times less CPU per request (116 µs against 679 µs), with the same SQL. It scores 4.4 times the
+   users (50,250 against 11,500).
+4. **Ssw is the fastest PHP entry measured.** Its CPU per request (116 µs) is between R1's (126 µs) and R2's (101 µs)
+   in the main rounds, and below S1's (189 µs). Those are other pairs, so the comparison is approximate. The ReactPHP
+   batch runs Ssw and S1 on the same pairs.
+5. **Its score is at the shared limit near 50,000 users.** Ssw stops between 48,750 and 50,500 users, as R1 and R2
+   do, with the server's CPU 60% busy at its score. The servers' kernel counters show the listen queue overflowing
+   (196,123 and 209,191 times in rounds 2 and 3) and about 13,000 SYN retransmissions a round. A retransmitted SYN
+   waits 1 s, past the 500 ms p95 limit. The counters cover a whole round, so they can't be split by entry. Kernel
+   settings are Ubuntu's defaults (`somaxconn` 4,096, `tcp_max_syn_backlog` 256), which the challenge doesn't let an
+   entry change. Scores near 50,000 may not rank Ssw, R1 and R2; their saturated req/s and CPU per request do.
+6. **L2sw has a latency tail and connection resets.** At the fixed rate, with its server about half busy, its p99 is
+   19.8 to 32.3 ms, against 2.7 to 2.9 ms for L2 and 3.0 to 7.3 ms for Ssw. In its saturation runs, 0.41% (32 VUs)
+   and 0.79% (64 VUs) of requests fail, all with "connection reset by peer", and all on the two POST routes (likes
+   and new posts). L2 and Ssw have none. Its server logs show no exception. The cause isn't measured.
+7. **Ssw's droplet ratio matches the others.** It scores 50,250 here and 28,000 on the leaderboard (×1.79), as S1
+   (×1.84) and L0 (×1.80).
+
+### The first run, stopped
+
+The batch's first run (`bench-20261217-005914`) was stopped 33 minutes in. L2sw had Octane's tick on: every second
+it sends a Swoole task, and L2sw has no task workers (as Ssw), so Swoole threw on each one, 27 times in each round's
+audit log, and the worker stalled for about 3 s. Its fixed-rate p99 was 357 to 491 ms. With `'tick' => false`, the
+batch was redone in full. The first run cost about $0.74, and its partial results are in `results/swoole-aborted-1/`.
+
+## ReactPHP batch
+
+Running: see [METHODOLOGY.md](METHODOLOGY.md#reactphp-batch-added-2026-12-16-before-it-ran).
+
+## Tables: the 3 scored rounds
 
 ### The challenge score (users passing the 5-minute hold)
 
@@ -224,3 +269,70 @@ Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 268 r
   - round-1 `step-S1-40000u`: server ('cg',): rc=2
   - round-1 `step-S1-37500u`: server ('cg',): rc=2
   - round-2 `step-S1-40000u`: server ('cg',): rc=2
+
+## Tables: the Swoole batch
+
+### The challenge score (users passing the 5-minute hold)
+
+| Entry | Median | Min | Max | R1 | R2 | R3 | req/s at the score | server CPU at the score | peak memory MiB at the score |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | 50,250 | 48,750 | 50,250 | 50,250 | 48,750 | 50,250 | 4,690 | 60% | 548 |
+| L2 Laravel tuned, raw SQL | 10,500 | 10,250 | 10,500 | 10,250 | 10,500 | 10,500 | 979 | 81% | 739 |
+| L2sw Laravel on Octane Swoole, raw SQL | 11,500 | 11,250 | 11,750 | 11,750 | 11,250 | 11,500 | 1,075 | 81% | 315 |
+
+### Saturated throughput (bench/sat.js, no think time, 90 s measured)
+
+#### 32 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | 8,416 | 8,352 | 8,420 | 8,416 | 8,420 | 8,352 | 3.4 | 6.6 | 7.6 | 0.00% |
+| L2 Laravel tuned, raw SQL | 1,292 | 1,292 | 1,299 | 1,292 | 1,299 | 1,292 | 24.3 | 28.7 | 30.9 | 0.00% |
+| L2sw Laravel on Octane Swoole, raw SQL | 1,457 | 1,449 | 1,465 | 1,449 | 1,465 | 1,457 | 20.1 | 31.2 | 40.4 | 0.41% |
+
+#### 64 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | 8,512 | 8,421 | 8,622 | 8,421 | 8,622 | 8,512 | 7.0 | 12.4 | 16.6 | 0.00% |
+| L2 Laravel tuned, raw SQL | 1,281 | 1,280 | 1,292 | 1,292 | 1,281 | 1,280 | 49.1 | 54.8 | 57.9 | 0.00% |
+| L2sw Laravel on Octane Swoole, raw SQL | 1,440 | 1,426 | 1,447 | 1,447 | 1,440 | 1,426 | 41.4 | 49.5 | 82.3 | 0.79% |
+
+### CPU per request and peak memory (32-VU saturation run)
+
+| Entry | CPU µs/request (median) | range | server CPU use | peak memory MiB (median) | range |
+|---|--:|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | 116 | 115–116 | 96% | 72 | 72–73 |
+| L2 Laravel tuned, raw SQL | 773 | 769–773 | 100% | 266 | 265–266 |
+| L2sw Laravel on Octane Swoole, raw SQL | 679 | 676–682 | 99% | 316 | 315–316 |
+
+### Latency at a fixed request rate (bench/rate.js, 2 minutes)
+
+Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 646 req/s, R2: 650 req/s, R3: 646 req/s
+
+| Entry | p50 ms | p95 ms | p95 range | p99 ms | p99 range | errors | achieved req/s |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | 0.3 | 0.4 | 0.4–0.4 | 5.0 | 3.0–7.3 | 0.00% | 646.0 |
+| L2 Laravel tuned, raw SQL | 0.9 | 1.2 | 1.2–1.2 | 2.8 | 2.7–2.9 | 0.00% | 646.7 |
+| L2sw Laravel on Octane Swoole, raw SQL | 0.7 | 2.0 | 1.9–2.8 | 23.8 | 19.8–32.3 | 0.02% | 646.3 |
+
+### Score search steps (users: pass or FAIL)
+
+| Entry | Round | Search steps | Score | Confirm runs |
+|---|--:|--:|--:|--:|
+| Ssw Symfony on Swoole, raw SQL (his) | R1 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 pass, 50,250 pass | 50,250 | 1 |
+| Ssw Symfony on Swoole, raw SQL (his) | R2 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 FAIL, 47,500 pass, 48,250 pass, 48,500 pass, 48,750 pass | 48,750 | 1 |
+| Ssw Symfony on Swoole, raw SQL (his) | R3 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 pass, 50,250 pass | 50,250 | 1 |
+| L2 Laravel tuned, raw SQL | R1 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 FAIL, 10,500 pass, 10,750 FAIL | 10,250 | 2 |
+| L2 Laravel tuned, raw SQL | R2 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 FAIL, 10,500 pass, 10,750 FAIL | 10,500 | 1 |
+| L2 Laravel tuned, raw SQL | R3 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 FAIL, 10,500 pass, 10,750 FAIL | 10,500 | 1 |
+| L2sw Laravel on Octane Swoole, raw SQL | R1 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 pass, 11,750 pass, 12,000 FAIL | 11,750 | 1 |
+| L2sw Laravel on Octane Swoole, raw SQL | R2 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 pass, 11,750 FAIL, 11,500 FAIL | 11,250 | 1 |
+| L2sw Laravel on Octane Swoole, raw SQL | R3 | 5,000 pass, 10,000 pass, 20,000 FAIL, 15,000 FAIL, 12,500 FAIL, 11,250 pass, 11,750 FAIL, 11,500 pass | 11,500 | 1 |
+
+### Validity checks
+
+- Highest mean k6-box CPU in any run: 34.6% (step-Ssw-64000u). Runs above 70% are invalid: none.
+- Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
+- Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): none.
+- Failed or excluded runs: none.
