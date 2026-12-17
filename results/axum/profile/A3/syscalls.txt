@@ -1,0 +1,10 @@
+7.70 system calls per request (13672 req/s, 30 s)
+    5.16  fcntl
+    0.99  writev
+    0.99  recvfrom
+    0.49  pwrite64
+    0.04  epoll_wait
+    0.02  pread64
+    0.00  fsync
+    0.00  newfstat
+    0.00  ftruncate

@@ -283,6 +283,48 @@ This section is committed before the batch runs.
   (`MAX_HOURS=1`). Spent before it: about $12.52.
 - **Not a score**: this batch gives no challenge score. The scores stay those of the earlier batches.
 
+## Axum batch (added 2026-12-17, before it ran)
+
+Added at the user's request. The head-to-head batch and the profile showed that Laravel Rust's own costs decide its
+gap to Sre: R1's ORM, SQL compiled again on every request, and a driver that runs each connection on its own thread.
+This batch measures Rust web code without Laravel Rust's conventions: plain Axum, with raw SQL and with 2 Rust ORMs.
+This section is committed before the batch runs.
+
+- **New entries** (all 3 pass `test/test.sh` 42/42 locally; same Rust 1.99.1, release profile, Axum 0.8.9, hyper
+  1.13.1, tokio 1.54.1, jsonwebtoken 10.4.0 and bundled SQLite, libsqlite3-sys 0.40.0, as R2):
+  - **A1** (`rust-axum-rawsql-therecluse26`): Axum with rusqlite and R2's SQL, statement for statement. Each runtime
+    thread has its own connection and calls SQLite directly (1 worker thread, so 1 connection, on 1 vCPU). Compiled
+    statements are reused. A1 against R2: Laravel Rust's framework and database layer, with the same SQL.
+  - **A3** (`rust-axum-diesel-therecluse26`): A1 with Diesel 2.4.1, and the same queries as R1's models: the feed is
+    20 posts with a like-count subquery, then their authors with `IN`; one post is 3 queries; a like finds the post,
+    then inserts or ignores. A1's connection handling, so A3 against A1 is the ORM only.
+  - **A2** (`rust-axum-seaorm-therecluse26`): A3's queries with SeaORM 2.0.4 on sqlx 0.9.1, with SeaORM's defaults:
+    its pool, where each connection runs on its own thread and gets each query over a channel, and sqlx's
+    statement cache. Only its statement log is off. A2 against A3: an async ORM against a typed ORM without async.
+  - The 3 share `src/api.rs`: R2's JWT check, id and body rules, and error bodies. No other tuning: tokio's default
+    runtime, Axum's default server, no group commit.
+- **Anchors**: R2 (as in the main rounds) and Sre (unmodified), which tie this batch to the head-to-head batch.
+- **What it shows**: saturated req/s and CPU per request on the same pairs. The questions: how much less CPU per
+  request plain Axum uses than Laravel Rust with the same SQL (A1 against R2), what each ORM costs (A3 and A2
+  against A1), and where Sre falls among them.
+- **Plan**: the head-to-head batch's. Tests, audit (it records every SQL statement each entry sends) and saturation
+  (32 and 64 VUs). No fixed-rate runs and no score search (`SKIP=rate,score`). 3 rounds in parallel, one pair each.
+  `run-all.sh` with `ENTRIES=entries-axum.conf BATCH=axum SKIP=rate,score`. Results in `results/axum/round-N/`.
+- **Budget**: the head-to-head batch cost $0.99 for 3 entries, so about $0.33 per entry: 5 × $0.33 ≈ $1.65. Capped
+  at $2.00 (`CAP_USD=2.00`); each instance also stops after 1.5 hours (`MAX_HOURS=1.5`). Spent before it: about
+  $13.51.
+- **Local profile first**: the head-to-head profile (`bench/profile/`) of A1, A2, A3, R2, R1 and Sre, in one
+  session on the same laptop, with output in `results/axum/profile/`. As before, its shares of work are what it
+  measures. Its CPU per request varies with the laptop's clock.
+- **Not a score**: this batch gives no challenge score.
+- **Found in the local profile, before the batch ran**: A1 compiles its 2 read statements again on every request,
+  as R2 does (about 12% and 10% of their CPU), although both keep them in rusqlite's statement cache. SQLite 3.54.1
+  marks a statement for re-preparing when a bound integer may change its plan (`LIMIT ?1`; `p.id = ?1` with a join),
+  and rusqlite's cache calls `sqlite3_clear_bindings`, which expires every marked statement
+  (`bench/profile/reprepare/`). STAT4 is not the cause: A1 and R2 built without it (`A1-nostat4`, `R2-nostat4` in
+  `results/axum/profile/`) compile as much. The batch runs A1 as planned, with this cost. It is one of the
+  costs that A1 and R2 share, and Sre doesn't pay.
+
 ## Pilots (before the scored rounds, not scored)
 
 Three pilot runs (shorter durations, S1, L1 and R2 measured; every entry tested and audited) tested the harness on

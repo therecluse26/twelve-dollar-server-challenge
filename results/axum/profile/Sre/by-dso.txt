@@ -1,0 +1,23 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 55K of event 'cycles:P'
+# Event count (approx.): 106293322925
+#
+# Overhead  Shared Object                          
+# ........  .......................................
+#
+    33.25%  php8.5                                 
+    21.32%  [JIT] tid 184                          
+    20.16%  libsqlite3.so.0.8.6                    
+    19.93%  [kernel.kallsyms]                      
+     3.56%  libc.so.6                              
+     0.52%  pdo.so                                 
+     0.33%  ev.so                                  
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

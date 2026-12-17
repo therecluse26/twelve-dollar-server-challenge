@@ -1,0 +1,5 @@
+GET /posts/:id (R2, A1)          one statement:    2   prepare_cached: 1000  (re-prepares per 1,000 runs)
+GET /feed (R2, A1), LIMIT ?1     one statement:    1   prepare_cached: 1000  (re-prepares per 1,000 runs)
+GET /feed, LIMIT 20 in the SQL   one statement:    0   prepare_cached:    0  (re-prepares per 1,000 runs)
+posts by id, no join             one statement:    0   prepare_cached:    0  (re-prepares per 1,000 runs)
+posts by id, with join           one statement:    2   prepare_cached: 1000  (re-prepares per 1,000 runs)

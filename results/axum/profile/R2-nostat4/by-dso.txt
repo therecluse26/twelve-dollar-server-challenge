@@ -1,0 +1,20 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 73K of event 'cycles:P'
+# Event count (approx.): 118663706517
+#
+# Overhead  Shared Object                          
+# ........  .......................................
+#
+    55.11%  twelve-dollar-laravel-rust-rawsql      
+    29.68%  [kernel.kallsyms]                      
+    14.30%  libc.so.6                              
+     0.63%  [vdso]                                 
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

@@ -1,0 +1,2 @@
+cold 90 s: req/s 13654  failed 0.00%  cpu 61.3 us/req  (1228882 requests)
+warm 60 s: req/s 10873  failed 0.00%  cpu 72.7 us/req  (652464 requests)

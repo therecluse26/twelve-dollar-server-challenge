@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Writes results/h2h/profile/summary.csv from the perf outputs: each entry's shares of CPU by kind of work, the
+"""Writes summary.csv in results/h2h/profile (or in $OUT, for the entries given as arguments) from the perf outputs: each entry's shares of CPU by kind of work, the
 share spent compiling SQL, and system calls per request. Shares: Rust from by-sym.txt (SQLite is compiled into the
 binary: its C names are unmangled), PHP from by-dso.txt (many JIT functions are too small for by-sym.txt)."""
-import csv, re
+import csv, os, re, sys
 from pathlib import Path
-P = Path(__file__).resolve().parents[2] / 'results' / 'h2h' / 'profile'
-NAMES = {'R2': 'Laravel Rust, raw SQL', 'R1': 'Laravel Rust, ORM (his)', 'Sre': 'Symfony on ReactPHP (his)'}
+P = Path(os.environ.get('OUT') or Path(__file__).resolve().parents[2] / 'results' / 'h2h' / 'profile')
+NAMES = {'R2': 'Laravel Rust, raw SQL', 'R1': 'Laravel Rust, ORM (his)', 'Sre': 'Symfony on ReactPHP (his)',
+         'A1': 'Axum, raw SQL', 'A2': 'Axum, SeaORM', 'A3': 'Axum, Diesel',
+         'A1-nostat4': 'Axum, raw SQL, SQLite without STAT4', 'R2-nostat4': 'Laravel Rust, raw SQL, SQLite without STAT4'}
 COMPILE = re.compile(r'(sqlite3RunParser|yy_reduce|sqlite3GetToken|resolve|sqlite3Walk|sqlite3Select|sqlite3Where'
                      r'|sqlite3Expr|sqlite3Prepare|sqlite3LocateTable|sqlite3FindTable|sqlite3Resolve|sqlite3Code'
                      r'|sqlite3VdbeMake|sqlite3VdbeAdd|lookupName|exprAnalyze)')
@@ -20,7 +22,7 @@ def lines(path, sym):
 
 
 rows = []
-for e in ('R2', 'Sre', 'R1'):
+for e in sys.argv[1:] or ('R2', 'Sre', 'R1'):
     c = dict(own=0.0, sqlite=0.0, kernel=0.0, libc=0.0, compile=0.0)
     for p, dso, k, s in lines(P / e / 'by-sym.txt', True):
         if 'sqlite' in dso or (dso.startswith('twelve-dollar') and not re.match(r'_R|_ZN|__rust|rust_|<', s)):

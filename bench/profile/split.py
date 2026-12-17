@@ -1,4 +1,4 @@
-import re, sys, collections
+import os, re, sys, collections
 def split(path):
     c = collections.Counter(); top = collections.defaultdict(list)
     for l in open(path, errors='replace'):
@@ -15,6 +15,6 @@ def split(path):
         c[cat] += p; top[cat].append((p, sym[:90]))
     return c, top
 for e in sys.argv[1:]:
-    c, top = split(f'{sys.path[0]}/../../results/h2h/profile/{e}/by-sym.txt')
+    c, top = split(f"{os.environ.get('OUT', sys.path[0] + '/../../results/h2h/profile')}/{e}/by-sym.txt")
     print(f'== {e}  (total {sum(c.values()):.1f}%)')
     for k, v in c.most_common(): print(f'  {v:5.1f}%  {k}')

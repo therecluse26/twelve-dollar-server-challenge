@@ -9,11 +9,12 @@ import statistics
 import sys
 from pathlib import Path
 
-ORDER = ['S1', 'S1*', 'S2', 'Ssw', 'Sre', 'L0', 'L1', 'L2', 'L2sw', 'R1', 'R2']
+ORDER = ['S1', 'S1*', 'S2', 'Ssw', 'Sre', 'L0', 'L1', 'L2', 'L2sw', 'R1', 'R2', 'A1', 'A2', 'A3']
 NAMES = {
     'S1': 'S1 Symfony, raw SQL (his)', 'S1*': 'S1* Symfony, raw SQL (his), best workers',
     'S2': 'S2 Symfony, Doctrine ORM', 'L0': 'L0 Laravel, Eloquent (his)', 'L1': 'L1 Laravel tuned, Eloquent',
     'L2': 'L2 Laravel tuned, raw SQL', 'R1': 'R1 Laravel Rust, ORM (his)', 'R2': 'R2 Laravel Rust, raw SQL',
+    'A1': 'A1 Axum, raw SQL', 'A2': 'A2 Axum, SeaORM', 'A3': 'A3 Axum, Diesel',
     'Ssw': 'Ssw Symfony on Swoole, raw SQL (his)', 'L2sw': 'L2sw Laravel on Octane Swoole, raw SQL',
     'Sre': 'Sre Symfony on ReactPHP, raw SQL (his)',
 }

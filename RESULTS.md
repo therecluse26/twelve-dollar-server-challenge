@@ -256,18 +256,29 @@ the work, not the CPU per request.
    the kernel, which cost the same whatever language calls them. So Rust's speed applies to about a fifth of R2's
    work, and to about a third of R1's.
 6. **Laravel Rust pays costs that Sre avoids.** Each has a cause in the code or the counters:
-   - **R2 compiles its SQL on every request**: about 10% of its CPU (`sqlite3RunParser`, `yy_reduce`,
-     `resolveExprStep`). Laravel Rust keeps compiled statements only for queries it marks `persistent`, and its raw
-     `db::query!` calls aren't. R1's profile shows no SQL compiling, so its ORM's queries are kept. Sre keeps its statements in a pool
-     (`src/Doctrine/StatementReuse/`).
+   - **R2 compiles its 2 read statements again on every request**: about 10% of its CPU (`sqlite3RunParser`,
+     `yy_reduce`, `resolveExprStep`). It does keep them in rusqlite's statement cache. *Corrected on 2026-12-17: an
+     earlier version said that Laravel Rust keeps only the queries it marks `persistent`. A probe on SQLite's prepare
+     function then showed no fresh compiles in R2, only re-prepares.* The cause:
+     - SQLite 3.54.1, the version the Rust entries bundle, marks a statement for re-preparing when a bound integer
+       may change its plan. R2's reads are marked: `LIMIT ?1` in the feed, and `p.id = ?1` with a join for one post.
+     - rusqlite's cache calls `sqlite3_clear_bindings` when it takes a statement back, and that call expires every
+       marked statement. So each read compiles again on its next run.
+     - `bench/profile/reprepare/` shows it: 1,000 re-prepares in 1,000 runs through the cache, against 0 to 2 for
+       one statement run again and again. With `LIMIT 20` in the SQL text, the feed has none.
+     - STAT4 is not the cause: R2 and A1 built with `-USQLITE_ENABLE_STAT4` compile as much
+       (`results/axum/profile/`).
+     - R1's profile shows no SQL compiling. Sre's shows none either: it runs Ubuntu's SQLite 3.45.1 through PDO, and
+       keeps its statements in a pool (`src/Doctrine/StatementReuse/`).
    - **The Rust entries read database pages with system calls**: 4.3 (R2) and 3.4 (R1) `pread64` calls per
      request, against 0.01 for Sre. Sre's one connection keeps its pages in SQLite's cache. A likely cause is
      Laravel Rust's pool of several connections, where one connection's write makes the others read pages again.
      This is not confirmed.
    - **The Rust entries hand work between threads**: 1.5 (R2) and 3.7 (R1) `futex` calls per request, against 0
-     for Sre, which runs on one thread. On 1 core, Laravel Rust's async runtime runs 4 threads.
+     for Sre, which runs on one thread. On 1 core, R2's server runs 4 threads: Laravel Rust's SQLite driver gives
+     each connection its own thread, and sends it each query over a channel.
 7. **So a PHP entry can beat a Rust framework here.** Sre's PHP code is slower than Rust code, but it is about half
-   of Sre's work. Sre makes fewer system calls, reuses its compiled SQL, and keeps its pages cached. On 1 core with
+   of Sre's work. Sre makes fewer system calls, doesn't compile its SQL again, and keeps its pages cached. On 1 core with
    SQLite, those choices matter about as much as the language.
 
 ## Tables: the 3 scored rounds

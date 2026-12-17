@@ -1,0 +1,132 @@
+Installing dependencies from lock file
+Verifying lock file contents can be installed on current platform.
+Package operations: 57 installs, 0 updates, 0 removals
+  - Downloading symfony/flex (v2.12.0)
+  - Downloading symfony/runtime (v8.2.0)
+  - Downloading symfony/deprecation-contracts (v3.8.1)
+  - Downloading psr/container (2.0.2)
+  - Downloading symfony/service-contracts (v3.8.1)
+  - Downloading symfony/polyfill-deepclone (v1.44.1)
+  - Downloading symfony/var-exporter (v8.2.0)
+  - Downloading symfony/routing (v8.2.0)
+  - Downloading symfony/polyfill-php85 (v1.44.0)
+  - Downloading symfony/polyfill-mbstring (v1.44.1)
+  - Downloading symfony/http-foundation (v8.2.0)
+  - Downloading psr/event-dispatcher (1.0.0)
+  - Downloading symfony/event-dispatcher-contracts (v3.8.1)
+  - Downloading symfony/event-dispatcher (v8.2.0)
+  - Downloading symfony/var-dumper (v8.2.0)
+  - Downloading psr/log (3.0.2)
+  - Downloading symfony/error-handler (v8.2.0)
+  - Downloading symfony/http-kernel (v8.2.0)
+  - Downloading symfony/finder (v8.2.0)
+  - Downloading symfony/filesystem (v8.2.0)
+  - Downloading symfony/dependency-injection (v8.2.0)
+  - Downloading symfony/config (v8.2.0)
+  - Downloading psr/cache (3.0.0)
+  - Downloading symfony/cache-contracts (v3.8.1)
+  - Downloading symfony/cache (v8.2.0)
+  - Downloading symfony/framework-bundle (v8.2.0)
+  - Downloading doctrine/event-manager (2.1.1)
+  - Downloading doctrine/deprecations (1.2.0)
+  - Downloading doctrine/persistence (4.2.1)
+  - Downloading symfony/doctrine-bridge (v8.2.0)
+  - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+  - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+  - Downloading symfony/string (v8.2.0)
+  - Downloading symfony/console (v8.2.0)
+  - Downloading doctrine/sql-formatter (1.5.4)
+  - Downloading doctrine/dbal (4.6.0)
+  - Downloading doctrine/doctrine-bundle (3.4.2)
+  - Downloading psr/clock (1.0.0)
+  - Downloading react/promise (v3.3.0)
+  - Downloading react/cache (v1.2.0)
+  - Downloading react/event-loop (v1.6.0)
+  - Downloading evenement/evenement (v3.0.2)
+  - Downloading react/stream (v1.4.0)
+  - Downloading react/dns (v1.14.0)
+  - Downloading react/socket (v1.17.0)
+  - Downloading symfony/dotenv (v8.2.0)
+  - Downloading symfony/type-info (v8.2.0)
+  - Downloading symfony/json-streamer (v8.2.0)
+  - Downloading symfony/property-info (v8.2.0)
+  - Downloading symfony/password-hasher (v8.2.0)
+  - Downloading symfony/security-core (v8.2.0)
+  - Downloading symfony/property-access (v8.2.0)
+  - Downloading symfony/security-http (v8.2.0)
+  - Downloading symfony/security-csrf (v8.2.0)
+  - Downloading symfony/clock (v8.2.0)
+  - Downloading symfony/security-bundle (v8.2.0)
+  - Downloading symfony/yaml (v8.2.0)
+  - Installing symfony/flex (v2.12.0): Extracting archive
+  - Installing symfony/runtime (v8.2.0): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+  - Installing symfony/var-exporter (v8.2.0): Extracting archive
+  - Installing symfony/routing (v8.2.0): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing symfony/http-foundation (v8.2.0): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+  - Installing symfony/event-dispatcher (v8.2.0): Extracting archive
+  - Installing symfony/var-dumper (v8.2.0): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing symfony/error-handler (v8.2.0): Extracting archive
+  - Installing symfony/http-kernel (v8.2.0): Extracting archive
+  - Installing symfony/finder (v8.2.0): Extracting archive
+  - Installing symfony/filesystem (v8.2.0): Extracting archive
+  - Installing symfony/dependency-injection (v8.2.0): Extracting archive
+  - Installing symfony/config (v8.2.0): Extracting archive
+  - Installing psr/cache (3.0.0): Extracting archive
+  - Installing symfony/cache-contracts (v3.8.1): Extracting archive
+  - Installing symfony/cache (v8.2.0): Extracting archive
+  - Installing symfony/framework-bundle (v8.2.0): Extracting archive
+  - Installing doctrine/event-manager (2.1.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing doctrine/persistence (4.2.1): Extracting archive
+  - Installing symfony/doctrine-bridge (v8.2.0): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/string (v8.2.0): Extracting archive
+  - Installing symfony/console (v8.2.0): Extracting archive
+  - Installing doctrine/sql-formatter (1.5.4): Extracting archive
+  - Installing doctrine/dbal (4.6.0): Extracting archive
+  - Installing doctrine/doctrine-bundle (3.4.2): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing react/promise (v3.3.0): Extracting archive
+  - Installing react/cache (v1.2.0): Extracting archive
+  - Installing react/event-loop (v1.6.0): Extracting archive
+  - Installing evenement/evenement (v3.0.2): Extracting archive
+  - Installing react/stream (v1.4.0): Extracting archive
+  - Installing react/dns (v1.14.0): Extracting archive
+  - Installing react/socket (v1.17.0): Extracting archive
+  - Installing symfony/dotenv (v8.2.0): Extracting archive
+  - Installing symfony/type-info (v8.2.0): Extracting archive
+  - Installing symfony/json-streamer (v8.2.0): Extracting archive
+  - Installing symfony/property-info (v8.2.0): Extracting archive
+  - Installing symfony/password-hasher (v8.2.0): Extracting archive
+  - Installing symfony/security-core (v8.2.0): Extracting archive
+  - Installing symfony/property-access (v8.2.0): Extracting archive
+  - Installing symfony/security-http (v8.2.0): Extracting archive
+  - Installing symfony/security-csrf (v8.2.0): Extracting archive
+  - Installing symfony/clock (v8.2.0): Extracting archive
+  - Installing symfony/security-bundle (v8.2.0): Extracting archive
+  - Installing symfony/yaml (v8.2.0): Extracting archive
+Generating optimized autoload files
+49 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+Run composer recipes at any time to see the status of your Symfony recipes.
+
+Executing script cache:clear [OK]
+Executing script assets:install public [OK]
+
+Successfully dumped .env files in .env.local.php
+
+ // Warming up the cache for the prod environment with debug false              
+
+ [OK] Cache for the "prod" environment (debug=false) was successfully warmed.   
+

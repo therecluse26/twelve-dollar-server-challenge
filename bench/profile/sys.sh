@@ -4,10 +4,10 @@
 set -euo pipefail
 IMG="$1" ENTRY="$2" ID="$3"
 P="$(cd "$(dirname "$0")" && pwd)" REPO="$(cd "$(dirname "$0")/../.." && pwd)" K6="${K6:-k6}"
-O="$REPO/results/h2h/profile/$ID"; mkdir -p "$O"; chmod 777 "$O"; C="sys-$ID"
+O="${OUT:-$REPO/results/h2h/profile}/$ID"; mkdir -p "$O"; chmod 777 "$O"; C="sys-$ID"
 docker rm -f "$C" >/dev/null 2>&1 || true
 docker run -d --privileged --name "$C" -v "$REPO:/repo:ro" -v "$O:/out" "$IMG" sleep infinity >/dev/null
-docker exec -i "$C" bash -s "$ENTRY" <<'IN'
+docker exec -i -e LIBSQLITE3_FLAGS="${LIBSQLITE3_FLAGS:-}" "$C" bash -s "$ENTRY" <<'IN'
 set -euo pipefail
 cd /repo/submissions/"$1" && git -c safe.directory=/repo ls-files -z --cached --others --exclude-standard . | tar --null -T - -cf - | (mkdir -p /app && tar -C /app -xf -)
 rm -rf /app/vendor /app/target

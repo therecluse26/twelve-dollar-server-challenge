@@ -44,7 +44,7 @@ esac
 bash "$SERVER" start-dir "$ID" "$DIR" > "$OUT/$ID.start.json"
 BPF_PID=
 if [ "$KIND" = rust ]; then
-  BIN="$(ls "$DIR"/target/release/twelve-dollar-laravel-rust*  | grep -v '\.d$' | head -1)"
+  BIN="$(ls "$DIR"/target/release/twelve-dollar-*  | grep -v '\.d$' | head -1)"
   sed "s#__BIN__#$BIN#g" "$HERE/sqlite-trace.bt" > /tmp/sqlite-trace.bt
   BPFTRACE_MAX_STRLEN=200 bpftrace -B line /tmp/sqlite-trace.bt >> "$LOG" 2> "$OUT/$ID.bpftrace.err" &
   BPF_PID=$!
@@ -112,7 +112,7 @@ case "$FW" in
     python3 "$HERE/bpf2sql.py" < "$LOG" > "$OUT/$ID.sql.txt"
     {
       rustc --version
-      awk '/^name = "(laravel-rust|rusqlite|libsqlite3-sys|tokio|axum|hyper)"$/ { n=$3; getline; print n, $3 }' "$SRC/Cargo.lock"
+      awk '/^name = "(laravel-rust|rusqlite|libsqlite3-sys|tokio|axum|hyper|diesel|sea-orm|sqlx-sqlite)"$/ { n=$3; getline; print n, $3 }' "$SRC/Cargo.lock"
       h="$(ls -d /home/bench/.cargo/registry/src/*/libsqlite3-sys-*/sqlite3/sqlite3.h 2>/dev/null | head -1)"
       [ -n "$h" ] && grep -m1 '#define SQLITE_VERSION ' "$h"
     } > "$OUT/$ID.versions.txt" ;;

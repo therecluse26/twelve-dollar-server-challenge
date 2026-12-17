@@ -1,0 +1,21 @@
+[package]
+name = "twelve-dollar-axum-rawsql"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# The versions in R2's Cargo.lock (rust-laravel-rawsql-therecluse26): the same axum, hyper, tokio, rusqlite, bundled
+# SQLite, jsonwebtoken and serde_json. Only Laravel Rust is gone.
+[dependencies]
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "tokio"] }
+jsonwebtoken = { version = "=10.4.0", default-features = false, features = ["rust_crypto"] }
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "=1.0.157"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "net", "macros"] }
+
+# The same release profile as R2
+[profile.release]
+lto = "thin"
+codegen-units = 1

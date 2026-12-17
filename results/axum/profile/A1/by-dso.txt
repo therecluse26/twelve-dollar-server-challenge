@@ -1,0 +1,19 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 56K of event 'cycles:P'
+# Event count (approx.): 106249680399
+#
+# Overhead  Shared Object                          
+# ........  .......................................
+#
+    61.17%  twelve-dollar-axum-rawsql              
+    26.81%  [kernel.kallsyms]                      
+    11.55%  libc.so.6                              
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

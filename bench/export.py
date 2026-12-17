@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the results as CSV files, one row per entry and round, for the findings dashboard and for anyone who wants
-the numbers in a spreadsheet. Reads results/round-N/ and results/swoole/round-N/ (METHODOLOGY.md).
+the numbers in a spreadsheet. Reads results/round-N/ and each later batch's results/<batch>/round-N/ (METHODOLOGY.md).
 
     python3 bench/export.py results/export
 """
@@ -16,14 +16,15 @@ NAMES = {
     'S1': 'Symfony, raw SQL (his)', 'S1*': 'Symfony, raw SQL (his), best workers', 'S2': 'Symfony, Doctrine ORM',
     'Ssw': 'Symfony on Swoole, raw SQL (his)', 'Sre': 'Symfony on ReactPHP, raw SQL (his)', 'L0': 'Laravel, Eloquent (his)', 'L1': 'Laravel tuned, Eloquent',
     'L2': 'Laravel tuned, raw SQL', 'L2sw': 'Laravel on Octane Swoole, raw SQL', 'R1': 'Laravel Rust, ORM (his)',
-    'R2': 'Laravel Rust, raw SQL',
+    'R2': 'Laravel Rust, raw SQL', 'A1': 'Axum, raw SQL', 'A2': 'Axum, SeaORM', 'A3': 'Axum, Diesel',
 }
 SERVER = {'S1': 'FrankenPHP', 'S1*': 'FrankenPHP', 'S2': 'FrankenPHP', 'L0': 'FrankenPHP', 'L1': 'FrankenPHP',
-          'L2': 'FrankenPHP', 'Ssw': 'Swoole', 'L2sw': 'Swoole', 'Sre': 'ReactPHP', 'R1': 'Laravel Rust', 'R2': 'Laravel Rust'}
+          'L2': 'FrankenPHP', 'Ssw': 'Swoole', 'L2sw': 'Swoole', 'Sre': 'ReactPHP', 'R1': 'Laravel Rust', 'R2': 'Laravel Rust',
+          'A1': 'Axum', 'A2': 'Axum', 'A3': 'Axum'}
 
 
 def rounds():
-    for batch, base in (('main', ROOT / 'results'), ('swoole', ROOT / 'results' / 'swoole'), ('react', ROOT / 'results' / 'react'), ('h2h', ROOT / 'results' / 'h2h')):
+    for batch, base in (('main', ROOT / 'results'), ('swoole', ROOT / 'results' / 'swoole'), ('react', ROOT / 'results' / 'react'), ('h2h', ROOT / 'results' / 'h2h'), ('axum', ROOT / 'results' / 'axum')):
         for d in sorted(base.glob('round-*')):
             if (d / 'runs.jsonl').exists():
                 yield batch, int(d.name.split('-')[1]), d

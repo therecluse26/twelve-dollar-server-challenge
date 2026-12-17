@@ -1,0 +1,9 @@
+[package]
+name = "reprepare"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# R2's and A1's rusqlite and bundled SQLite (3.54.1)
+[dependencies]
+rusqlite = { version = "=0.43.0", features = ["bundled"] }

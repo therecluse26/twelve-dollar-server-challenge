@@ -1,0 +1,9 @@
+entry,name,own_code_pct,sqlite_pct,sql_compile_pct,kernel_pct,libc_pct,syscalls_per_req,pread_per_req,futex_per_req,fcntl_per_req
+A1,"Axum, raw SQL",7.5,53.7,11.9,26.9,11.2,4.86,0.02,0,2.31
+A3,"Axum, Diesel",16.8,37.4,10.1,36.5,8.5,7.7,0.02,0,5.16
+A2,"Axum, SeaORM",20.9,18.0,4.0,46.5,13.1,13.44,0.01,5.28,1.87
+R2,"Laravel Rust, raw SQL",16.7,38.6,9.5,28.8,14.4,11.06,4.71,1.61,1.76
+R1,"Laravel Rust, ORM (his)",35.2,11.8,0.0,32.9,19.0,13.91,3.58,3.79,3.79
+Sre,Symfony on ReactPHP (his),55.4,20.2,0.0,19.9,3.6,6.55,0.02,0,2.2
+A1-nostat4,"Axum, raw SQL, SQLite without STAT4",7.4,53.7,12.2,26.7,11.5,4.75,0.02,0,2.26
+R2-nostat4,"Laravel Rust, raw SQL, SQLite without STAT4",16.4,38.4,9.5,29.5,14.3,11.06,4.71,1.61,1.75
