@@ -1,0 +1,37 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 124498 1382.206359/s
+    checks_succeeded...: 99.16% 123458 out of 124498
+    checks_failed......: 0.83%  1040 out of 124498
+
+    ✓ feed 200
+    ✓ post 200
+    ✗ like 200/201
+      ↳  89% — ✓ 7707 / ✗ 934
+    ✗ create 201
+      ↳  90% — ✓ 1029 / ✗ 106
+
+    HTTP
+    http_req_duration..............: avg=42.62ms  med=41.83ms p(95)=48.47ms  p(99)=82.92ms  max=3.03s   
+      { expected_response:true }...: avg=42.74ms  med=41.84ms p(95)=48.49ms  p(99)=82.94ms  max=829.69ms
+    http_req_failed................: 0.83%  1040 out of 124498
+    http_reqs......................: 124498 1382.206359/s
+
+    EXECUTION
+    iteration_duration.............: avg=100.45ms med=84.55ms p(95)=136.29ms p(99)=175.57ms max=3.19s   
+    iterations.....................: 57361  636.835443/s
+    vus............................: 64     min=64             max=64
+    vus_max........................: 64     min=64             max=64
+
+    NETWORK
+    data_received..................: 237 MB 2.6 MB/s
+    data_sent......................: 13 MB  145 kB/s
+
+
+
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 934 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T01:19:14Z, last 2026-12-17T01:20:40Z)
+# 106 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T01:19:15Z, last 2026-12-17T01:20:39Z)

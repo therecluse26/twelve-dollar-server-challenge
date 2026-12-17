@@ -1,0 +1,181 @@
+batch,round,entry,name,workers,run,users,result,req_per_s,p95_ms,p99_ms,error_pct,server_cpu_pct,peak_memory_mib
+main,1,L2,"Laravel tuned, raw SQL",2,step,5000,pass,398.5,3.82,6.03,0,37.3,467
+main,1,L2,"Laravel tuned, raw SQL",2,step,10000,pass,793.7,406.73,566.12,0,70.4,724
+main,1,L2,"Laravel tuned, raw SQL",2,step,20000,fail,992.2,9060.2,9334.05,0,86.2,1483
+main,1,L2,"Laravel tuned, raw SQL",2,step,15000,fail,945.1,4728.03,4860.11,0,82.8,1087
+main,1,L2,"Laravel tuned, raw SQL",2,step,12500,fail,889.0,2494.63,2709.87,0,79.2,916
+main,1,L2,"Laravel tuned, raw SQL",2,step,11250,fail,866.5,1312.41,1562.88,0,76.3,832
+main,1,L2,"Laravel tuned, raw SQL",2,step,10500,fail,829.5,717.86,970.39,0,73.5,754
+main,1,L2,"Laravel tuned, raw SQL",2,step,10250,fail,811.0,518.04,699.15,0,71.7,736
+main,1,L2,"Laravel tuned, raw SQL",2,confirm,10000,pass,933.8,18.86,61.7,0,80.9,714
+main,1,S1,"Symfony, raw SQL (his)",,step,20000,pass,1594.9,2.94,16.18,0,50.9,1064
+main,1,S1,"Symfony, raw SQL (his)",,step,40000,server stopped,,,,,,
+main,1,S1,"Symfony, raw SQL (his)",,step,30000,pass,2390.7,83.62,185.0,0,68.6,1549
+main,1,S1,"Symfony, raw SQL (his)",,step,35000,pass,2769.4,451.28,620.41,0,74.4,1846
+main,1,S1,"Symfony, raw SQL (his)",,step,37500,server stopped,,,,,,
+main,1,S1,"Symfony, raw SQL (his)",,step,36250,fail,2851.4,894.23,1204.1,0,76.1,1883
+main,1,S1,"Symfony, raw SQL (his)",,step,35500,fail,2795.0,699.85,1072.59,0,75.6,1910
+main,1,S1,"Symfony, raw SQL (his)",,step,35250,fail,2777.0,595.42,878.93,0,74.8,1889
+main,1,S1,"Symfony, raw SQL (his)",,confirm,35000,pass,3252.9,269.81,340.59,0,86.7,1822
+main,1,S2,"Symfony, Doctrine ORM",,step,10000,pass,797.9,3.73,8.12,0,46.3,586
+main,1,S2,"Symfony, Doctrine ORM",,step,20000,fail,1471.6,2238.86,2411.53,0,78.4,1195
+main,1,S2,"Symfony, Doctrine ORM",,step,15000,pass,1194.1,61.35,206.97,0,66.2,832
+main,1,S2,"Symfony, Doctrine ORM",,step,17500,fail,1375.4,980.77,1230.61,0,74.4,972
+main,1,S2,"Symfony, Doctrine ORM",,step,16250,pass,1290.1,443.32,605.71,0,71.1,898
+main,1,S2,"Symfony, Doctrine ORM",,step,16750,fail,1327.0,578.88,781.37,0,71.8,927
+main,1,S2,"Symfony, Doctrine ORM",,step,16500,fail,1310.7,513.16,723.64,0,70.6,910
+main,1,S2,"Symfony, Doctrine ORM",,confirm,16250,pass,1518.1,58.0,114.35,0,81.4,903
+main,1,R1,"Laravel Rust, ORM (his)",,step,40000,pass,3188.7,2.07,8.15,0,44.7,769
+main,1,R1,"Laravel Rust, ORM (his)",,step,64000,fail,3912.7,5209.07,7063.48,0,75.1,1944
+main,1,R1,"Laravel Rust, ORM (his)",,step,52000,fail,3585.9,2428.23,3334.78,0,66.8,1502
+main,1,R1,"Laravel Rust, ORM (his)",,step,46000,pass,3666.3,3.26,13.38,0,52.8,841
+main,1,R1,"Laravel Rust, ORM (his)",,step,49000,fail,3871.2,720.85,1080.11,0,62.2,1020
+main,1,R1,"Laravel Rust, ORM (his)",,step,47500,pass,3787.3,3.95,12.14,0,54.6,889
+main,1,R1,"Laravel Rust, ORM (his)",,step,48250,pass,3846.2,10.91,49.7,0,58.2,888
+main,1,R1,"Laravel Rust, ORM (his)",,step,48500,fail,3832.5,735.75,1102.7,0,62.1,1016
+main,1,R1,"Laravel Rust, ORM (his)",,confirm,48250,pass,4505.9,2.76,8.96,0,65.1,937
+main,1,R2,"Laravel Rust, raw SQL",,step,40000,pass,3191.0,1.79,6.5,0,41.2,760
+main,1,R2,"Laravel Rust, raw SQL",,step,64000,fail,4835.8,1211.93,3874.72,0,65.7,1316
+main,1,R2,"Laravel Rust, raw SQL",,step,52000,fail,3796.9,673.58,2808.56,0,49.3,1035
+main,1,R2,"Laravel Rust, raw SQL",,step,46000,pass,3666.0,2.17,7.44,0,46.2,864
+main,1,R2,"Laravel Rust, raw SQL",,step,49000,pass,3907.6,2.62,8.36,0,50.1,916
+main,1,R2,"Laravel Rust, raw SQL",,step,50500,fail,3963.3,424.74,1788.74,0,52.1,1031
+main,1,R2,"Laravel Rust, raw SQL",,step,49750,pass,3965.0,2.86,8.66,0,50.1,923
+main,1,R2,"Laravel Rust, raw SQL",,step,50000,pass,3971.3,8.78,755.55,0,51.8,939
+main,1,R2,"Laravel Rust, raw SQL",,step,50250,pass,3991.6,22.97,324.8,0,51.7,954
+main,1,R2,"Laravel Rust, raw SQL",,confirm,50250,pass,4690.9,2.24,7.74,0,59.9,968
+main,1,L1,"Laravel tuned, Eloquent",4,step,2500,pass,199.6,7.36,10.92,0,34.8,353
+main,1,L1,"Laravel tuned, Eloquent",4,step,5000,pass,399.3,66.23,139.04,0,66.2,479
+main,1,L1,"Laravel tuned, Eloquent",4,step,10000,fail,532.2,8038.99,8223.68,0,85.5,851
+main,1,L1,"Laravel tuned, Eloquent",4,step,7500,fail,501.4,3614.3,3809.54,0,81.3,657
+main,1,L1,"Laravel tuned, Eloquent",4,step,6250,fail,476.1,1448.99,1608.88,0,77.4,556
+main,1,L1,"Laravel tuned, Eloquent",4,step,5500,fail,435.2,539.75,668.4,0,71.6,502
+main,1,L1,"Laravel tuned, Eloquent",4,step,5250,pass,416.8,299.64,469.8,0,68.7,495
+main,1,L1,"Laravel tuned, Eloquent",4,confirm,5250,pass,490.1,33.52,51.55,0,81.2,489
+main,1,L0,"Laravel, Eloquent (his)",,step,2500,pass,199.0,10.21,14.76,0,41.5,259
+main,1,L0,"Laravel, Eloquent (his)",,step,5000,fail,389.9,840.77,1065.53,0,75.9,381
+main,1,L0,"Laravel, Eloquent (his)",,step,3750,pass,299.9,22.73,33.95,0,60.9,314
+main,1,L0,"Laravel, Eloquent (his)",,step,4250,pass,338.9,84.75,231.69,0,68.2,336
+main,1,L0,"Laravel, Eloquent (his)",,step,4500,pass,358.0,256.16,409.45,0,70.6,348
+main,1,L0,"Laravel, Eloquent (his)",,step,4750,fail,374.6,614.35,775.76,0,72.8,368
+main,1,L0,"Laravel, Eloquent (his)",,confirm,4500,pass,419.6,42.77,68.05,0,82.3,349
+main,2,L0,"Laravel, Eloquent (his)",,step,2500,pass,198.5,9.97,14.77,0,40.7,257
+main,2,L0,"Laravel, Eloquent (his)",,step,5000,fail,386.2,1192.58,1491.99,0,76.1,394
+main,2,L0,"Laravel, Eloquent (his)",,step,3750,pass,299.5,22.5,46.71,0,60.2,316
+main,2,L0,"Laravel, Eloquent (his)",,step,4250,pass,337.7,94.98,180.59,0,67.3,342
+main,2,L0,"Laravel, Eloquent (his)",,step,4500,pass,356.2,433.9,653.39,0,70.8,352
+main,2,L0,"Laravel, Eloquent (his)",,step,4750,fail,373.8,750.43,935.55,0,73.4,369
+main,2,L0,"Laravel, Eloquent (his)",,confirm,4500,pass,419.7,41.57,69.75,0,82.2,349
+main,2,L1,"Laravel tuned, Eloquent",4,step,2500,pass,199.4,6.85,9.9,0,33.9,353
+main,2,L1,"Laravel tuned, Eloquent",4,step,5000,pass,398.2,35.98,108.33,0,65.6,476
+main,2,L1,"Laravel tuned, Eloquent",4,step,10000,fail,526.0,8391.51,8632.86,0,85.7,860
+main,2,L1,"Laravel tuned, Eloquent",4,step,7500,fail,499.1,3734.13,3875.61,0,81.0,662
+main,2,L1,"Laravel tuned, Eloquent",4,step,6250,fail,472.5,1561.57,1755.87,0,76.9,556
+main,2,L1,"Laravel tuned, Eloquent",4,step,5500,fail,436.2,580.49,772.28,0,71.6,504
+main,2,L1,"Laravel tuned, Eloquent",4,step,5250,pass,417.2,292.99,482.64,0,69.2,493
+main,2,L1,"Laravel tuned, Eloquent",4,confirm,5250,pass,489.6,33.83,79.46,0,81.4,489
+main,2,S2,"Symfony, Doctrine ORM",,step,10000,pass,799.5,3.73,8.44,0,46.2,589
+main,2,S2,"Symfony, Doctrine ORM",,step,20000,fail,1469.8,2370.69,2671.67,0,78.3,1220
+main,2,S2,"Symfony, Doctrine ORM",,step,15000,pass,1192.8,118.75,354.04,0,67.0,834
+main,2,S2,"Symfony, Doctrine ORM",,step,17500,fail,1376.4,910.87,1188.83,0,74.0,970
+main,2,S2,"Symfony, Doctrine ORM",,step,16250,pass,1287.4,424.56,572.94,0,70.6,894
+main,2,S2,"Symfony, Doctrine ORM",,step,16750,fail,1327.6,662.28,884.17,0,72.7,925
+main,2,S2,"Symfony, Doctrine ORM",,step,16500,fail,1308.2,598.87,820.82,0,71.3,914
+main,2,S2,"Symfony, Doctrine ORM",,confirm,16250,pass,1515.1,51.31,95.57,0,82.3,903
+main,2,R2,"Laravel Rust, raw SQL",,step,40000,pass,3188.9,1.82,6.69,0,41.5,767
+main,2,R2,"Laravel Rust, raw SQL",,step,64000,fail,4681.0,1042.51,4362.51,0,63.2,1287
+main,2,R2,"Laravel Rust, raw SQL",,step,52000,fail,3827.3,840.71,2839.04,0,51.2,1032
+main,2,R2,"Laravel Rust, raw SQL",,step,46000,pass,3666.6,2.12,6.41,0,47.4,857
+main,2,R2,"Laravel Rust, raw SQL",,step,49000,pass,3905.5,2.46,7.35,0,50.2,902
+main,2,R2,"Laravel Rust, raw SQL",,step,50500,fail,4000.2,19.48,1166.75,0,51.1,922
+main,2,R2,"Laravel Rust, raw SQL",,step,49750,pass,3962.5,2.89,8.44,0,51.1,1015
+main,2,R2,"Laravel Rust, raw SQL",,step,50000,pass,3982.4,5.45,366.53,0,52.1,927
+main,2,R2,"Laravel Rust, raw SQL",,step,50250,pass,4009.5,3.16,10.52,0,51.8,917
+main,2,R2,"Laravel Rust, raw SQL",,confirm,50250,pass,4692.6,2.19,7.89,0,59.7,972
+main,2,S1,"Symfony, raw SQL (his)",,step,20000,pass,1594.9,3.14,15.66,0,52.0,1066
+main,2,S1,"Symfony, raw SQL (his)",,step,40000,server stopped,,,,,,
+main,2,S1,"Symfony, raw SQL (his)",,step,30000,pass,2388.5,109.1,240.28,0,69.7,1549
+main,2,S1,"Symfony, raw SQL (his)",,step,35000,fail,2758.2,553.41,683.0,0,75.5,1836
+main,2,S1,"Symfony, raw SQL (his)",,step,32500,pass,2585.0,208.46,391.48,0,72.7,1675
+main,2,S1,"Symfony, raw SQL (his)",,step,33750,pass,2671.6,402.94,468.49,0,74.4,1759
+main,2,S1,"Symfony, raw SQL (his)",,step,34250,fail,2703.2,551.89,660.32,0,74.8,1771
+main,2,S1,"Symfony, raw SQL (his)",,step,34000,pass,2695.5,318.49,635.47,0,74.7,1756
+main,2,S1,"Symfony, raw SQL (his)",,confirm,34000,pass,3162.7,241.66,330.68,0,86.2,1770
+main,2,L2,"Laravel tuned, raw SQL",2,step,5000,pass,399.4,4.22,7.09,0,38.7,467
+main,2,L2,"Laravel tuned, raw SQL",2,step,10000,fail,793.9,514.42,704.79,0,71.3,721
+main,2,L2,"Laravel tuned, raw SQL",2,step,7500,pass,599.6,7.0,12.39,0,55.6,589
+main,2,L2,"Laravel tuned, raw SQL",2,step,8750,pass,697.4,19.31,61.25,0,64.1,649
+main,2,L2,"Laravel tuned, raw SQL",2,step,9250,pass,737.3,88.76,275.73,0,66.5,677
+main,2,L2,"Laravel tuned, raw SQL",2,step,9500,pass,753.8,413.52,580.37,0,68.5,690
+main,2,L2,"Laravel tuned, raw SQL",2,step,9750,pass,775.6,486.99,608.95,0,70.5,704
+main,2,L2,"Laravel tuned, raw SQL",2,confirm,9750,pass,909.2,21.9,69.15,0,81.5,703
+main,2,R1,"Laravel Rust, ORM (his)",,step,40000,pass,3191.8,2.19,7.52,0,46.3,756
+main,2,R1,"Laravel Rust, ORM (his)",,step,64000,fail,3980.3,4969.0,6378.12,0,74.6,1894
+main,2,R1,"Laravel Rust, ORM (his)",,step,52000,fail,3747.4,1565.14,3247.84,0,67.9,1205
+main,2,R1,"Laravel Rust, ORM (his)",,step,46000,pass,3662.1,4.19,12.46,0,53.7,870
+main,2,R1,"Laravel Rust, ORM (his)",,step,49000,fail,3862.3,931.79,1374.32,0,63.6,1059
+main,2,R1,"Laravel Rust, ORM (his)",,step,47500,pass,3772.2,402.99,705.5,0,60.3,942
+main,2,R1,"Laravel Rust, ORM (his)",,step,48250,fail,3822.4,559.84,895.18,0,61.7,1011
+main,2,R1,"Laravel Rust, ORM (his)",,step,47750,pass,3794.3,301.2,552.88,0,60.4,933
+main,2,R1,"Laravel Rust, ORM (his)",,step,48000,fail,3725.9,1113.14,1146.94,0,65.8,1009
+main,2,R1,"Laravel Rust, ORM (his)",,confirm,47750,pass,4461.7,2.87,9.86,0,65.5,933
+main,3,L2,"Laravel tuned, raw SQL",4,step,5000,pass,398.6,3.3,5.09,0,34.3,471
+main,3,L2,"Laravel tuned, raw SQL",4,step,10000,pass,796.8,25.24,77.9,0,66.5,720
+main,3,L2,"Laravel tuned, raw SQL",4,step,20000,fail,1088.8,7248.31,7409.67,0,84.9,1405
+main,3,L2,"Laravel tuned, raw SQL",4,step,15000,fail,1031.5,3029.47,3177.82,0,80.5,1066
+main,3,L2,"Laravel tuned, raw SQL",4,step,12500,fail,968.2,1193.03,1368.38,0,76.8,899
+main,3,L2,"Laravel tuned, raw SQL",4,step,11250,pass,891.6,356.37,547.75,0,72.1,793
+main,3,L2,"Laravel tuned, raw SQL",4,step,11750,fail,926.5,736.82,942.92,0,74.7,842
+main,3,L2,"Laravel tuned, raw SQL",4,step,11500,pass,911.0,478.44,695.01,0,73.3,806
+main,3,L2,"Laravel tuned, raw SQL",4,confirm,11500,pass,1072.2,39.14,76.0,0,85.3,797
+main,3,S1,"Symfony, raw SQL (his)",,step,20000,pass,1596.1,2.36,9.4,0,46.9,1062
+main,3,S1,"Symfony, raw SQL (his)",,step,40000,fail,3159.1,608.92,827.46,0,76.1,2007
+main,3,S1,"Symfony, raw SQL (his)",,step,30000,pass,2391.7,27.32,105.19,0,65.5,1553
+main,3,S1,"Symfony, raw SQL (his)",,step,35000,pass,2782.5,121.18,259.66,0,71.4,1804
+main,3,S1,"Symfony, raw SQL (his)",,step,37500,pass,2974.6,292.93,666.56,0,74.1,1919
+main,3,S1,"Symfony, raw SQL (his)",,step,38750,pass,3062.1,494.21,742.88,0,75.3,2037
+main,3,S1,"Symfony, raw SQL (his)",,step,39250,pass,3109.5,430.09,626.76,0,75.4,1986
+main,3,S1,"Symfony, raw SQL (his)",,step,39500,pass,3125.7,463.62,776.77,0,75.5,2002
+main,3,S1,"Symfony, raw SQL (his)",,step,39750,pass,3139.6,452.8,852.18,0,75.8,2036
+main,3,S1,"Symfony, raw SQL (his)",,confirm,39750,pass,3691.3,285.35,328.06,0,87.4,2048
+main,3,R2,"Laravel Rust, raw SQL",,step,40000,pass,3190.7,1.5,5.31,0,36.9,784
+main,3,R2,"Laravel Rust, raw SQL",,step,64000,fail,4856.3,834.85,3661.86,0,57.5,1269
+main,3,R2,"Laravel Rust, raw SQL",,step,52000,fail,3869.4,752.95,2972.17,0,50.1,977
+main,3,R2,"Laravel Rust, raw SQL",,step,46000,pass,3667.9,2.31,8.28,0,47.6,857
+main,3,R2,"Laravel Rust, raw SQL",,step,49000,pass,3905.5,2.74,8.82,0,50.8,911
+main,3,R2,"Laravel Rust, raw SQL",,step,50500,fail,3997.1,12.49,1562.43,0,52.1,941
+main,3,R2,"Laravel Rust, raw SQL",,step,49750,pass,3953.6,7.04,411.59,0,51.6,918
+main,3,R2,"Laravel Rust, raw SQL",,step,50000,fail,3960.7,10.37,1033.44,0,52.0,958
+main,3,R2,"Laravel Rust, raw SQL",,confirm,49750,pass,4647.0,2.33,8.03,0,60.6,953
+main,3,L0,"Laravel, Eloquent (his)",,step,2500,pass,199.6,10.88,16.39,0,41.9,258
+main,3,L0,"Laravel, Eloquent (his)",,step,5000,fail,383.5,1302.57,1572.07,0,76.7,402
+main,3,L0,"Laravel, Eloquent (his)",,step,3750,pass,298.9,23.73,51.19,0,61.2,314
+main,3,L0,"Laravel, Eloquent (his)",,step,4250,pass,338.4,267.47,418.55,0,68.7,339
+main,3,L0,"Laravel, Eloquent (his)",,step,4500,fail,356.1,600.21,836.57,0,71.8,356
+main,3,L0,"Laravel, Eloquent (his)",,confirm,4250,pass,396.8,33.62,47.65,0,80.1,338
+main,3,L1,"Laravel tuned, Eloquent",2,step,2500,pass,200.2,6.43,9.32,0,34.8,349
+main,3,L1,"Laravel tuned, Eloquent",2,step,5000,pass,397.2,248.29,338.3,0,67.2,471
+main,3,L1,"Laravel tuned, Eloquent",2,step,10000,fail,508.0,8964.99,9157.8,0,85.9,857
+main,3,L1,"Laravel tuned, Eloquent",2,step,7500,fail,479.0,4518.6,4600.16,0,82.3,666
+main,3,L1,"Laravel tuned, Eloquent",2,step,6250,fail,458.8,2032.93,2214.42,0,77.7,559
+main,3,L1,"Laravel tuned, Eloquent",2,step,5500,fail,431.7,925.0,1133.03,0,73.7,504
+main,3,L1,"Laravel tuned, Eloquent",2,step,5250,fail,415.5,572.71,820.58,0,71.2,486
+main,3,L1,"Laravel tuned, Eloquent",2,confirm,5000,pass,466.4,24.29,39.97,0,78.1,469
+main,3,R1,"Laravel Rust, ORM (his)",,step,40000,pass,3184.9,2.21,8.51,0,46.4,769
+main,3,R1,"Laravel Rust, ORM (his)",,step,64000,fail,3871.8,5371.73,7435.23,0,75.5,1949
+main,3,R1,"Laravel Rust, ORM (his)",,step,52000,fail,3529.6,2159.97,3795.58,0,64.1,1361
+main,3,R1,"Laravel Rust, ORM (his)",,step,46000,pass,3658.1,192.43,482.2,0,58.6,893
+main,3,R1,"Laravel Rust, ORM (his)",,step,49000,fail,3729.6,1023.42,1259.22,0,69.9,1056
+main,3,R1,"Laravel Rust, ORM (his)",,step,47500,pass,3771.0,456.64,822.35,0,60.6,962
+main,3,R1,"Laravel Rust, ORM (his)",,step,48250,fail,3815.7,686.85,1040.63,0,62.5,1004
+main,3,R1,"Laravel Rust, ORM (his)",,step,47750,pass,3793.5,370.72,643.64,0,60.8,946
+main,3,R1,"Laravel Rust, ORM (his)",,step,48000,pass,3808.3,425.95,687.99,0,61.1,952
+main,3,R1,"Laravel Rust, ORM (his)",,confirm,48000,pass,4480.6,5.08,319.32,0,70.0,966
+main,3,S2,"Symfony, Doctrine ORM",4,step,10000,pass,796.9,4.14,7.34,0,47.6,590
+main,3,S2,"Symfony, Doctrine ORM",4,step,20000,fail,1457.5,2335.38,2570.2,0,78.9,1206
+main,3,S2,"Symfony, Doctrine ORM",4,step,15000,pass,1195.7,71.23,226.96,0,68.4,844
+main,3,S2,"Symfony, Doctrine ORM",4,step,17500,fail,1373.8,974.55,1237.88,0,75.9,974
+main,3,S2,"Symfony, Doctrine ORM",4,step,16250,pass,1289.4,459.0,745.9,0,72.4,908
+main,3,S2,"Symfony, Doctrine ORM",4,step,16750,fail,1321.5,652.27,883.76,0,74.1,962
+main,3,S2,"Symfony, Doctrine ORM",4,step,16500,fail,1305.2,619.83,840.71,0,73.6,923
+main,3,S2,"Symfony, Doctrine ORM",4,confirm,16250,pass,1515.2,64.82,124.08,0,84.2,909

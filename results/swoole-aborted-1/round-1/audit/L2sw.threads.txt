@@ -1,0 +1,25 @@
+== processes (pid, threads, rss kB, command)
+  57283    1 124584 php artisan octane:start --server=swoole --host=0.0.0.0 --port=80 --workers=1 --task-workers=0 --max-requests=0
+  57301    1 125404 swoole_http_server: manager process for Laravel
+  57306    1 76936 swoole_http_server: worker process for Laravel
+== startup log lines about threads and workers
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42
+PHP Fatal error:  Uncaught ErrorException: Swoole\Server::task(): task method can't be executed without task worker in /srv/bench/audit/L2sw/vendor/laravel/octane/src/Swoole/Handlers/OnServerStart.php:42

@@ -23,7 +23,10 @@ server and with the same SQL.
 - `config/octane.php`: `swoole.mode` is `SWOOLE_BASE` and `swoole.options.backlog` is 4,096, as
   `php-symfony-swoole-gnugat`'s `extra.runtime`. Octane already turns Swoole's coroutines off, so the worker handles
   one request at a time. `max_execution_time` is 0: `php-symfony-swoole-gnugat` has no request time limit, and
-  Octane's Swoole server would otherwise run a timer for it.
+  Octane's Swoole server would otherwise run a timer for it. `task_workers` is 0 (`octane:start` reads
+  `--task-workers=0` as unset) and `tick` is false: Octane's tick sends a task every second, and with no task workers
+  Swoole throws on it, which stalls the worker for about 3 seconds while Swoole restarts it. The first run of the
+  Swoole batch had the tick on and was stopped for it (`METHODOLOGY.md`, Deviations).
 - `php.d/laravel.prod.ini`: the same values, plus `opcache.enable_cli=1`, as `php-symfony-swoole-gnugat` adds: the
   server runs in PHP's command line, where OPcache, preloading and the JIT are otherwise off.
 - `preload.php` preloads Octane's Swoole classes and skips its FrankenPHP ones.

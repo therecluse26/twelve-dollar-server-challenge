@@ -41,7 +41,7 @@ def write(name, header, rows):
     print(f'{name}: {len(rows)} rows')
 
 
-scores, sat, rate = [], [], []
+scores, sat, rate, steps = [], [], [], []
 for batch, n, d in rounds():
     rr = runs(d)
     sc = json.loads((d / 'scores.json').read_text()) if (d / 'scores.json').exists() else {}
@@ -59,6 +59,18 @@ for batch, n, d in rounds():
                         x.get('workers') or '', x['vus'], x['rps'], x['p50'], x['p95'], x['p99'],
                         x['cpu_usec_per_req'], x['server_cpu_pct'], round(x['memory_peak_bytes'] / 2**20),
                         round(100 * x['failed_rate'], 3), x['k6_cpu']['mean']])
+        elif x['kind'] in ('step', 'confirm'):
+            steps.append([batch, n, x['entry'], NAMES.get(x['entry'], x['entry']), x.get('workers') or '', x['kind'],
+                          x['users'], 'pass' if x['passed'] else 'fail', x['rps'], x['p95'], x['p99'],
+                          round(100 * x['failed_rate'], 3), x.get('server_cpu_pct'),
+                          round(x['memory_peak_bytes'] / 2**20) if x.get('memory_peak_bytes') else None])
+        elif x['kind'] == 'failed' and x['label'].startswith(('step-', 'confirm-')):
+            # A run that couldn't finish: the server stopped (its cgroup was gone), as when S1 is killed for memory
+            kind, rest = x['label'].split('-', 1)
+            entry, users = rest.rsplit('-', 1)
+            e, _, w = entry.partition('@')
+            steps.append([batch, n, e, NAMES.get(e, e), w.rstrip('w'), kind, int(users.rstrip('u')),
+                          'server stopped', None, None, None, None, None, None])
         elif x['kind'] == 'rate':
             rate.append([batch, n, x['entry'], NAMES.get(x['entry'], x['entry']), SERVER.get(x['entry'], ''),
                          x['target_rps'], x['rps'], x['p50'], x['p95'], x['p99'], round(100 * x['failed_rate'], 3)])
@@ -71,3 +83,5 @@ write('saturation.csv', ['batch', 'round', 'entry', 'name', 'server', 'workers',
                          'k6_box_cpu_pct'], sat)
 write('fixed_rate.csv', ['batch', 'round', 'entry', 'name', 'server', 'target_req_per_s', 'req_per_s', 'p50_ms',
                          'p95_ms', 'p99_ms', 'error_pct'], rate)
+write('search_steps.csv', ['batch', 'round', 'entry', 'name', 'workers', 'run', 'users', 'result', 'req_per_s',
+                           'p95_ms', 'p99_ms', 'error_pct', 'server_cpu_pct', 'peak_memory_mib'], steps)

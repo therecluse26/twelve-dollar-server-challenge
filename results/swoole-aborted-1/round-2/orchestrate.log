@@ -1,0 +1,18 @@
+[01:00:46 +0.0m] setup (install, build, seed) on the server
+[01:08:10 +7.4m] test L2: passed=42 failed=0
+[01:08:24 +7.7m] test Ssw: passed=42 failed=0
+[01:08:44 +8.0m] test L2sw: passed=42 failed=0
+[01:09:30 +8.7m] audit L2: audit L2 done: 155 log lines
+[01:10:04 +9.3m] audit Ssw: audit Ssw done: 158 log lines
+[01:10:47 +10.0m] audit L2sw: audit L2sw done: 155 log lines
+[01:10:48 +10.0m] sweep best: {}
+[01:12:32 +11.8m] sat-Ssw-32vu: 7847.3 req/s p95=7.11ms 123.9us/req peak=71MiB k6cpu=18.8%
+[01:14:15 +13.5m] sat-Ssw-64vu: 7854.5 req/s p95=11.77ms 124.0us/req peak=72MiB k6cpu=19.3%
+[01:16:02 +15.3m] sat-L2-32vu: 1208.2 req/s p95=30.28ms 826.8us/req peak=264MiB k6cpu=1.0%
+[01:17:50 +17.1m] sat-L2-64vu: 1206.7 req/s p95=57.99ms 828.1us/req peak=265MiB k6cpu=1.1%
+[01:19:37 +18.9m] sat-L2sw-32vu: 1316.6 req/s p95=34.45ms 724.8us/req peak=315MiB k6cpu=4.9%
+[01:21:24 +20.6m] sat-L2sw-64vu: 1316.3 req/s p95=53.27ms 724.9us/req peak=315MiB k6cpu=4.7%
+[01:23:36 +22.9m] rate-Ssw-604rps: p50=0.29 p95=0.4 p99=9.36ms (602.6 req/s) k6cpu=2.5%
+[01:25:54 +25.1m] rate-L2-604rps: p50=1.0 p95=1.22 p99=2.89ms (603.0 req/s) k6cpu=2.6%
+[01:28:11 +27.4m] rate-L2sw-604rps: p50=0.77 p95=6.28 p99=491.41ms (595.6 req/s) k6cpu=3.5%
+[01:30:38 +29.9m] step-L2sw-5000u: pass p95=4.5 p99=511.8 err=0.0023000502531988092 398.0 req/s k6cpu=3.8%

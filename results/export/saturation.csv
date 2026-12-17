@@ -1,0 +1,43 @@
+batch,round,entry,name,server,workers,vus,req_per_s,p50_ms,p95_ms,p99_ms,cpu_usec_per_req,server_cpu_pct,peak_memory_mib,error_pct,k6_box_cpu_pct
+main,1,L2,"Laravel tuned, raw SQL",FrankenPHP,2,32,1233.4,25.6,29.86,32.14,810.0,99.6,265,0,5.0
+main,1,L2,"Laravel tuned, raw SQL",FrankenPHP,2,64,1221.9,51.81,57.1,60.62,817.8,99.6,265,0,5.2
+main,1,R2,"Laravel Rust, raw SQL",Laravel Rust,,32,9874.4,3.09,4.4,6.32,100.6,98.5,76,0,23.4
+main,1,R2,"Laravel Rust, raw SQL",Laravel Rust,,64,9759.1,6.4,8.25,10.39,101.8,98.6,71,0,23.5
+main,1,L1,"Laravel tuned, Eloquent",FrankenPHP,4,32,655.3,48.68,57.21,62.14,1524.2,99.6,265,0,3.6
+main,1,L1,"Laravel tuned, Eloquent",FrankenPHP,4,64,639.9,98.99,109.03,118.94,1561.1,99.6,265,0,3.8
+main,1,R1,"Laravel Rust, ORM (his)",Laravel Rust,,32,7922.0,3.86,6.22,7.32,125.8,99.0,46,0,18.2
+main,1,R1,"Laravel Rust, ORM (his)",Laravel Rust,,64,7655.9,8.15,12.34,14.25,130.2,99.0,48,0,18.2
+main,1,S1,"Symfony, raw SQL (his)",FrankenPHP,,32,5117.7,5.86,9.81,12.06,195.1,99.3,91,0,21.1
+main,1,S1,"Symfony, raw SQL (his)",FrankenPHP,,64,4813.3,12.28,22.22,25.64,206.6,98.9,93,0,15.8
+main,1,S2,"Symfony, Doctrine ORM",FrankenPHP,,32,2111.0,14.87,18.81,20.96,473.2,99.5,101,0,9.2
+main,1,S2,"Symfony, Doctrine ORM",FrankenPHP,,64,2124.0,29.75,34.79,37.41,470.3,99.5,104,0,10.1
+main,1,L0,"Laravel, Eloquent (his)",FrankenPHP,,32,535.7,59.05,67.95,74.03,1865.0,99.6,165,0,3.3
+main,1,L0,"Laravel, Eloquent (his)",FrankenPHP,,64,529.8,119.95,130.81,138.91,1885.7,99.6,162,0,3.3
+main,2,L2,"Laravel tuned, raw SQL",FrankenPHP,2,32,1206.7,25.97,30.32,32.93,828.1,99.6,265,0,1.7
+main,2,L2,"Laravel tuned, raw SQL",FrankenPHP,2,64,1182.2,53.55,59.02,62.75,845.3,99.6,265,0,1.8
+main,2,S1,"Symfony, raw SQL (his)",FrankenPHP,,32,5296.0,5.7,9.45,11.72,188.6,99.3,91,0,15.3
+main,2,S1,"Symfony, raw SQL (his)",FrankenPHP,,64,5340.8,11.61,16.37,18.91,187.0,99.3,93,0,16.5
+main,2,S2,"Symfony, Doctrine ORM",FrankenPHP,,32,2117.0,14.83,18.79,20.93,471.9,99.5,101,0,3.2
+main,2,S2,"Symfony, Doctrine ORM",FrankenPHP,,64,2100.0,29.94,34.98,37.92,475.6,99.5,104,0,3.5
+main,2,R1,"Laravel Rust, ORM (his)",Laravel Rust,,32,7884.0,3.89,6.21,7.25,126.6,99.2,44,0,18.1
+main,2,R1,"Laravel Rust, ORM (his)",Laravel Rust,,64,7738.0,8.07,12.21,14.12,129.0,99.2,48,0,18.1
+main,2,L1,"Laravel tuned, Eloquent",FrankenPHP,4,32,630.6,50.23,57.86,62.08,1584.6,99.6,265,0,1.1
+main,2,L1,"Laravel tuned, Eloquent",FrankenPHP,4,64,631.6,100.72,109.74,115.98,1582.0,99.6,266,0,1.2
+main,2,L0,"Laravel, Eloquent (his)",FrankenPHP,,32,533.7,59.49,68.26,74.71,1871.7,99.6,159,0,1.1
+main,2,L0,"Laravel, Eloquent (his)",FrankenPHP,,64,530.9,119.73,131.61,139.98,1881.9,99.6,166,0,1.1
+main,2,R2,"Laravel Rust, raw SQL",Laravel Rust,,32,9751.5,3.13,4.47,5.67,102.0,98.7,66,0,23.2
+main,2,R2,"Laravel Rust, raw SQL",Laravel Rust,,64,9722.0,6.41,8.34,9.77,102.4,98.7,62,0,23.8
+main,3,L1,"Laravel tuned, Eloquent",FrankenPHP,2,32,666.6,47.69,52.32,55.25,1498.9,99.6,265,0,1.7
+main,3,L1,"Laravel tuned, Eloquent",FrankenPHP,2,64,652.0,97.54,103.91,107.91,1532.6,99.6,265,0,1.7
+main,3,L0,"Laravel, Eloquent (his)",FrankenPHP,,32,584.6,54.24,62.55,67.52,1709.1,99.6,159,0,2.1
+main,3,L0,"Laravel, Eloquent (his)",FrankenPHP,,64,578.0,109.94,120.53,126.96,1728.3,99.6,161,0,2.1
+main,3,S1,"Symfony, raw SQL (his)",FrankenPHP,,32,5526.9,5.27,9.59,13.06,177.2,97.4,91,0,18.9
+main,3,S1,"Symfony, raw SQL (his)",FrankenPHP,,64,5735.5,10.78,15.53,17.99,174.2,99.3,94,0,21.9
+main,3,S2,"Symfony, Doctrine ORM",FrankenPHP,4,32,2355.9,13.08,20.0,23.63,424.0,99.5,107,0,9.3
+main,3,S2,"Symfony, Doctrine ORM",FrankenPHP,4,64,2363.6,26.65,33.92,37.81,422.7,99.5,109,0,10.4
+main,3,R2,"Laravel Rust, raw SQL",Laravel Rust,,32,10501.2,2.89,4.13,6.07,94.6,98.5,96,0,24.7
+main,3,R2,"Laravel Rust, raw SQL",Laravel Rust,,64,10435.8,5.97,7.72,9.94,95.1,98.4,88,0,24.9
+main,3,R1,"Laravel Rust, ORM (his)",Laravel Rust,,32,8631.9,3.53,5.7,6.7,115.5,99.0,50,0,20.1
+main,3,R1,"Laravel Rust, ORM (his)",Laravel Rust,,64,8432.7,7.36,11.34,13.12,118.3,99.0,49,0,19.9
+main,3,L2,"Laravel tuned, raw SQL",FrankenPHP,4,32,1321.4,23.82,30.95,34.7,756.2,99.6,265,0,6.1
+main,3,L2,"Laravel tuned, raw SQL",FrankenPHP,4,64,1293.5,48.91,56.88,60.99,772.5,99.6,265,0,6.6

@@ -1,0 +1,13 @@
+PHP 8.5.13 (cli) (built: Nov 19 2026 20:04:17) (NTS)
+Copyright (c) The PHP Group
+Built by Ubuntu
+Zend Engine v4.5.13, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.13, Copyright (c), by Zend Technologies
+
+swoole
+
+Swoole => enabled
+Author => Swoole Team <team@swoole.com>
+Version => 6.3.1
+Built => Dec 17 2026 01:04:21
+host byte order => little endian

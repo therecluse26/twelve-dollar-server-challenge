@@ -263,4 +263,13 @@ The pilots' raw results are in `results/pilot-1/` (stopped during the sweep by a
 
 ## Deviations
 
-None yet.
+None in the 3 scored rounds of the main matrix.
+
+- **2026-12-16, Swoole batch, first run stopped and redone.** The first run (`bench-20261217-005914`, from
+  `6cbc49f`) was stopped by hand 33 minutes in, during the score search. L2sw left Octane's tick on: every second it
+  sends a Swoole task, and L2sw has no task workers (as Ssw), so Swoole throws on each one (27 exceptions in each
+  round's audit log) and the worker stalls for about 3 seconds while Swoole restarts it. Its fixed-rate p99 was
+  357–491 ms, against 3–9 ms for L2 and Ssw in the same rounds. The fix: `'tick' => false` in L2sw's
+  `config/octane.php` (Ssw has no timer either). Locally, 1,500 sequential requests then show no exception and a
+  slowest request of 13 ms, against 3.0 s before; `test/test.sh` passes 42/42. The batch is redone in full, for all 3
+  entries. The first run's partial results are kept in `results/swoole-aborted-1/`, and not used.

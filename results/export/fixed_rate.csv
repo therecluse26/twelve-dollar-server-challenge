@@ -1,0 +1,22 @@
+batch,round,entry,name,server,target_req_per_s,req_per_s,p50_ms,p95_ms,p99_ms,error_pct
+main,1,R2,"Laravel Rust, raw SQL",Laravel Rust,268,269.4,0.26,0.37,0.42,0
+main,1,L0,"Laravel, Eloquent (his)",FrankenPHP,268,269.2,1.93,2.51,3.88,0
+main,1,L2,"Laravel tuned, raw SQL",FrankenPHP,268,268.9,1.01,1.22,1.75,0
+main,1,L1,"Laravel tuned, Eloquent",FrankenPHP,268,269.6,1.66,2.07,2.73,0
+main,1,R1,"Laravel Rust, ORM (his)",Laravel Rust,268,270.0,0.28,0.4,0.44,0
+main,1,S2,"Symfony, Doctrine ORM",FrankenPHP,268,269.5,0.74,0.91,1.71,0
+main,1,S1,"Symfony, raw SQL (his)",FrankenPHP,268,268.3,0.46,0.62,0.9,0
+main,2,S1,"Symfony, raw SQL (his)",FrankenPHP,267,266.6,0.46,0.6,0.91,0
+main,2,L2,"Laravel tuned, raw SQL",FrankenPHP,267,266.9,1.03,1.23,1.78,0
+main,2,L1,"Laravel tuned, Eloquent",FrankenPHP,267,267.5,1.7,2.1,2.9,0
+main,2,R2,"Laravel Rust, raw SQL",Laravel Rust,267,266.7,0.26,0.38,0.43,0
+main,2,L0,"Laravel, Eloquent (his)",FrankenPHP,267,267.1,2.0,2.78,23.4,0
+main,2,R1,"Laravel Rust, ORM (his)",Laravel Rust,267,266.2,0.28,0.4,0.44,0
+main,2,S2,"Symfony, Doctrine ORM",FrankenPHP,267,266.8,0.75,0.92,1.25,0
+main,3,R1,"Laravel Rust, ORM (his)",Laravel Rust,292,292.9,0.26,0.38,0.42,0
+main,3,R2,"Laravel Rust, raw SQL",Laravel Rust,292,292.6,0.24,0.35,0.41,0
+main,3,L0,"Laravel, Eloquent (his)",FrankenPHP,292,293.0,1.75,2.27,3.43,0
+main,3,S2,"Symfony, Doctrine ORM",FrankenPHP,292,292.5,0.63,0.8,1.05,0
+main,3,L1,"Laravel tuned, Eloquent",FrankenPHP,292,292.5,1.49,1.85,2.12,0
+main,3,S1,"Symfony, raw SQL (his)",FrankenPHP,292,292.3,0.42,0.53,0.75,0
+main,3,L2,"Laravel tuned, raw SQL",FrankenPHP,292,292.8,0.94,1.08,1.49,0

@@ -49,6 +49,10 @@ return [
     // falls back to this value, whose default is one per CPU.
     'task_workers' => 0,
 
+    // No tick: every second, Octane's tick sends a task, and without task workers Swoole throws on it, which stops the
+    // worker until Swoole restarts it (a 3-second stall). php-symfony-swoole-gnugat has no timer either.
+    'tick' => false,
+
     'swoole' => [
         'mode' => SWOOLE_BASE,
         'options' => [
