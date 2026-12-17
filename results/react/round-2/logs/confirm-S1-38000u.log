@@ -1,0 +1,21 @@
+{"level":"info","ts":1797484823.1199014,"msg":"maxprocs: Leaving GOMAXPROCS=1: CPU quota undefined"}
+{"level":"info","ts":1797484823.1199303,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":1932735283,"previous":9223372036854775807}
+{"level":"info","ts":1797484823.119933,"msg":"using config from file","file":"Caddyfile"}
+{"level":"info","ts":1797484823.1199348,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1797484823.1199367,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"info","ts":1797484823.1200247,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+{"level":"info","ts":1797484823.1207356,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x24c30d383280"}
+{"level":"info","ts":1797484823.8268824,"logger":"frankenphp","msg":"FrankenPHP started 🐘","php_version":"8.5.12","total_threads":3,"worker_threads":2,"max_threads":3,"max_requests":0}
+{"level":"warn","ts":1797484823.8271883,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"warn","ts":1797484823.8271935,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"info","ts":1797484823.8271952,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1797484823.8285043,"msg":"autosaved config (load with --resume flag)","file":"/home/bench/.config/caddy/autosave.json"}
+{"level":"info","ts":1797484823.828512,"msg":"serving initial configuration"}
+{"level":"info","ts":1797484823.832668,"logger":"tls","msg":"storage cleaning happened too recently; skipping for now","storage":"FileStorage:/home/bench/.local/share/caddy","instance":"c975aa1a-6152-4a7b-8fe2-1a91bb6bff81","try_again":1797571223.832667,"try_again_in":86399.999999622}
+{"level":"info","ts":1797484823.8327084,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1797485239.762241,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"warn","ts":1797485239.7622995,"msg":"exiting; byeee!! 👋","signal":"SIGTERM"}
+{"level":"info","ts":1797485239.7623188,"logger":"frankenphp","msg":"FrankenPHP stopped 🐘"}
+{"level":"info","ts":1797485239.7623472,"logger":"http","msg":"servers shutting down with eternal grace period"}
+{"level":"info","ts":1797485239.8429942,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x24c30d383280"}
+{"level":"info","ts":1797485239.8806784,"msg":"shutdown complete","signal":"SIGTERM","exit_code":0}

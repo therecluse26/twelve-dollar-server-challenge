@@ -1,0 +1,3 @@
+== processes (pid, threads, rss kB, command)
+  37724    1 52884 php public/index.php
+== startup log lines about threads and workers

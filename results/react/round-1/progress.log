@@ -1,0 +1,52 @@
+[03:40:53 +0.0m] setup (install, build, seed) on the server
+[03:45:34 +4.7m] test S1: passed=42 failed=0
+[03:45:50 +5.0m] test Ssw: passed=42 failed=0
+[03:46:05 +5.2m] test Sre: passed=42 failed=0
+[03:46:45 +5.9m] audit S1: audit S1 done: 158 log lines
+[03:47:20 +6.4m] audit Ssw: audit Ssw done: 158 log lines
+[03:47:53 +7.0m] audit Sre: audit Sre done: 158 log lines
+[03:47:55 +7.0m] sweep best: {}
+[03:49:38 +8.8m] sat-Ssw-32vu: 8067.9 req/s p95=6.88ms 120.6us/req peak=68MiB k6cpu=17.0%
+[03:51:21 +10.5m] sat-Ssw-64vu: 7602.9 req/s p95=9.39ms 128.2us/req peak=72MiB k6cpu=16.3%
+[03:53:06 +12.2m] sat-S1-32vu: 4994.5 req/s p95=10.09ms 200.0us/req peak=89MiB k6cpu=12.8%
+[03:54:51 +14.0m] sat-S1-64vu: 5102.0 req/s p95=17.46ms 195.7us/req peak=94MiB k6cpu=11.4%
+[03:56:34 +15.7m] sat-Sre-32vu: 9025.9 req/s p95=3.98ms 107.8us/req peak=72MiB k6cpu=19.0%
+[03:58:17 +17.4m] sat-Sre-64vu: 9294.4 req/s p95=7.64ms 104.4us/req peak=73MiB k6cpu=20.3%
+[04:00:29 +19.6m] rate-Ssw-2497rps: p50=0.26 p95=0.53 p99=14.33ms (2490.1 req/s) k6cpu=8.1%
+[04:02:42 +21.8m] rate-Sre-2497rps: p50=0.25 p95=0.52 p99=11.08ms (2491.4 req/s) k6cpu=8.1%
+[04:04:56 +24.1m] rate-S1-2497rps: p50=0.54 p95=1.76 p99=4.32ms (2497.4 req/s) k6cpu=7.9%
+[04:07:24 +26.5m] step-Sre-40000u: pass p95=5.35 p99=31.83 err=0 3187.1 req/s k6cpu=17.8%
+[04:09:55 +29.0m] step-Sre-64000u: FAIL p95=703.63 p99=4566.99 err=0 4822.8 req/s k6cpu=33.0%
+[04:12:25 +31.5m] step-Sre-52000u: FAIL p95=1031.42 p99=2758.81 err=0 3983.5 req/s k6cpu=30.5%
+[04:14:54 +34.0m] step-Sre-46000u: pass p95=5.25 p99=28.18 err=0 3666.7 req/s k6cpu=19.7%
+[04:17:22 +36.5m] step-Sre-49000u: pass p95=5.52 p99=31.13 err=0 3902.6 req/s k6cpu=20.5%
+[04:19:51 +39.0m] step-Sre-50500u: pass p95=21.52 p99=454.2 err=0 4004.7 req/s k6cpu=24.1%
+[04:22:20 +41.5m] step-Sre-51250u: pass p95=14.4 p99=789.49 err=0 4071.4 req/s k6cpu=24.2%
+[04:24:49 +43.9m] step-Sre-51500u: FAIL p95=176.67 p99=1509.52 err=0 4056.4 req/s k6cpu=24.9%
+[04:31:49 +50.9m] confirm-Sre-51250u: pass p95=5.54 p99=19.57 err=0 4785.5 req/s k6cpu=21.5%
+[04:31:49 +50.9m] SCORE Sre: 51250 users (search [(40000, True), (64000, False), (52000, False), (46000, True), (49000, True), (50500, True), (51250, True), (51500, False)])
+[04:34:17 +53.4m] step-S1-20000u: pass p95=3.6 p99=24.33 err=0 1592.9 req/s k6cpu=9.7%
+[04:36:44 +55.9m] step-S1-40000u FAILED to run: server ('cg',): rc=2
+
+awk: fatal: cannot open file `/sys/fs/cgroup/system.slice/bench-entry.service/cpu.stat' for reading: No such file or directory
+
+[04:39:13 +58.3m] step-S1-30000u: pass p95=148.58 p99=296.78 err=0 2386.2 req/s k6cpu=14.2%
+[04:41:42 +60.8m] step-S1-35000u: FAIL p95=857.14 p99=1005.49 err=0 2755.5 req/s k6cpu=16.2%
+[04:44:11 +63.3m] step-S1-32500u: pass p95=156.04 p99=236.06 err=0 2587.3 req/s k6cpu=15.2%
+[04:46:41 +65.8m] step-S1-33750u: FAIL p95=550.33 p99=719.23 err=0 2663.3 req/s k6cpu=15.3%
+[04:49:10 +68.3m] step-S1-33000u: pass p95=187.19 p99=253.74 err=0 2623.2 req/s k6cpu=15.7%
+[04:51:39 +70.8m] step-S1-33250u: pass p95=199.29 p99=281.43 err=0 2642.4 req/s k6cpu=15.6%
+[04:54:08 +73.2m] step-S1-33500u: pass p95=159.74 p99=300.98 err=0 2666.8 req/s k6cpu=15.8%
+[05:01:08 +80.2m] confirm-S1-33500u: pass p95=239.46 p99=390.14 err=0 3116.4 req/s k6cpu=15.2%
+[05:01:08 +80.2m] SCORE S1: 33500 users (search [(20000, True), (40000, None), (30000, True), (35000, False), (32500, True), (33750, False), (33000, True), (33250, True), (33500, True)])
+[05:03:35 +82.7m] step-Ssw-40000u: pass p95=5.99 p99=21.23 err=0 3187.3 req/s k6cpu=17.9%
+[05:06:06 +85.2m] step-Ssw-64000u: FAIL p95=1645.24 p99=4582.75 err=0 4794.3 req/s k6cpu=33.7%
+[05:08:35 +87.7m] step-Ssw-52000u: FAIL p95=1552.61 p99=2977.33 err=0 3817.0 req/s k6cpu=31.5%
+[05:11:03 +90.2m] step-Ssw-46000u: pass p95=9.01 p99=29.42 err=0 3666.6 req/s k6cpu=20.2%
+[05:13:32 +92.6m] step-Ssw-49000u: pass p95=62.24 p99=433.06 err=0 3898.0 req/s k6cpu=21.2%
+[05:16:01 +95.1m] step-Ssw-50500u: FAIL p95=293.95 p99=1476.64 err=0 3985.6 req/s k6cpu=24.3%
+[05:18:30 +97.6m] step-Ssw-49750u: pass p95=72.88 p99=450.77 err=0 3948.4 req/s k6cpu=23.5%
+[05:20:59 +100.1m] step-Ssw-50000u: FAIL p95=161.41 p99=1246.54 err=0 3965.0 req/s k6cpu=23.9%
+[05:27:58 +107.1m] confirm-Ssw-49750u: pass p95=7.27 p99=14.88 err=0 4646.8 req/s k6cpu=21.0%
+[05:27:58 +107.1m] SCORE Ssw: 49750 users (search [(40000, True), (64000, False), (52000, False), (46000, True), (49000, True), (50500, False), (49750, True), (50000, False)])
+[05:27:59 +107.1m] round done

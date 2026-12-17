@@ -1,0 +1,11 @@
+# ReactPHP batch, round 3, step-S1-40000u: the server's journal, read over SSH during the run (journalctl). Times are UTC (23:09 Eastern).
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: frankenphp invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: memory: usage 2097152kB, limit 2097152kB, failcnt 116
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: Memory cgroup stats for /system.slice/bench-entry.service:
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: Memory cgroup min protection 0kB -- low protection 0kB
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/system.slice/bench-entry.service,task_memcg=/system.slice/bench-entry.service,task=frankenphp,pid=38596,uid=1001
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 kernel: Memory cgroup out of memory: Killed process 38596 (frankenphp) total-vm:4266660kB, anon-rss:1904620kB, file-rss:70412kB, shmem-rss:22480kB, UID:1001 pgtables:4212kB oom_score_adj:0
+2026-12-17T04:09:16+00:00 ip-172-31-1-178 systemd[1]: bench-entry.service: A process of this unit has been killed by the OOM killer.
+2026-12-17T04:09:17+00:00 ip-172-31-1-178 systemd[1]: bench-entry.service: Main process exited, code=killed, status=9/KILL
+2026-12-17T04:09:17+00:00 ip-172-31-1-178 systemd[1]: bench-entry.service: Failed with result 'oom-kill'.
+2026-12-17T04:09:17+00:00 ip-172-31-1-178 systemd[1]: bench-entry.service: Consumed 42.713s CPU time.

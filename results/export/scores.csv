@@ -20,3 +20,21 @@ main,3,L0,"Laravel, Eloquent (his)",FrankenPHP,,4250,1,396.8,33.62,47.65,80.1,33
 main,3,L1,"Laravel tuned, Eloquent",FrankenPHP,2,5000,1,466.4,24.29,39.97,78.1,469
 main,3,R1,"Laravel Rust, ORM (his)",Laravel Rust,,48000,1,4480.6,5.08,319.32,70.0,966
 main,3,S2,"Symfony, Doctrine ORM",FrankenPHP,4,16250,1,1515.2,64.82,124.08,84.2,909
+swoole,1,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,,11750,1,1098.6,32.02,46.87,81.9,315
+swoole,1,L2,"Laravel tuned, raw SQL",FrankenPHP,,10250,2,956.4,15.15,52.05,79.3,725
+swoole,1,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,50250,1,4689.5,7.25,16.2,60.0,548
+swoole,2,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,,11250,1,1051.0,31.53,43.78,81.3,315
+swoole,2,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,48750,1,4553.2,7.35,17.32,58.6,533
+swoole,2,L2,"Laravel tuned, raw SQL",FrankenPHP,,10500,1,978.9,18.22,63.3,80.6,739
+swoole,3,L2,"Laravel tuned, raw SQL",FrankenPHP,,10500,1,979.8,21.93,71.66,81.4,739
+swoole,3,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,50250,1,4691.9,7.28,15.71,60.7,551
+swoole,3,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,,11500,1,1075.2,30.43,43.44,81.2,313
+react,1,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,,51250,1,4785.5,5.54,19.57,55.3,1067
+react,1,S1,"Symfony, raw SQL (his)",FrankenPHP,,33500,1,3116.4,239.46,390.14,84.3,1747
+react,1,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,49750,1,4646.8,7.27,14.88,61.6,545
+react,2,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,,51250,1,4784.1,4.72,17.13,55.4,1054
+react,2,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,50250,1,4690.2,6.87,15.12,60.2,546
+react,2,S1,"Symfony, raw SQL (his)",FrankenPHP,,38000,1,3537.4,242.77,289.1,86.6,1970
+react,3,S1,"Symfony, raw SQL (his)",FrankenPHP,,34250,1,3186.4,226.85,318.5,86.4,1788
+react,3,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,,49750,1,4645.7,7.58,14.18,65.3,543
+react,3,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,,50250,1,4690.7,6.02,20.92,58.7,1046

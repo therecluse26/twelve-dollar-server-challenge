@@ -1,0 +1,22 @@
+{
+  "seed": "round-1",
+  "python_random": "random.Random(seed)",
+  "phases": {
+    "sweep": [],
+    "saturation": [
+      "Ssw",
+      "S1",
+      "Sre"
+    ],
+    "fixed-rate": [
+      "Ssw",
+      "Sre",
+      "S1"
+    ],
+    "score": [
+      "Sre",
+      "S1",
+      "Ssw"
+    ]
+  }
+}

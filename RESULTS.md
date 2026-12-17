@@ -1,18 +1,41 @@
 # Results: Symfony, Laravel PHP and Laravel Rust, like for like
 
 The plan is [`METHODOLOGY.md`](METHODOLOGY.md), committed before the first scored run. The data is in
-[`results/`](results/): every run of the 3 scored rounds is kept. The tables after the summary come from
-`python3 bench/report.py results/round-1 results/round-2 results/round-3`. `python3 bench/export.py` writes the same
-data as CSV.
+[`results/`](results/): every run is kept. There are 3 batches, each of 3 rounds on its own pairs: the main matrix
+(`results/round-N/`), a Swoole batch (`results/swoole/`) and a ReactPHP batch (`results/react/`). The tables at
+the end come from `python3 bench/report.py <the batch's 3 round folders>`. `python3 bench/export.py` writes all of
+it as CSV (`results/export/`).
+
+## At a glance
+
+| Entry | Batch | Score (users) | Saturated req/s | CPU µs per request |
+|---|---|--:|--:|--:|
+| Sre: Symfony on ReactPHP (his) | ReactPHP | 51,250 | 9,026 | 108 |
+| R2: Laravel Rust, raw SQL | main | 50,250 | 9,874 | 101 |
+| Ssw: Symfony on Swoole (his) | Swoole | 50,250 | 8,416 | 116 |
+| R1: Laravel Rust, ORM (his) | main | 48,000 | 7,922 | 126 |
+| S1: Symfony on FrankenPHP (his) | main | 35,000 | 5,296 | 189 |
+| S2: Symfony, Doctrine ORM | main | 16,250 | 2,117 | 472 |
+| L2sw: Laravel on Octane's Swoole, raw SQL | Swoole | 11,500 | 1,457 | 679 |
+| L2: Laravel, raw SQL, tuned | main | 10,000 | 1,233 | 810 |
+| L1: Laravel, Eloquent, tuned | main | 5,250 | 655 | 1,524 |
+| L0: Laravel, Eloquent (his) | main | 4,500 | 536 | 1,865 |
+
+Medians of 3 rounds. Rows from different batches ran on different pairs; each batch's anchor entries reproduce
+within 5% of their req/s in the other batches. The scores from 48,000 users up sit at a shared limit near
+50,000 users (finding 6 of the main rounds, finding 5 of the Swoole batch), so CPU per request ranks those 4 entries.
+
+## The main rounds
 
 - **Run**: `bench-20261216-202848`, from commit `e915e84`, 3 rounds in parallel, on 16 December 2026, 15:28 to 19:56
   US Eastern (266 minutes).
 - **Hardware**: per round, one `c7i.large` server with 1 core (Intel Xeon Platinum 8488C) and one `m6a.2xlarge` k6
   box (AMD EPYC 7R13), on-demand, in one cluster placement group in `us-east-1a`.
 - **Tests**: every entry passed `test/test.sh` 42/42 in every round.
-- **Cost**: about $5.80 for the 3 rounds, $1.01 for the pilots.
+- **Cost**: about $5.80 for the 3 rounds, $1.01 for the pilots. With the 2 batches below ($2.58 and $2.39) and the
+  stopped Swoole run ($0.74), about $12.52 in all.
 
-## Summary
+### Summary
 
 The score is the challenge's: the most users that pass a 5-minute hold of `bench/load.js` (p95 < 500 ms, p99 < 1 s,
 errors < 1%). The values are medians of 3 rounds.
@@ -48,8 +71,9 @@ One variable changes between each pair. The percentages are of the medians.
    (×2.18). Their order is the same.
 2. **His Laravel Rust entry beats his Symfony FrankenPHP entry.** R1, with its ORM, scores 37% more users than S1,
    with hand-written SQL. On the leaderboard, R1 also scores more than S1 (22,000 against 19,000). His post's
-   headline compares Laravel Rust with his Symfony ReactPHP entry (30,000 on the droplet), which this run doesn't
-   test. His Symfony Swoole entry (28,000 on the droplet) is in the [Swoole batch](#swoole-batch).
+   headline compares Laravel Rust with his Symfony ReactPHP entry (30,000 on the droplet): see the
+   [ReactPHP batch](#reactphp-batch). His Symfony Swoole entry (28,000 on the droplet) is in the
+   [Swoole batch](#swoole-batch).
 3. **The data layer is most of the gap between his Symfony and Laravel PHP entries.** Tuning Laravel like S1 gains
    17%. Moving Laravel to S1's SQL gains 90% more. Moving Symfony to Doctrine costs it 54% of its score. Laravel
    Rust's ORM costs it only 5%.
@@ -149,7 +173,37 @@ batch was redone in full. The first run cost about $0.74, and its partial result
 
 ## ReactPHP batch
 
-Running: see [METHODOLOGY.md](METHODOLOGY.md#reactphp-batch-added-2026-12-16-before-it-ran).
+Sre (his Symfony ReactPHP entry, unmodified), Ssw (his Symfony Swoole entry) and S1 (his Symfony FrankenPHP entry),
+3 rounds on 3 new pairs: run `bench-20261217-033847`, from commit `afeb77d`, 16 December 22:38 to 17 December 00:29
+US Eastern (109 minutes, about $2.39). Every entry passed 42/42 in every round.
+
+| | Entry | Score (users) | Saturated req/s (32 VUs) | CPU µs per request | p99 at a fixed rate |
+|---|---|--:|--:|--:|--:|
+| Sre | Symfony on ReactPHP, raw SQL (his, unmodified) | 51,250 | 9,026 | 108 | 9.3 ms |
+| Ssw | Symfony on Swoole, raw SQL (his, unmodified) | 49,750 | 8,068 | 121 | 15.8 ms |
+| S1 | Symfony on FrankenPHP, raw SQL (his, unmodified) | 34,250 | 5,166 | 193 | 4.3 ms |
+
+1. **Both anchors reproduce.** S1 scores 34,250 users here and 35,000 in the main rounds (5,166 and 5,296 req/s
+   saturated). Ssw scores 49,750 here and 50,250 in the Swoole batch (8,068 and 8,416 req/s).
+2. **His ReactPHP entry is the fastest PHP entry measured.** On the same pairs, against S1, it serves 75% more
+   requests per second at 44% less CPU per request, and scores 50% more users. Against Ssw it serves 12% more
+   requests per second at 11% less CPU per request, and scores 3% more users.
+3. **His post's headline holds against his Laravel Rust entry, narrowly.** Across batches, Sre uses 14% less CPU
+   per request than R1 (108 µs against 126 µs), serves 14% more requests per second saturated (9,026 against
+   7,922), and scores 7% more users (51,250 against 48,000). R1 uses Laravel Rust's ORM. With S1's raw SQL, Laravel
+   Rust (R2) uses 7% less CPU per request than Sre (101 µs against 108 µs) and serves 9% more requests per second
+   (9,874 against 9,026). These compare different pairs; the anchors put the batches within 2.5% to 4% of each
+   other.
+4. **The scores sit at the shared limit near 50,000 users.** Sre stops between 50,250 and 51,500 users, with the
+   server's CPU 55% busy at its score. Ssw, R1 and R2 stop in the same band. The scores near 50,000 don't separate
+   these 4 entries; their CPU per request does.
+5. **The event loops have a longer tail at moderate load.** At the batch's fixed rate (2,497 to 2,848 req/s, half
+   S1's saturated rate), p99 is 4.3 ms for S1, 9.3 ms for Sre and 15.8 ms for Ssw, with no errors.
+6. **S1 is killed for memory again.** Its server was OOM-killed at 40,000 users in all 3 rounds
+   (`results/react/round-3/logs/step-S1-40000u.oom-journal.txt`). Its score spreads 13% (33,500 to 38,000) and its
+   saturated req/s 14%. 2 more rounds would cost about $1.60, past the budget's ceiling, so they weren't run.
+7. **Sre's droplet ratio is a little lower.** It scores 51,250 here and 30,000 on the leaderboard (×1.71), against
+   ×1.79 to ×2.18 for his other entries. The shared limit near 50,000 users may cap it here.
 
 ## Tables: the 3 scored rounds
 
@@ -336,3 +390,73 @@ Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 646 r
 - Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
 - Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): none.
 - Failed or excluded runs: none.
+
+## Tables: the ReactPHP batch
+
+### The challenge score (users passing the 5-minute hold)
+
+| Entry | Median | Min | Max | R1 | R2 | R3 | req/s at the score | server CPU at the score | peak memory MiB at the score |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | 34,250 | 33,500 | 38,000 | 33,500 | 38,000 | 34,250 | 3,186 | 86% | 1,788 |
+| Ssw Symfony on Swoole, raw SQL (his) | 49,750 | 49,750 | 50,250 | 49,750 | 50,250 | 49,750 | 4,647 | 62% | 545 |
+| Sre Symfony on ReactPHP, raw SQL (his) | 51,250 | 50,250 | 51,250 | 51,250 | 51,250 | 50,250 | 4,784 | 55% | 1,054 |
+
+### Saturated throughput (bench/sat.js, no think time, 90 s measured)
+
+#### 32 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | 5,166 | 4,994 | 5,695 | 4,994 | 5,695 | 5,166 | 5.8 | 9.7 | 12.0 | 0.00% |
+| Ssw Symfony on Swoole, raw SQL (his) | 8,068 | 7,880 | 8,431 | 8,068 | 8,431 | 7,880 | 3.6 | 6.9 | 8.2 | 0.00% |
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,026 | 8,980 | 9,851 | 9,026 | 9,851 | 8,980 | 3.4 | 4.0 | 5.0 | 0.00% |
+
+#### 64 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | 5,156 | 5,102 | 5,798 | 5,102 | 5,798 | 5,156 | 11.9 | 16.9 | 19.6 | 0.00% |
+| Ssw Symfony on Swoole, raw SQL (his) | 7,710 | 7,603 | 8,418 | 7,603 | 8,418 | 7,710 | 7.8 | 9.6 | 16.7 | 0.00% |
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,294 | 8,823 | 9,752 | 9,294 | 9,752 | 8,823 | 6.5 | 7.6 | 15.6 | 0.00% |
+
+### CPU per request and peak memory (32-VU saturation run)
+
+| Entry | CPU µs/request (median) | range | server CPU use | peak memory MiB (median) | range |
+|---|--:|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | 193 | 175–200 | 99% | 91 | 89–91 |
+| Ssw Symfony on Swoole, raw SQL (his) | 121 | 115–124 | 97% | 68 | 68–69 |
+| Sre Symfony on ReactPHP, raw SQL (his) | 108 | 99–109 | 97% | 73 | 72–73 |
+
+### Latency at a fixed request rate (bench/rate.js, 2 minutes)
+
+Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 2,497 req/s, R2: 2,848 req/s, R3: 2,583 req/s
+
+| Entry | p50 ms | p95 ms | p95 range | p99 ms | p99 range | errors | achieved req/s |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | 0.6 | 1.8 | 1.8–1.9 | 4.3 | 4.2–4.6 | 0.00% | 2,582.3 |
+| Ssw Symfony on Swoole, raw SQL (his) | 0.3 | 0.5 | 0.5–0.6 | 15.8 | 14.3–16.2 | 0.00% | 2,574.6 |
+| Sre Symfony on ReactPHP, raw SQL (his) | 0.2 | 0.5 | 0.5–0.5 | 9.3 | 7.8–11.1 | 0.00% | 2,576.1 |
+
+### Score search steps (users: pass or FAIL)
+
+| Entry | Round | Search steps | Score | Confirm runs |
+|---|--:|--:|--:|--:|
+| S1 Symfony, raw SQL (his) | R1 | 20,000 pass, 40,000 error, 30,000 pass, 35,000 FAIL, 32,500 pass, 33,750 FAIL, 33,000 pass, 33,250 pass, 33,500 pass | 33,500 | 1 |
+| S1 Symfony, raw SQL (his) | R2 | 20,000 pass, 40,000 error, 30,000 pass, 35,000 pass, 37,500 pass, 38,750 FAIL, 38,000 pass, 38,250 FAIL | 38,000 | 1 |
+| S1 Symfony, raw SQL (his) | R3 | 20,000 pass, 40,000 error, 30,000 pass, 35,000 FAIL, 32,500 pass, 33,750 pass, 34,250 pass, 34,500 FAIL | 34,250 | 1 |
+| Ssw Symfony on Swoole, raw SQL (his) | R1 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 FAIL | 49,750 | 1 |
+| Ssw Symfony on Swoole, raw SQL (his) | R2 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 pass, 50,250 pass | 50,250 | 1 |
+| Ssw Symfony on Swoole, raw SQL (his) | R3 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 FAIL | 49,750 | 1 |
+| Sre Symfony on ReactPHP, raw SQL (his) | R1 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 pass, 51,250 pass, 51,500 FAIL | 51,250 | 1 |
+| Sre Symfony on ReactPHP, raw SQL (his) | R2 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 pass, 51,250 pass, 51,500 FAIL | 51,250 | 1 |
+| Sre Symfony on ReactPHP, raw SQL (his) | R3 | 40,000 pass, 64,000 FAIL, 52,000 FAIL, 46,000 pass, 49,000 pass, 50,500 FAIL, 49,750 pass, 50,000 pass, 50,250 pass | 50,250 | 1 |
+
+### Validity checks
+
+- Highest mean k6-box CPU in any run: 33.7% (step-Ssw-64000u). Runs above 70% are invalid: none.
+- Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
+- Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): S1 score spread 13%; S1 sat32 spread 14%.
+- Failed or excluded runs: 
+  - round-1 `step-S1-40000u`: server ('cg',): rc=2
+  - round-2 `step-S1-40000u`: server ('cg',): rc=2
+  - round-3 `step-S1-40000u`: server ('cg',): rc=2

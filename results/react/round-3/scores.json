@@ -1,0 +1,126 @@
+{
+  "S1": {
+    "score": 34250,
+    "capped": false,
+    "search": [
+      [
+        20000,
+        true
+      ],
+      [
+        40000,
+        null
+      ],
+      [
+        30000,
+        true
+      ],
+      [
+        35000,
+        false
+      ],
+      [
+        32500,
+        true
+      ],
+      [
+        33750,
+        true
+      ],
+      [
+        34250,
+        true
+      ],
+      [
+        34500,
+        false
+      ]
+    ],
+    "estimate": 52711,
+    "confirm_tries": 1
+  },
+  "Ssw": {
+    "score": 49750,
+    "capped": false,
+    "search": [
+      [
+        40000,
+        true
+      ],
+      [
+        64000,
+        false
+      ],
+      [
+        52000,
+        false
+      ],
+      [
+        46000,
+        true
+      ],
+      [
+        49000,
+        true
+      ],
+      [
+        50500,
+        false
+      ],
+      [
+        49750,
+        true
+      ],
+      [
+        50000,
+        false
+      ]
+    ],
+    "estimate": 80412,
+    "confirm_tries": 1
+  },
+  "Sre": {
+    "score": 50250,
+    "capped": false,
+    "search": [
+      [
+        40000,
+        true
+      ],
+      [
+        64000,
+        false
+      ],
+      [
+        52000,
+        false
+      ],
+      [
+        46000,
+        true
+      ],
+      [
+        49000,
+        true
+      ],
+      [
+        50500,
+        false
+      ],
+      [
+        49750,
+        true
+      ],
+      [
+        50000,
+        true
+      ],
+      [
+        50250,
+        true
+      ]
+    ],
+    "estimate": 91638,
+    "confirm_tries": 1
+  }
+}

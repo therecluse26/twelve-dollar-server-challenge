@@ -20,3 +20,21 @@ main,3,S2,"Symfony, Doctrine ORM",FrankenPHP,292,292.5,0.63,0.8,1.05,0
 main,3,L1,"Laravel tuned, Eloquent",FrankenPHP,292,292.5,1.49,1.85,2.12,0
 main,3,S1,"Symfony, raw SQL (his)",FrankenPHP,292,292.3,0.42,0.53,0.75,0
 main,3,L2,"Laravel tuned, raw SQL",FrankenPHP,292,292.8,0.94,1.08,1.49,0
+swoole,1,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,646,646.0,0.29,0.38,5.01,0
+swoole,1,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,646,645.9,0.72,2.76,32.31,0.015
+swoole,1,L2,"Laravel tuned, raw SQL",FrankenPHP,646,646.7,0.93,1.21,2.73,0
+swoole,2,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,650,650.2,0.29,0.4,3.0,0
+swoole,2,L2,"Laravel tuned, raw SQL",FrankenPHP,650,651.2,0.94,1.2,2.87,0
+swoole,2,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,650,650.8,0.71,1.96,19.78,0.023
+swoole,3,L2,"Laravel tuned, raw SQL",FrankenPHP,646,646.3,0.95,1.24,2.81,0
+swoole,3,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,646,644.9,0.29,0.42,7.3,0
+swoole,3,L2sw,"Laravel on Octane Swoole, raw SQL",Swoole,646,646.3,0.71,1.9,23.84,0.022
+react,1,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,2497,2490.1,0.26,0.53,14.33,0
+react,1,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,2497,2491.4,0.25,0.52,11.08,0
+react,1,S1,"Symfony, raw SQL (his)",FrankenPHP,2497,2497.4,0.54,1.76,4.32,0
+react,2,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,2848,2838.1,0.26,0.5,16.17,0
+react,2,S1,"Symfony, raw SQL (his)",FrankenPHP,2848,2847.3,0.59,1.79,4.17,0
+react,2,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,2848,2839.6,0.24,0.48,9.31,0
+react,3,S1,"Symfony, raw SQL (his)",FrankenPHP,2583,2582.3,0.59,1.88,4.56,0
+react,3,Ssw,"Symfony on Swoole, raw SQL (his)",Swoole,2583,2574.6,0.27,0.55,15.85,0
+react,3,Sre,"Symfony on ReactPHP, raw SQL (his)",ReactPHP,2583,2576.1,0.25,0.5,7.82,0

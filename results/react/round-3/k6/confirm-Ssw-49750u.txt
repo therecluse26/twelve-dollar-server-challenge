@@ -1,0 +1,41 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=7.58ms
+    ✓ 'p(99)<1000' p(99)=14.17ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1858690 4645.673104/s
+    checks_succeeded...: 100.00% 1858690 out of 1858690
+    checks_failed......: 0.00%   0 out of 1858690
+
+    ✓ feed 200
+    ✓ post 200
+    ✓ like 200/201
+    ✓ create 201
+
+    HTTP
+    http_req_duration..............: avg=1.88ms med=639.63µs p(95)=7.58ms p(99)=14.17ms max=924.95ms
+      { expected_response:true }...: avg=1.88ms med=639.63µs p(95)=7.58ms p(99)=14.17ms max=924.95ms
+    http_req_failed................: 0.00%   0 out of 1858691
+    http_reqs......................: 1858691 4645.675603/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.62s med=20.6s    p(95)=26.33s p(99)=28.17s  max=34.55s  
+    iterations.....................: 830850  2076.654793/s
+    vus............................: 537     min=0            max=49750
+    vus_max........................: 49750   min=11577        max=49750
+
+    NETWORK
+    data_received..................: 3.7 GB  9.1 MB/s
+    data_sent......................: 182 MB  456 kB/s
+
+
+
