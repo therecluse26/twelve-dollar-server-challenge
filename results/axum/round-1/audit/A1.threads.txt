@@ -1,0 +1,3 @@
+== processes (pid, threads, rss kB, command)
+  33020    2  6424 ./target/release/twelve-dollar-axum-rawsql
+== startup log lines about threads and workers

@@ -22,7 +22,9 @@ it as CSV (`results/export/`).
 | L0: Laravel, Eloquent (his) | main | 4,500 | 536 | 1,865 |
 
 Medians of 3 rounds, from the batches without warm-ups (see the deviations). The [head-to-head batch](#head-to-head-batch)
-puts R1, R2 and Sre on the same pairs, with warm-ups: R2 94, Sre 99 and R1 116 µs per request. Rows from different
+puts R1, R2 and Sre on the same pairs, with warm-ups: R2 94, Sre 99 and R1 116 µs per request. The [Axum batch](#axum-batch)
+puts plain Axum entries beside R2 and Sre: A3 (Diesel) 41, A1 (raw SQL) 56, R2 104, Sre 105 and A2 (SeaORM) 109 µs per
+request. Rows from different
 batches ran on different pairs; each batch's anchor entries reproduce
 within 5% of their req/s in the other batches. The scores from 48,000 users up sit at a shared limit near
 50,000 users (finding 6 of the main rounds, finding 5 of the Swoole batch), so CPU per request ranks those 4 entries.
@@ -280,6 +282,73 @@ the work, not the CPU per request.
 7. **So a PHP entry can beat a Rust framework here.** Sre's PHP code is slower than Rust code, but it is about half
    of Sre's work. Sre makes fewer system calls, doesn't compile its SQL again, and keeps its pages cached. On 1 core with
    SQLite, those choices matter about as much as the language.
+
+## Axum batch
+
+A1 (Axum, raw SQL: R2's SQL), A3 (Axum, Diesel) and A2 (Axum, SeaORM), with R2 and Sre (his, unmodified) as
+anchors, 3 rounds on 3 new pairs: run `bench-20261217-201317`, from commit `a5bb8a6`, 17 December 15:13 to 15:59 US
+Eastern (45 minutes, about $0.99). Saturation only (METHODOLOGY.md, "Axum batch"). Every entry passed 42/42 in every
+round. Its warm-ups ran.
+
+| | Entry | Saturated req/s (32 VUs) | CPU µs per request | peak memory MiB | p99 (32 VUs) |
+|---|---|--:|--:|--:|--:|
+| A3 | Axum, Diesel | 22,888 | 41 | 27 | 3.4 ms |
+| A1 | Axum, raw SQL (R2's SQL) | 16,960 | 56 | 23 | 3.9 ms |
+| R2 | Laravel Rust, raw SQL | 9,597 | 104 | 68 | 6.3 ms |
+| Sre | Symfony on ReactPHP, raw SQL (his, unmodified) | 9,382 | 105 | 67 | 4.5 ms |
+| A2 | Axum, SeaORM | 8,929 | 109 | 20 | 5.2 ms |
+
+1. **The anchors reproduce.** R2 and Sre are within 3% of each other in req/s (7% in the head-to-head batch).
+   Per round, Sre uses 3.6%, 1.0% and 5.6% more CPU per request than R2. Both use about 6% to 11% more CPU per
+   request than in the head-to-head batch, which ran on other pairs.
+2. **With the same SQL, plain Axum uses 46% less CPU per request than Laravel Rust.** A1 uses 56 µs, R2 104 µs.
+   Per round, R2 uses 1.81, 1.85 and 1.80 times A1's CPU. So Laravel Rust's framework and database layer cost
+   48 µs per request, about half of R2's work. A1 serves 1.77 times R2's requests per second.
+3. **Plain Axum uses about half of Sre's CPU per request.** A1 uses 47% less (56 against 105 µs), and A3 61% less
+   (41 against 105 µs). A3 serves 2.44 times Sre's requests per second. On this workload, Rust without Laravel
+   Rust's conventions is clearly faster than his fastest PHP entry.
+4. **Diesel beats raw SQL here.** A3 uses 27% less CPU per request than A1: per round, A1 uses 1.40, 1.37 and 1.38
+   times A3's CPU. A3 runs more queries (the feed is 2, one post is 3), but builds the JSON in Rust. A1 runs R2's
+   SQL, which builds the JSON inside SQLite with `json_object()`. That costs more than Diesel and `serde_json`
+   together (the local profile below).
+5. **SeaORM loses all of Axum's gain.** A2 runs A3's queries and uses 2.7 times A3's CPU per request (2.73, 2.67 and
+   2.68 per round). It is 4% above Sre and 5% above R2. The cause is sqlx's driver, under SeaORM: each connection
+   runs on its own thread and gets each query over a channel, as in Laravel Rust's driver.
+6. **The Axum entries use about a third of the memory.** 20 to 27 MiB at peak, against 67 to 68 MiB for R2 and Sre.
+
+### Where the CPU goes (local profile, Axum)
+
+The same `perf` method as the head-to-head profile, in one session for A1, A2, A3, R2 and Sre
+(`results/axum/profile/summary.csv`). Shares of the work, not the CPU per request.
+
+| Share of server CPU | A3 | A1 | R2 | Sre | A2 |
+|---|--:|--:|--:|--:|--:|
+| The language's own code | 16.8% | 7.5% | 16.7% | 55.4% | 20.9% |
+| SQLite | 37.4% | 53.7% | 38.6% | 20.2% | 18.0% |
+| of which compiling SQL again | 10.1% | 11.9% | 9.5% | 0% | 4.0% |
+| Kernel (TCP, system calls) | 36.5% | 26.9% | 28.8% | 19.9% | 46.5% |
+| libc (malloc, memcpy, locks) | 8.5% | 11.2% | 14.4% | 3.6% | 13.1% |
+| System calls per request | 7.7 | 4.9 | 11.1 | 6.6 | 13.4 |
+| `pread64` calls per request | 0.02 | 0.02 | 4.71 | 0.02 | 0.01 |
+| `futex` calls per request | 0 | 0 | 1.61 | 0 | 5.28 |
+
+7. **The Axum entries have the same re-prepare cost as R2.** A1 and A3 compile their reads again on every request
+   (11.9% and 10.1%), for the cause in finding 6 of the head-to-head batch. They still use half of Sre's CPU.
+8. **The page reads come from Laravel Rust's driver.** A1 runs R2's SQL on 1 connection and makes 0.02 `pread64`
+   calls per request, against 4.71 for R2. This supports the likely cause in the head-to-head batch: Laravel Rust's
+   pool of several connections. It doesn't confirm it.
+9. **Thread handoffs cost the most in A2.** A2 makes 5.28 `futex` calls per request, and spends 46.5% of its CPU in
+   the kernel. A1 and A3 call SQLite on the request's own thread, and make none.
+
+### Limits of this batch
+
+- **No score.** It ran no score search. The scores from 48,000 users up sit at a shared limit near 50,000 users, so
+  the Axum entries' scores are probably not much higher than R2's. This is not measured.
+- **A1 and A3 don't fill the server's CPU.** Their server CPU use is 92% to 94%, against 97% to 99% for the others.
+  64 VUs don't raise their req/s, so more load doesn't help. Their CPU per request is not affected. The k6 box's
+  CPU stays at 55% at most, below the 70% limit.
+- **One build and setup per entry.** Each Axum entry is one straightforward version, with each library's defaults.
+  A tuned SeaORM setup (for example 1 connection) may close part of its gap. This is not measured.
 
 ## Tables: the 3 scored rounds
 
@@ -569,6 +638,48 @@ Rate per round (50% of the slowest entry's saturated req/s at 32 VUs): R1: 2,497
 ### Validity checks
 
 - Highest mean k6-box CPU in any run: 25.7% (sat-R2-64vu). Runs above 70% are invalid: none.
+- Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
+- Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): none.
+- Failed or excluded runs: none.
+
+## Tables: the Axum batch
+
+
+### Saturated throughput (bench/sat.js, no think time, 90 s measured)
+
+#### 32 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,382 | 9,186 | 9,594 | 9,186 | 9,382 | 9,594 | 3.3 | 3.8 | 4.5 | 0.00% |
+| R2 Laravel Rust, raw SQL | 9,597 | 9,578 | 10,288 | 9,597 | 9,578 | 10,288 | 3.2 | 4.5 | 6.3 | 0.00% |
+| A1 Axum, raw SQL | 16,960 | 16,689 | 17,662 | 16,689 | 16,960 | 17,662 | 1.8 | 2.0 | 3.9 | 0.00% |
+| A2 Axum, SeaORM | 8,929 | 8,716 | 9,293 | 8,716 | 8,929 | 9,293 | 3.2 | 4.4 | 5.2 | 0.00% |
+| A3 Axum, Diesel | 22,888 | 22,880 | 23,917 | 22,888 | 22,880 | 23,917 | 1.2 | 1.6 | 3.4 | 0.00% |
+
+#### 64 VUs
+
+| Entry | req/s median | min | max | R1 | R2 | R3 | p50 ms | p95 ms | p99 ms | errors |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 9,219 | 8,962 | 9,748 | 8,962 | 9,219 | 9,748 | 6.7 | 7.6 | 16.9 | 0.00% |
+| R2 Laravel Rust, raw SQL | 9,676 | 9,410 | 10,196 | 9,410 | 9,676 | 10,196 | 6.5 | 8.3 | 10.4 | 0.00% |
+| A1 Axum, raw SQL | 16,817 | 16,481 | 17,708 | 16,481 | 16,817 | 17,708 | 3.5 | 4.0 | 17.7 | 0.00% |
+| A2 Axum, SeaORM | 8,808 | 8,602 | 9,066 | 8,602 | 8,808 | 9,066 | 6.3 | 9.0 | 20.1 | 0.00% |
+| A3 Axum, Diesel | 22,492 | 22,075 | 23,542 | 22,075 | 22,492 | 23,542 | 2.6 | 3.1 | 16.5 | 0.00% |
+
+### CPU per request and peak memory (32-VU saturation run)
+
+| Entry | CPU µs/request (median) | range | server CPU use | peak memory MiB (median) | range |
+|---|--:|--:|--:|--:|--:|
+| Sre Symfony on ReactPHP, raw SQL (his) | 105 | 102–107 | 97% | 67 | 67–67 |
+| R2 Laravel Rust, raw SQL | 104 | 97–104 | 99% | 68 | 55–68 |
+| A1 Axum, raw SQL | 56 | 54–57 | 94% | 23 | 23–24 |
+| A2 Axum, SeaORM | 109 | 105–112 | 97% | 20 | 20–21 |
+| A3 Axum, Diesel | 41 | 39–41 | 92% | 27 | 27–28 |
+
+### Validity checks
+
+- Highest mean k6-box CPU in any run: 54.7% (sat-A3-64vu). Runs above 70% are invalid: none.
 - Runs whose server wasn't idle (< 2% CPU) before the measurement: none.
 - Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): none.
 - Failed or excluded runs: none.

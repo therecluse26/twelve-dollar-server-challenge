@@ -1,0 +1,23 @@
+[20:14:58 +0.0m] setup (install, build, seed) on the server
+[20:34:29 +19.5m] test A1: passed=42 failed=0
+[20:34:43 +19.8m] test A2: passed=42 failed=0
+[20:34:57 +20.0m] test A3: passed=42 failed=0
+[20:35:12 +20.2m] test R2: passed=42 failed=0
+[20:35:26 +20.5m] test Sre: passed=42 failed=0
+[20:35:58 +21.0m] audit A1: audit A1 done: 103 log lines
+[20:36:30 +21.5m] audit A2: audit A2 done: 254 log lines
+[20:37:02 +22.1m] audit A3: audit A3 done: 284 log lines
+[20:37:35 +22.6m] audit R2: audit R2 done: 103 log lines
+[20:38:08 +23.2m] audit Sre: no output
+[20:38:10 +23.2m] sweep best: {}
+[20:40:14 +25.3m] sat-R2-32vu: 9577.9 req/s p95=4.55ms 103.6us/req peak=68MiB k6cpu=22.9%
+[20:42:17 +27.3m] sat-R2-64vu: 9676.0 req/s p95=8.33ms 102.7us/req peak=65MiB k6cpu=23.4%
+[20:44:20 +29.4m] sat-A1-32vu: 16960.1 req/s p95=2.04ms 56.1us/req peak=23MiB k6cpu=36.0%
+[20:46:22 +31.4m] sat-A1-64vu: 16816.6 req/s p95=3.98ms 56.1us/req peak=24MiB k6cpu=36.7%
+[20:48:25 +33.5m] sat-A3-32vu: 22879.8 req/s p95=1.57ms 40.9us/req peak=27MiB k6cpu=51.1%
+[20:50:28 +35.5m] sat-A3-64vu: 22492.0 req/s p95=3.14ms 41.2us/req peak=28MiB k6cpu=51.3%
+[20:52:31 +37.5m] sat-A2-32vu: 8928.9 req/s p95=4.44ms 109.3us/req peak=20MiB k6cpu=20.0%
+[20:54:33 +39.6m] sat-A2-64vu: 8807.7 req/s p95=8.96ms 110.3us/req peak=21MiB k6cpu=21.0%
+[20:56:36 +41.6m] sat-Sre-32vu: 9381.9 req/s p95=3.83ms 104.6us/req peak=67MiB k6cpu=20.1%
+[20:58:39 +43.7m] sat-Sre-64vu: 9218.8 req/s p95=7.56ms 106.1us/req peak=68MiB k6cpu=20.3%
+[20:58:40 +43.7m] round done

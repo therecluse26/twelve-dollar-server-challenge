@@ -1,0 +1,77 @@
+TRACING
+### warm-up GET /feed
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params [20]
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params []
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?))  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+### -> 200
+### warm-up GET /posts/2
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [2, 1]
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` = ?) LIMIT ?  -- params [17516, 1]
+SELECT COUNT(*) FROM `likes` WHERE (`likes`.`post_id` = ?)  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params [20]
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params []
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?))  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+### -> 200
+### warm-up GET /posts/2
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [2, 1]
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` = ?) LIMIT ?  -- params [17516, 1]
+SELECT COUNT(*) FROM `likes` WHERE (`likes`.`post_id` = ?)  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params [20]
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params []
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?))  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+### -> 200
+### warm-up GET /posts/2
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [2, 1]
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` = ?) LIMIT ?  -- params [17516, 1]
+SELECT COUNT(*) FROM `likes` WHERE (`likes`.`post_id` = ?)  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params [20]
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params []
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?))  -- params [22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327, 22025]
+### -> 200
+### warm-up GET /posts/2
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [2, 1]
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` = ?) LIMIT ?  -- params [17516, 1]
+SELECT COUNT(*) FROM `likes` WHERE (`likes`.`post_id` = ?)  -- params [2]
+### -> 200
+### warm-up POST /posts
+INSERT INTO `posts` (`user_id`, `body`) VALUES (?, ?) RETURNING `id`, `user_id`, `body`, `created_at`  -- params [1, 'audit warm-up']
+### -> 201
+### warm-up POST /posts/2/like
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [2, 1]
+INSERT OR IGNORE INTO `likes` (`user_id`, `post_id`) VALUES (?, ?)  -- params [1, 2]
+### -> 201
+### ===== audited requests =====
+### GET /feed
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params [20]
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at`, (SELECT COUNT(*) FROM likes WHERE likes.post_id = posts.id) FROM `posts` ORDER BY `posts`.`created_at` DESC, `posts`.`id`..DESC LIMIT  -- params []
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?))  -- params [1, 22228, 7672, 115, 23474, 25516, 8818, 402, 1928, 17531, 21370, 16639, 7958, 499, 40287, 3278, 3271, 11118, 8232, 2327]
+### -> 200
+### GET /posts/1
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [1, 1]
+SELECT `users`.`id`, `users`.`username` FROM `users` WHERE (`users`.`id` = ?) LIMIT ?  -- params [10241, 1]
+SELECT COUNT(*) FROM `likes` WHERE (`likes`.`post_id` = ?)  -- params [1]
+### -> 200
+### GET /posts/999999999 (404)
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [999999999, 1]
+### -> 404
+### POST /posts
+INSERT INTO `posts` (`user_id`, `body`) VALUES (?, ?) RETURNING `id`, `user_id`, `body`, `created_at`  -- params [1, 'audit post']
+### -> 201
+### POST /posts/1/like (first, 201)
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [1, 1]
+INSERT OR IGNORE INTO `likes` (`user_id`, `post_id`) VALUES (?, ?)  -- params [1, 1]
+### -> 201
+### POST /posts/1/like (repeat, 200)
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [1, 1]
+INSERT OR IGNORE INTO `likes` (`user_id`, `post_id`) VALUES (?, ?)  -- params [1, 1]
+### -> 200
+### POST /posts/999999999/like (404)
+SELECT `posts`.`id`, `posts`.`user_id`, `posts`.`body`, `posts`.`created_at` FROM `posts` WHERE (`posts`.`id` = ?) LIMIT ?  -- params [999999999, 1]
+### -> 404
+### ===== end =====

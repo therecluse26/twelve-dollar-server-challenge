@@ -1,0 +1,3 @@
+== processes (pid, threads, rss kB, command)
+  33175    3  7700 ./target/release/twelve-dollar-axum-seaorm
+== startup log lines about threads and workers

@@ -1,0 +1,3 @@
+== processes (pid, threads, rss kB, command)
+  33315    2  6668 ./target/release/twelve-dollar-axum-diesel
+== startup log lines about threads and workers

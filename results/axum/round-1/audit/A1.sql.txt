@@ -1,0 +1,56 @@
+TRACING
+### warm-up GET /feed
+SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?1  -- params [20]
+### -> 200
+### warm-up GET /posts/2
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?1  -- params [20]
+### -> 200
+### warm-up GET /posts/2
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?1  -- params [20]
+### -> 200
+### warm-up GET /posts/2
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?1  -- params [20]
+### -> 200
+### warm-up GET /posts/2
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [2]
+### -> 200
+### warm-up POST /posts
+INSERT INTO posts (user_id, body) VALUES (?1, ?2) RETURNING id, created_at  -- params [1]
+### -> 201
+### warm-up POST /posts/2/like
+INSERT INTO likes (user_id, post_id) SELECT ?1, id FROM posts WHERE id = ?2 ON CONFLICT DO NOTHING  -- params [1, 2]
+### -> 201
+### ===== audited requests =====
+### GET /feed
+SELECT json_object('posts', json_group_array(json(post) ORDER BY created_at DESC, id DESC)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'auth..r', u.username, 'like_count', (SELECT COUNT(l.post_id) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT ?1  -- params [20]
+### -> 200
+### GET /posts/1
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [1]
+### -> 200
+### GET /posts/999999999 (404)
+SELECT json_object('post', json(post)) FROM (SELECT p.id, p.created_at, json_object( 'id', p.id, 'body', p.body, 'created_at', p.created_at, 'author', u.username, 'like_count', (SELECT COUNT(l.post_i..) FROM likes l WHERE l.post_id = p.id) ) AS post FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?1  -- params [999999999]
+### -> 404
+### POST /posts
+INSERT INTO posts (user_id, body) VALUES (?1, ?2) RETURNING id, created_at  -- params [1]
+### -> 201
+### POST /posts/1/like (first, 201)
+INSERT INTO likes (user_id, post_id) SELECT ?1, id FROM posts WHERE id = ?2 ON CONFLICT DO NOTHING  -- params [1, 1]
+### -> 201
+### POST /posts/1/like (repeat, 200)
+INSERT INTO likes (user_id, post_id) SELECT ?1, id FROM posts WHERE id = ?2 ON CONFLICT DO NOTHING  -- params [1, 1]
+SELECT 1 FROM posts WHERE id = ?1  -- params [1]
+### -> 200
+### POST /posts/999999999/like (404)
+INSERT INTO likes (user_id, post_id) SELECT ?1, id FROM posts WHERE id = ?2 ON CONFLICT DO NOTHING  -- params [1, 999999999]
+SELECT 1 FROM posts WHERE id = ?1  -- params [999999999]
+### -> 404
+### ===== end =====

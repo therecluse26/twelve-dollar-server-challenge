@@ -349,6 +349,10 @@ The pilots' raw results are in `results/pilot-1/` (stopped during the sweep by a
 
 None in the 3 scored rounds of the main matrix.
 
+- **2026-12-17, Axum batch, `MAX_HOURS=2` instead of 1.5.** The first start (`bench-20261217-201248`) stopped
+  before it started any instance: `run-all.sh` takes whole hours only (`1.5: arithmetic syntax error`). Its cleanup
+  deleted its security group and key pair. The batch then ran with `MAX_HOURS=2`, from the same commit. The cost cap
+  (`CAP_USD=2.00`) was unchanged. The batch took 45 minutes, so the time limit didn't apply.
 - **2026-12-17, every warm-up of the main rounds, the Swoole batch and the ReactPHP batch didn't run.**
   `orchestrate.py` ran each warm-up with k6's `--no-summary` flag. k6 v2.4.0 has no such flag: it stopped at once
   with `unknown flag: --no-summary` (all 197 `*-warm.txt` logs in `results/`). So every measured run (sweep,
