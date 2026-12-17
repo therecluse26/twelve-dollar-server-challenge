@@ -1,0 +1,66 @@
+-- connect
+PRAGMA synchronous = NORMAL
+PRAGMA busy_timeout = 5000
+SELECT 1
+### warm-up GET /feed
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id ORDER BY p1_.created_at DESC, p1_.id DESC LIMIT 20
+### -> 200
+### warm-up GET /posts/2
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id ORDER BY p1_.created_at DESC, p1_.id DESC LIMIT 20
+### -> 200
+### warm-up GET /posts/2
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id ORDER BY p1_.created_at DESC, p1_.id DESC LIMIT 20
+### -> 200
+### warm-up GET /posts/2
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [2]
+### -> 200
+### warm-up GET /feed
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id ORDER BY p1_.created_at DESC, p1_.id DESC LIMIT 20
+### -> 200
+### warm-up GET /posts/2
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [2]
+### -> 200
+### warm-up POST /posts
+BEGIN
+INSERT INTO posts (body, user_id) VALUES (?, ?)  -- params ["audit warm-up",1]
+SELECT created_at FROM posts WHERE id = ?  -- params [500001]
+COMMIT
+### -> 201
+### warm-up POST /posts/2/like
+SELECT t0.id AS id_1, t0.created_at AS created_at_2, t0.body AS body_3, t0.user_id AS user_id_4 FROM posts t0 WHERE t0.id = ?  -- params [2]
+INSERT INTO likes (user_id, post_id) VALUES (?, ?) ON CONFLICT DO NOTHING  -- params [1,2]
+### -> 201
+### ===== audited requests =====
+### GET /feed
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id ORDER BY p1_.created_at DESC, p1_.id DESC LIMIT 20
+### -> 200
+### GET /posts/1
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [1]
+### -> 200
+### GET /posts/999999999 (404)
+SELECT (SELECT COUNT(l0_.post_id) AS sclr_1 FROM likes l0_ WHERE l0_.post_id = p1_.id) AS sclr_0, p1_.id AS id_2, p1_.created_at AS created_at_3, p1_.body AS body_4, u2_.id AS id_5, u2_.created_at AS created_at_6, u2_.username AS username_7, p1_.user_id AS user_id_8 FROM posts p1_ INNER JOIN users u2_ ON p1_.user_id = u2_.id WHERE p1_.id = ?  -- params [999999999]
+### -> 404
+### POST /posts
+BEGIN
+INSERT INTO posts (body, user_id) VALUES (?, ?)  -- params ["audit post",1]
+SELECT created_at FROM posts WHERE id = ?  -- params [500002]
+COMMIT
+### -> 201
+### POST /posts/1/like (first, 201)
+SELECT t0.id AS id_1, t0.created_at AS created_at_2, t0.body AS body_3, t0.user_id AS user_id_4 FROM posts t0 WHERE t0.id = ?  -- params [1]
+INSERT INTO likes (user_id, post_id) VALUES (?, ?) ON CONFLICT DO NOTHING  -- params [1,1]
+### -> 201
+### POST /posts/1/like (repeat, 200)
+SELECT t0.id AS id_1, t0.created_at AS created_at_2, t0.body AS body_3, t0.user_id AS user_id_4 FROM posts t0 WHERE t0.id = ?  -- params [1]
+INSERT INTO likes (user_id, post_id) VALUES (?, ?) ON CONFLICT DO NOTHING  -- params [1,1]
+### -> 200
+### POST /posts/999999999/like (404)
+SELECT t0.id AS id_1, t0.created_at AS created_at_2, t0.body AS body_3, t0.user_id AS user_id_4 FROM posts t0 WHERE t0.id = ?  -- params [999999999]
+### -> 404
+### ===== end =====

@@ -1,0 +1,120 @@
+[20:30:19 +0.0m] setup (install, build, seed) on the server
+[20:53:32 +23.2m] test S1: passed=42 failed=0
+[20:53:49 +23.5m] test S2: passed=42 failed=0
+[20:54:07 +23.8m] test L0: passed=42 failed=0
+[20:54:26 +24.1m] test L1: passed=42 failed=0
+[20:54:45 +24.4m] test L2: passed=42 failed=0
+[20:54:59 +24.7m] test R1: passed=42 failed=0
+[20:55:13 +24.9m] test R2: passed=42 failed=0
+[20:55:51 +25.5m] audit S1: audit S1 done: 158 log lines
+[20:56:30 +26.2m] audit S2: audit S2 done: 66 log lines
+[20:57:12 +26.9m] audit L0: audit L0 done: 72 log lines
+[20:57:56 +27.6m] audit L1: audit L1 done: 72 log lines
+[20:58:42 +28.4m] audit L2: audit L2 done: 155 log lines
+[20:59:21 +29.0m] audit R1: audit R1 done: 337 log lines
+[20:59:52 +29.6m] audit R2: audit R2 done: 103 log lines
+[21:01:08 +30.8m] sweep-S2-2w: 2118.3 req/s p95=18.78ms k6cpu=3.3%
+[21:02:23 +32.1m] sweep-S2-4w: 2123.1 req/s p95=21.79ms k6cpu=6.6%
+[21:03:40 +33.4m] sweep-L1-2w: 609.4 req/s p95=57.01ms k6cpu=1.0%
+[21:04:54 +34.6m] sweep-S1-2w: 5210.2 req/s p95=9.59ms k6cpu=14.9%
+[21:06:11 +35.9m] sweep-L1-1w: 610.3 req/s p95=56.0ms k6cpu=0.8%
+[21:07:28 +37.2m] sweep-L2-2w: 1185.7 req/s p95=30.87ms k6cpu=1.9%
+[21:08:43 +38.4m] sweep-S1-1w: 4876.9 req/s p95=9.22ms k6cpu=10.2%
+[21:09:58 +39.7m] sweep-S1-4w: 4852.7 req/s p95=11.16ms k6cpu=14.5%
+[21:11:15 +40.9m] sweep-L2-4w: 1207.6 req/s p95=33.2ms k6cpu=2.9%
+[21:12:30 +42.2m] sweep-S2-1w: 1947.0 req/s p95=19.27ms k6cpu=2.2%
+[21:13:47 +43.5m] sweep-L2-1w: 1146.2 req/s p95=31.59ms k6cpu=1.3%
+[21:15:04 +44.8m] sweep-L1-4w: 628.9 req/s p95=57.88ms k6cpu=1.0%
+[21:15:04 +44.8m] sweep best: {'S2': '2', 'L1': '4', 'S1': '2', 'L2': '2'}
+[21:16:52 +46.6m] sat-L2@2w-32vu: 1206.7 req/s p95=30.32ms 828.1us/req peak=265MiB k6cpu=1.7%
+[21:18:39 +48.3m] sat-L2@2w-64vu: 1182.2 req/s p95=59.02ms 845.3us/req peak=265MiB k6cpu=1.8%
+[21:20:24 +50.1m] sat-S1-32vu: 5296.0 req/s p95=9.45ms 188.6us/req peak=90MiB k6cpu=15.3%
+[21:22:08 +51.8m] sat-S1-64vu: 5340.8 req/s p95=16.37ms 187.0us/req peak=93MiB k6cpu=16.5%
+[21:23:54 +53.6m] sat-S2-32vu: 2117.0 req/s p95=18.79ms 471.9us/req peak=100MiB k6cpu=3.2%
+[21:25:38 +55.3m] sat-S2-64vu: 2100.0 req/s p95=34.98ms 475.6us/req peak=103MiB k6cpu=3.5%
+[21:27:21 +57.0m] sat-R1-32vu: 7884.0 req/s p95=6.21ms 126.6us/req peak=44MiB k6cpu=18.1%
+[21:29:04 +58.7m] sat-R1-64vu: 7738.0 req/s p95=12.21ms 129.0us/req peak=48MiB k6cpu=18.1%
+[21:30:51 +60.5m] sat-L1@4w-32vu: 630.6 req/s p95=57.86ms 1584.6us/req peak=265MiB k6cpu=1.1%
+[21:32:38 +62.3m] sat-L1@4w-64vu: 631.6 req/s p95=109.74ms 1582.0us/req peak=265MiB k6cpu=1.2%
+[21:34:24 +64.1m] sat-L0-32vu: 533.7 req/s p95=68.26ms 1871.7us/req peak=159MiB k6cpu=1.1%
+[21:36:09 +65.8m] sat-L0-64vu: 530.9 req/s p95=131.61ms 1881.9us/req peak=165MiB k6cpu=1.1%
+[21:37:52 +67.6m] sat-R2-32vu: 9751.5 req/s p95=4.47ms 102.0us/req peak=66MiB k6cpu=23.2%
+[21:39:35 +69.3m] sat-R2-64vu: 9722.0 req/s p95=8.34ms 102.4us/req peak=62MiB k6cpu=23.8%
+[21:41:49 +71.5m] rate-S1-267rps: p50=0.46 p95=0.6 p99=0.91ms (266.6 req/s) k6cpu=1.3%
+[21:44:06 +73.8m] rate-L2@2w-267rps: p50=1.03 p95=1.23 p99=1.78ms (266.9 req/s) k6cpu=1.4%
+[21:46:23 +76.1m] rate-L1@4w-267rps: p50=1.7 p95=2.1 p99=2.9ms (267.5 req/s) k6cpu=1.5%
+[21:48:36 +78.3m] rate-R2-267rps: p50=0.26 p95=0.38 p99=0.43ms (266.7 req/s) k6cpu=1.3%
+[21:50:51 +80.5m] rate-L0-267rps: p50=2.0 p95=2.78 p99=23.4ms (267.1 req/s) k6cpu=1.5%
+[21:53:03 +82.7m] rate-R1-267rps: p50=0.28 p95=0.4 p99=0.44ms (266.2 req/s) k6cpu=1.3%
+[21:55:18 +85.0m] rate-S2-267rps: p50=0.75 p95=0.92 p99=1.25ms (266.8 req/s) k6cpu=1.4%
+[21:57:44 +87.4m] step-L0-2500u: pass p95=9.97 p99=14.77 err=0 198.5 req/s k6cpu=1.7%
+[22:00:10 +89.9m] step-L0-5000u: FAIL p95=1192.58 p99=1491.99 err=0 386.2 req/s k6cpu=2.5%
+[22:02:36 +92.3m] step-L0-3750u: pass p95=22.5 p99=46.71 err=0 299.5 req/s k6cpu=2.2%
+[22:05:02 +94.7m] step-L0-4250u: pass p95=94.98 p99=180.59 err=0 337.7 req/s k6cpu=2.4%
+[22:07:28 +97.2m] step-L0-4500u: pass p95=433.9 p99=653.39 err=0 356.2 req/s k6cpu=2.4%
+[22:09:54 +99.6m] step-L0-4750u: FAIL p95=750.43 p99=935.55 err=0 373.8 req/s k6cpu=2.5%
+[22:16:51 +106.5m] confirm-L0-4500u: pass p95=41.57 p99=69.75 err=0 419.7 req/s k6cpu=2.3%
+[22:16:51 +106.5m] SCORE L0: 4500 users (search [(2500, True), (5000, False), (3750, True), (4250, True), (4500, True), (4750, False)])
+[22:19:18 +109.0m] step-L1@4w-2500u: pass p95=6.85 p99=9.9 err=0 199.4 req/s k6cpu=1.6%
+[22:21:46 +111.5m] step-L1@4w-5000u: pass p95=35.98 p99=108.33 err=0 398.2 req/s k6cpu=2.7%
+[22:24:14 +113.9m] step-L1@4w-10000u: FAIL p95=8391.51 p99=8632.86 err=0 526.0 req/s k6cpu=3.5%
+[22:26:42 +116.4m] step-L1@4w-7500u: FAIL p95=3734.13 p99=3875.61 err=0 499.1 req/s k6cpu=3.1%
+[22:29:10 +118.9m] step-L1@4w-6250u: FAIL p95=1561.57 p99=1755.87 err=0 472.5 req/s k6cpu=2.9%
+[22:31:37 +121.3m] step-L1@4w-5500u: FAIL p95=580.49 p99=772.28 err=0 436.2 req/s k6cpu=2.9%
+[22:34:05 +123.8m] step-L1@4w-5250u: pass p95=292.99 p99=482.64 err=0 417.2 req/s k6cpu=2.8%
+[22:41:03 +130.7m] confirm-L1@4w-5250u: pass p95=33.83 p99=79.46 err=0 489.6 req/s k6cpu=2.6%
+[22:41:03 +130.7m] SCORE L1@4w: 5250 users (search [(2500, True), (5000, True), (10000, False), (7500, False), (6250, False), (5500, False), (5250, True)])
+[22:43:29 +133.2m] step-S2-10000u: pass p95=3.73 p99=8.44 err=0 799.5 req/s k6cpu=5.1%
+[22:45:56 +135.6m] step-S2-20000u: FAIL p95=2370.69 p99=2671.67 err=0 1469.8 req/s k6cpu=7.9%
+[22:48:23 +138.1m] step-S2-15000u: pass p95=118.75 p99=354.04 err=0 1192.8 req/s k6cpu=6.8%
+[22:50:50 +140.5m] step-S2-17500u: FAIL p95=910.87 p99=1188.83 err=0 1376.4 req/s k6cpu=7.6%
+[22:53:17 +143.0m] step-S2-16250u: pass p95=424.56 p99=572.94 err=0 1287.4 req/s k6cpu=7.4%
+[22:55:43 +145.4m] step-S2-16750u: FAIL p95=662.28 p99=884.17 err=0 1327.6 req/s k6cpu=7.5%
+[22:58:10 +147.9m] step-S2-16500u: FAIL p95=598.87 p99=820.82 err=0 1308.2 req/s k6cpu=7.1%
+[23:05:07 +154.8m] confirm-S2-16250u: pass p95=51.31 p99=95.57 err=0 1515.1 req/s k6cpu=6.9%
+[23:05:07 +154.8m] SCORE S2: 16250 users (search [(10000, True), (20000, False), (15000, True), (17500, False), (16250, True), (16750, False), (16500, False)])
+[23:07:35 +157.3m] step-R2-40000u: pass p95=1.82 p99=6.69 err=0 3188.9 req/s k6cpu=17.8%
+[23:10:05 +159.8m] step-R2-64000u: FAIL p95=1042.51 p99=4362.51 err=0 4681.0 req/s k6cpu=32.8%
+[23:12:34 +162.3m] step-R2-52000u: FAIL p95=840.71 p99=2839.04 err=0 3827.3 req/s k6cpu=31.3%
+[23:15:02 +164.7m] step-R2-46000u: pass p95=2.12 p99=6.41 err=0 3666.6 req/s k6cpu=19.6%
+[23:17:31 +167.2m] step-R2-49000u: pass p95=2.46 p99=7.35 err=0 3905.5 req/s k6cpu=20.7%
+[23:19:59 +169.7m] step-R2-50500u: FAIL p95=19.48 p99=1166.75 err=0 4000.2 req/s k6cpu=24.5%
+[23:22:28 +172.2m] step-R2-49750u: pass p95=2.89 p99=8.44 err=0 3962.5 req/s k6cpu=22.5%
+[23:24:57 +174.6m] step-R2-50000u: pass p95=5.45 p99=366.53 err=0 3982.4 req/s k6cpu=23.9%
+[23:27:26 +177.1m] step-R2-50250u: pass p95=3.16 p99=10.52 err=0 4009.5 req/s k6cpu=22.9%
+[23:34:25 +184.1m] confirm-R2-50250u: pass p95=2.19 p99=7.89 err=0 4692.6 req/s k6cpu=21.3%
+[23:34:25 +184.1m] SCORE R2: 50250 users (search [(40000, True), (64000, False), (52000, False), (46000, True), (49000, True), (50500, False), (49750, True), (50000, True), (50250, True)])
+[23:36:52 +186.6m] step-S1-20000u: pass p95=3.14 p99=15.66 err=0 1594.9 req/s k6cpu=9.5%
+[23:39:20 +189.0m] step-S1-40000u FAILED to run: server ('cg',): rc=2
+
+awk: fatal: cannot open file `/sys/fs/cgroup/system.slice/bench-entry.service/cpu.stat' for reading: No such file or directory
+
+[23:41:48 +191.5m] step-S1-30000u: pass p95=109.1 p99=240.28 err=0 2388.5 req/s k6cpu=13.8%
+[23:44:18 +194.0m] step-S1-35000u: FAIL p95=553.41 p99=683.0 err=0 2758.2 req/s k6cpu=15.4%
+[23:46:47 +196.5m] step-S1-32500u: pass p95=208.46 p99=391.48 err=0 2585.0 req/s k6cpu=14.6%
+[23:49:16 +199.0m] step-S1-33750u: pass p95=402.94 p99=468.49 err=0 2671.6 req/s k6cpu=14.6%
+[23:51:46 +201.5m] step-S1-34250u: FAIL p95=551.89 p99=660.32 err=0 2703.2 req/s k6cpu=14.9%
+[23:54:15 +203.9m] step-S1-34000u: pass p95=318.49 p99=635.47 err=0 2695.5 req/s k6cpu=15.2%
+[00:01:14 +210.9m] confirm-S1-34000u: pass p95=241.66 p99=330.68 err=0 3162.7 req/s k6cpu=14.4%
+[00:01:14 +210.9m] SCORE S1: 34000 users (search [(20000, True), (40000, None), (30000, True), (35000, False), (32500, True), (33750, True), (34250, False), (34000, True)])
+[00:03:42 +213.4m] step-L2@2w-5000u: pass p95=4.22 p99=7.09 err=0 399.4 req/s k6cpu=2.9%
+[00:06:10 +215.9m] step-L2@2w-10000u: FAIL p95=514.42 p99=704.79 err=0 793.9 req/s k6cpu=4.5%
+[00:08:38 +218.3m] step-L2@2w-7500u: pass p95=7.0 p99=12.39 err=0 599.6 req/s k6cpu=4.1%
+[00:11:06 +220.8m] step-L2@2w-8750u: pass p95=19.31 p99=61.25 err=0 697.4 req/s k6cpu=4.3%
+[00:13:34 +223.3m] step-L2@2w-9250u: pass p95=88.76 p99=275.73 err=0 737.3 req/s k6cpu=4.4%
+[00:16:02 +225.7m] step-L2@2w-9500u: pass p95=413.52 p99=580.37 err=0 753.8 req/s k6cpu=4.5%
+[00:18:30 +228.2m] step-L2@2w-9750u: pass p95=486.99 p99=608.95 err=0 775.6 req/s k6cpu=4.5%
+[00:25:28 +235.2m] confirm-L2@2w-9750u: pass p95=21.9 p99=69.15 err=0 909.2 req/s k6cpu=4.1%
+[00:25:28 +235.2m] SCORE L2@2w: 9750 users (search [(5000, True), (10000, False), (7500, True), (8750, True), (9250, True), (9500, True), (9750, True)])
+[00:27:56 +237.6m] step-R1-40000u: pass p95=2.19 p99=7.52 err=0 3191.8 req/s k6cpu=17.3%
+[00:30:26 +240.1m] step-R1-64000u: FAIL p95=4969.0 p99=6378.12 err=0 3980.3 req/s k6cpu=29.0%
+[00:32:55 +242.6m] step-R1-52000u: FAIL p95=1565.14 p99=3247.84 err=0 3747.4 req/s k6cpu=30.4%
+[00:35:24 +245.1m] step-R1-46000u: pass p95=4.19 p99=12.46 err=0 3662.1 req/s k6cpu=19.9%
+[00:37:52 +247.6m] step-R1-49000u: FAIL p95=931.79 p99=1374.32 err=0 3862.3 req/s k6cpu=21.4%
+[00:40:21 +250.0m] step-R1-47500u: pass p95=402.99 p99=705.5 err=0 3772.2 req/s k6cpu=20.4%
+[00:42:50 +252.5m] step-R1-48250u: FAIL p95=559.84 p99=895.18 err=0 3822.4 req/s k6cpu=21.1%
+[00:45:18 +255.0m] step-R1-47750u: pass p95=301.2 p99=552.88 err=0 3794.3 req/s k6cpu=20.9%
+[00:47:47 +257.5m] step-R1-48000u: FAIL p95=1113.14 p99=1146.94 err=0 3725.9 req/s k6cpu=20.7%
+[00:54:46 +264.5m] confirm-R1-47750u: pass p95=2.87 p99=9.86 err=0 4461.7 req/s k6cpu=19.6%
+[00:54:46 +264.5m] SCORE R1: 47750 users (search [(40000, True), (64000, False), (52000, False), (46000, True), (49000, False), (47500, True), (48250, False), (47750, True), (48000, False)])
+[00:54:47 +264.5m] round done

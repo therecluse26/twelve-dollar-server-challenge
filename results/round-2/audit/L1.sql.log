@@ -1,0 +1,72 @@
+SELECT 1  -- params []
+### warm-up GET /feed
+select "posts".*, (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" order by "created_at" desc, "id" desc limit 20  -- params []
+select "id", "username" from "users" where "users"."id" in (115, 402, 499, 1928, 2327, 3271, 3278, 7672, 7958, 8232, 8818, 11118, 16639, 17531, 21370, 22025, 22228, 23474, 25516, 40287)  -- params []
+### -> 200
+### warm-up GET /posts/2
+select * from "posts" where "id" = ? limit 1  -- params ["2"]
+select "id", "username" from "users" where "users"."id" in (17516)  -- params []
+select "id", (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" where "posts"."id" in (2)  -- params []
+### -> 200
+### warm-up GET /feed
+select "posts".*, (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" order by "created_at" desc, "id" desc limit 20  -- params []
+select "id", "username" from "users" where "users"."id" in (115, 402, 499, 1928, 2327, 3271, 3278, 7672, 7958, 8232, 8818, 11118, 16639, 17531, 21370, 22025, 22228, 23474, 25516, 40287)  -- params []
+### -> 200
+### warm-up GET /posts/2
+select * from "posts" where "id" = ? limit 1  -- params ["2"]
+select "id", "username" from "users" where "users"."id" in (17516)  -- params []
+select "id", (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" where "posts"."id" in (2)  -- params []
+### -> 200
+### warm-up GET /feed
+select "posts".*, (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" order by "created_at" desc, "id" desc limit 20  -- params []
+select "id", "username" from "users" where "users"."id" in (115, 402, 499, 1928, 2327, 3271, 3278, 7672, 7958, 8232, 8818, 11118, 16639, 17531, 21370, 22025, 22228, 23474, 25516, 40287)  -- params []
+### -> 200
+### warm-up GET /posts/2
+select * from "posts" where "id" = ? limit 1  -- params ["2"]
+select "id", "username" from "users" where "users"."id" in (17516)  -- params []
+select "id", (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" where "posts"."id" in (2)  -- params []
+### -> 200
+### warm-up GET /feed
+select "posts".*, (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" order by "created_at" desc, "id" desc limit 20  -- params []
+select "id", "username" from "users" where "users"."id" in (115, 402, 499, 1928, 2327, 3271, 3278, 7672, 7958, 8232, 8818, 11118, 16639, 17531, 21370, 22025, 22228, 23474, 25516, 40287)  -- params []
+### -> 200
+### warm-up GET /posts/2
+select * from "posts" where "id" = ? limit 1  -- params ["2"]
+select "id", "username" from "users" where "users"."id" in (17516)  -- params []
+select "id", (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" where "posts"."id" in (2)  -- params []
+### -> 200
+### warm-up POST /posts
+insert into "posts" ("body", "user_id", "created_at") values (?, ?, ?)  -- params ["audit warm-up",1,"2026-12-16T20:57:45.001Z"]
+### -> 201
+### warm-up POST /posts/2/like
+select * from "posts" where "id" = ? limit 1  -- params ["2"]
+insert or ignore into "likes" ("user_id", "post_id") values (?, ?)  -- params [1,2]
+### -> 201
+### ===== audited requests =====
+### GET /feed
+select "posts".*, (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" order by "created_at" desc, "id" desc limit 20  -- params []
+select "id", "username" from "users" where "users"."id" in (1, 115, 402, 499, 1928, 2327, 3271, 3278, 7672, 7958, 8232, 8818, 11118, 16639, 17531, 21370, 22228, 23474, 25516, 40287)  -- params []
+### -> 200
+### GET /posts/1
+select * from "posts" where "id" = ? limit 1  -- params ["1"]
+select "id", "username" from "users" where "users"."id" in (10241)  -- params []
+select "id", (select count(*) from "likes" where "posts"."id" = "likes"."post_id") as "likes_count" from "posts" where "posts"."id" in (1)  -- params []
+### -> 200
+### GET /posts/999999999 (404)
+select * from "posts" where "id" = ? limit 1  -- params ["999999999"]
+### -> 404
+### POST /posts
+insert into "posts" ("body", "user_id", "created_at") values (?, ?, ?)  -- params ["audit post",1,"2026-12-16T20:57:50.086Z"]
+### -> 201
+### POST /posts/1/like (first, 201)
+select * from "posts" where "id" = ? limit 1  -- params ["1"]
+insert or ignore into "likes" ("user_id", "post_id") values (?, ?)  -- params [1,1]
+### -> 201
+### POST /posts/1/like (repeat, 200)
+select * from "posts" where "id" = ? limit 1  -- params ["1"]
+insert or ignore into "likes" ("user_id", "post_id") values (?, ?)  -- params [1,1]
+### -> 200
+### POST /posts/999999999/like (404)
+select * from "posts" where "id" = ? limit 1  -- params ["999999999"]
+### -> 404
+### ===== end =====

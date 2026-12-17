@@ -1,0 +1,348 @@
+{
+    "Reservations": [
+        {
+            "ReservationId": "r-0c84906783cff8e41",
+            "OwnerId": "402365884838",
+            "Groups": [],
+            "Instances": [
+                {
+                    "Architecture": "x86_64",
+                    "BlockDeviceMappings": [
+                        {
+                            "DeviceName": "/dev/sda1",
+                            "Ebs": {
+                                "AttachTime": "2026-12-16T20:28:57.875000+00:00",
+                                "DeleteOnTermination": true,
+                                "Status": "attached",
+                                "VolumeId": "vol-09d5685c830559601",
+                                "EbsCardIndex": 0
+                            }
+                        }
+                    ],
+                    "ClientToken": "c3822a09-1d0b-49b1-a8c9-cd85736d31dc",
+                    "EbsOptimized": false,
+                    "EnaSupport": true,
+                    "Hypervisor": "xen",
+                    "NetworkInterfaces": [
+                        {
+                            "Association": {
+                                "IpOwnerId": "amazon",
+                                "PublicDnsName": "ec2-3-239-122-222.compute-1.amazonaws.com",
+                                "PublicIp": "3.239.122.222"
+                            },
+                            "Attachment": {
+                                "AttachTime": "2026-12-16T20:28:58+00:00",
+                                "AttachmentId": "eni-attach-0481d5b37f7498542",
+                                "DeleteOnTermination": true,
+                                "DeviceIndex": 0,
+                                "Status": "attached",
+                                "NetworkCardIndex": 0
+                            },
+                            "Description": "",
+                            "Groups": [
+                                {
+                                    "GroupId": "sg-07e91457dbbcfece1",
+                                    "GroupName": "bench-20261216-202848"
+                                }
+                            ],
+                            "Ipv6Addresses": [],
+                            "MacAddress": "02:ff:d2:93:fd:4d",
+                            "NetworkInterfaceId": "eni-0c6a206f433af71b1",
+                            "OwnerId": "402365884838",
+                            "PrivateDnsName": "ip-172-31-10-139.ec2.internal",
+                            "PrivateIpAddress": "172.31.10.139",
+                            "PrivateIpAddresses": [
+                                {
+                                    "Association": {
+                                        "IpOwnerId": "amazon",
+                                        "PublicDnsName": "ec2-3-239-122-222.compute-1.amazonaws.com",
+                                        "PublicIp": "3.239.122.222"
+                                    },
+                                    "Primary": true,
+                                    "PrivateDnsName": "ip-172-31-10-139.ec2.internal",
+                                    "PrivateIpAddress": "172.31.10.139"
+                                }
+                            ],
+                            "SourceDestCheck": true,
+                            "Status": "in-use",
+                            "SubnetId": "subnet-0f7e29f9754fde7c2",
+                            "VpcId": "vpc-02a74e9b5d62e5197",
+                            "InterfaceType": "interface",
+                            "Operator": {
+                                "Managed": false
+                            }
+                        }
+                    ],
+                    "RootDeviceName": "/dev/sda1",
+                    "RootDeviceType": "ebs",
+                    "SecurityGroups": [
+                        {
+                            "GroupId": "sg-07e91457dbbcfece1",
+                            "GroupName": "bench-20261216-202848"
+                        }
+                    ],
+                    "SourceDestCheck": true,
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "bench-20261216-202848-r1-server"
+                        },
+                        {
+                            "Key": "bench-run",
+                            "Value": "bench-20261216-202848"
+                        }
+                    ],
+                    "VirtualizationType": "hvm",
+                    "CpuOptions": {
+                        "CoreCount": 1,
+                        "ThreadsPerCore": 1
+                    },
+                    "CapacityReservationSpecification": {
+                        "CapacityReservationPreference": "open"
+                    },
+                    "HibernationOptions": {
+                        "Configured": false
+                    },
+                    "MetadataOptions": {
+                        "State": "applied",
+                        "HttpTokens": "required",
+                        "HttpPutResponseHopLimit": 2,
+                        "HttpEndpoint": "enabled",
+                        "HttpProtocolIpv6": "disabled",
+                        "InstanceMetadataTags": "disabled"
+                    },
+                    "EnclaveOptions": {
+                        "Enabled": false
+                    },
+                    "BootMode": "uefi-preferred",
+                    "PlatformDetails": "Linux/UNIX",
+                    "UsageOperation": "RunInstances",
+                    "UsageOperationUpdateTime": "2026-12-16T20:28:58+00:00",
+                    "PrivateDnsNameOptions": {
+                        "HostnameType": "ip-name",
+                        "EnableResourceNameDnsARecord": false,
+                        "EnableResourceNameDnsAAAARecord": false
+                    },
+                    "MaintenanceOptions": {
+                        "AutoRecovery": "default",
+                        "RebootMigration": "default"
+                    },
+                    "CurrentInstanceBootMode": "uefi",
+                    "NetworkPerformanceOptions": {
+                        "BandwidthWeighting": "default"
+                    },
+                    "Operator": {
+                        "Managed": false,
+                        "HiddenByDefault": false
+                    },
+                    "SecondaryInterfaces": [],
+                    "InstanceId": "i-0838da2ff29f8010c",
+                    "ImageId": "ami-0a084a1652a5603a3",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "PrivateDnsName": "ip-172-31-10-139.ec2.internal",
+                    "PublicDnsName": "ec2-3-239-122-222.compute-1.amazonaws.com",
+                    "StateTransitionReason": "",
+                    "KeyName": "bench-20261216-202848",
+                    "AmiLaunchIndex": 0,
+                    "ProductCodes": [],
+                    "InstanceType": "c7i.large",
+                    "LaunchTime": "2026-12-16T20:28:58+00:00",
+                    "Placement": {
+                        "AvailabilityZoneId": "use1-az1",
+                        "GroupName": "bench-20261216-202848-r1",
+                        "Tenancy": "default",
+                        "GroupId": "pg-0bbed1e0dad95cf91",
+                        "AvailabilityZone": "us-east-1a"
+                    },
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "SubnetId": "subnet-0f7e29f9754fde7c2",
+                    "VpcId": "vpc-02a74e9b5d62e5197",
+                    "PrivateIpAddress": "172.31.10.139",
+                    "PublicIpAddress": "3.239.122.222"
+                }
+            ]
+        },
+        {
+            "ReservationId": "r-0f20e8a509d239651",
+            "OwnerId": "402365884838",
+            "Groups": [],
+            "Instances": [
+                {
+                    "Architecture": "x86_64",
+                    "BlockDeviceMappings": [
+                        {
+                            "DeviceName": "/dev/sda1",
+                            "Ebs": {
+                                "AttachTime": "2026-12-16T20:29:00.978000+00:00",
+                                "DeleteOnTermination": true,
+                                "Status": "attached",
+                                "VolumeId": "vol-00e5805189257ac84",
+                                "EbsCardIndex": 0
+                            }
+                        }
+                    ],
+                    "ClientToken": "68988f75-87ea-4a3a-9fba-7e789491c2b8",
+                    "EbsOptimized": false,
+                    "EnaSupport": true,
+                    "Hypervisor": "xen",
+                    "NetworkInterfaces": [
+                        {
+                            "Association": {
+                                "IpOwnerId": "amazon",
+                                "PublicDnsName": "ec2-44-222-235-43.compute-1.amazonaws.com",
+                                "PublicIp": "44.222.235.43"
+                            },
+                            "Attachment": {
+                                "AttachTime": "2026-12-16T20:29:01+00:00",
+                                "AttachmentId": "eni-attach-06f554b60b1a16bab",
+                                "DeleteOnTermination": true,
+                                "DeviceIndex": 0,
+                                "Status": "attached",
+                                "NetworkCardIndex": 0
+                            },
+                            "Description": "",
+                            "Groups": [
+                                {
+                                    "GroupId": "sg-07e91457dbbcfece1",
+                                    "GroupName": "bench-20261216-202848"
+                                }
+                            ],
+                            "Ipv6Addresses": [],
+                            "MacAddress": "02:ff:ca:e6:81:25",
+                            "NetworkInterfaceId": "eni-0aa51449aa09b65e1",
+                            "OwnerId": "402365884838",
+                            "PrivateDnsName": "ip-172-31-4-188.ec2.internal",
+                            "PrivateIpAddress": "172.31.4.188",
+                            "PrivateIpAddresses": [
+                                {
+                                    "Association": {
+                                        "IpOwnerId": "amazon",
+                                        "PublicDnsName": "ec2-44-222-235-43.compute-1.amazonaws.com",
+                                        "PublicIp": "44.222.235.43"
+                                    },
+                                    "Primary": true,
+                                    "PrivateDnsName": "ip-172-31-4-188.ec2.internal",
+                                    "PrivateIpAddress": "172.31.4.188"
+                                },
+                                {
+                                    "Primary": false,
+                                    "PrivateDnsName": "ip-172-31-15-57.ec2.internal",
+                                    "PrivateIpAddress": "172.31.15.57"
+                                },
+                                {
+                                    "Primary": false,
+                                    "PrivateDnsName": "ip-172-31-5-233.ec2.internal",
+                                    "PrivateIpAddress": "172.31.5.233"
+                                }
+                            ],
+                            "SourceDestCheck": true,
+                            "Status": "in-use",
+                            "SubnetId": "subnet-0f7e29f9754fde7c2",
+                            "VpcId": "vpc-02a74e9b5d62e5197",
+                            "InterfaceType": "interface",
+                            "Operator": {
+                                "Managed": false
+                            }
+                        }
+                    ],
+                    "RootDeviceName": "/dev/sda1",
+                    "RootDeviceType": "ebs",
+                    "SecurityGroups": [
+                        {
+                            "GroupId": "sg-07e91457dbbcfece1",
+                            "GroupName": "bench-20261216-202848"
+                        }
+                    ],
+                    "SourceDestCheck": true,
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "bench-20261216-202848-r1-k6"
+                        },
+                        {
+                            "Key": "bench-run",
+                            "Value": "bench-20261216-202848"
+                        }
+                    ],
+                    "VirtualizationType": "hvm",
+                    "CpuOptions": {
+                        "CoreCount": 4,
+                        "ThreadsPerCore": 2
+                    },
+                    "CapacityReservationSpecification": {
+                        "CapacityReservationPreference": "open"
+                    },
+                    "HibernationOptions": {
+                        "Configured": false
+                    },
+                    "MetadataOptions": {
+                        "State": "applied",
+                        "HttpTokens": "required",
+                        "HttpPutResponseHopLimit": 2,
+                        "HttpEndpoint": "enabled",
+                        "HttpProtocolIpv6": "disabled",
+                        "InstanceMetadataTags": "disabled"
+                    },
+                    "EnclaveOptions": {
+                        "Enabled": false
+                    },
+                    "BootMode": "uefi-preferred",
+                    "PlatformDetails": "Linux/UNIX",
+                    "UsageOperation": "RunInstances",
+                    "UsageOperationUpdateTime": "2026-12-16T20:29:01+00:00",
+                    "PrivateDnsNameOptions": {
+                        "HostnameType": "ip-name",
+                        "EnableResourceNameDnsARecord": false,
+                        "EnableResourceNameDnsAAAARecord": false
+                    },
+                    "MaintenanceOptions": {
+                        "AutoRecovery": "default",
+                        "RebootMigration": "default"
+                    },
+                    "CurrentInstanceBootMode": "uefi",
+                    "NetworkPerformanceOptions": {
+                        "BandwidthWeighting": "default"
+                    },
+                    "Operator": {
+                        "Managed": false,
+                        "HiddenByDefault": false
+                    },
+                    "SecondaryInterfaces": [],
+                    "InstanceId": "i-0bcec494872997ac5",
+                    "ImageId": "ami-0a084a1652a5603a3",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "PrivateDnsName": "ip-172-31-4-188.ec2.internal",
+                    "PublicDnsName": "ec2-44-222-235-43.compute-1.amazonaws.com",
+                    "StateTransitionReason": "",
+                    "KeyName": "bench-20261216-202848",
+                    "AmiLaunchIndex": 0,
+                    "ProductCodes": [],
+                    "InstanceType": "m6a.2xlarge",
+                    "LaunchTime": "2026-12-16T20:29:01+00:00",
+                    "Placement": {
+                        "AvailabilityZoneId": "use1-az1",
+                        "GroupName": "bench-20261216-202848-r1",
+                        "Tenancy": "default",
+                        "GroupId": "pg-0bbed1e0dad95cf91",
+                        "AvailabilityZone": "us-east-1a"
+                    },
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "SubnetId": "subnet-0f7e29f9754fde7c2",
+                    "VpcId": "vpc-02a74e9b5d62e5197",
+                    "PrivateIpAddress": "172.31.4.188",
+                    "PublicIpAddress": "44.222.235.43"
+                }
+            ]
+        }
+    ]
+}

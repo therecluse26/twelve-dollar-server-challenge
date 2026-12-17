@@ -1,0 +1,31 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 32022   266.845492/s
+    checks_succeeded...: 100.00% 32022 out of 32022
+    checks_failed......: 0.00%   0 out of 32022
+
+    ✓ feed 200
+    ✓ post 200
+    ✓ like 200/201
+    ✓ create 201
+
+    HTTP
+    http_req_duration..............: avg=766.42µs med=752.08µs p(95)=916.87µs p(99)=1.25ms max=173.08ms
+      { expected_response:true }...: avg=766.42µs med=752.08µs p(95)=916.87µs p(99)=1.25ms max=173.08ms
+    http_req_failed................: 0.00%  0 out of 32022
+    http_reqs......................: 32022  266.845492/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.92ms   med=1.66ms   p(95)=2.62ms   p(99)=3.55ms max=174.88ms
+    iterations.....................: 14761  123.006255/s
+    vus............................: 1      min=0          max=1  
+    vus_max........................: 200    min=200        max=200
+
+    NETWORK
+    data_received..................: 64 MB  531 kB/s
+    data_sent......................: 3.1 MB 26 kB/s
+
+
+

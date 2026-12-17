@@ -1,0 +1,5 @@
+== processes (pid, threads, rss kB, command)
+  21209   12 143552 frankenphp run --config Caddyfile --adapter caddyfile
+== startup log lines about threads and workers
+{"level":"info","ts":1797454561.4136927,"logger":"frankenphp","msg":"FrankenPHP started 🐘","php_version":"8.5.12","total_threads":3,"worker_threads":2,"max_threads":3,"max_requests":0}
+{"level":"info","ts":1797454561.414479,"msg":"serving initial configuration"}

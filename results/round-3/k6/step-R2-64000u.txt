@@ -1,0 +1,43 @@
+time="2026-12-16T22:53:13Z" level=warning msg="Could not get a VU from the buffer for 400ms" executor=ramping-vus scenario=users
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=834.85ms
+    ✗ 'p(99)<1000' p(99)=3.66s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 631892  4856.323473/s
+    checks_succeeded...: 100.00% 631892 out of 631892
+    checks_failed......: 0.00%   0 out of 631892
+
+    ✓ feed 200
+    ✓ post 200
+    ✓ create 201
+    ✓ like 200/201
+
+    HTTP
+    http_req_duration..............: avg=140.61ms med=943.6µs p(95)=834.85ms p(99)=3.66s  max=6.5s  
+      { expected_response:true }...: avg=140.61ms med=943.6µs p(95)=834.85ms p(99)=3.66s  max=6.5s  
+    http_req_failed................: 0.00%  0 out of 631892
+    http_reqs......................: 631892 4856.323473/s
+
+    EXECUTION
+    iteration_duration.............: avg=21.88s   med=21.61s  p(95)=29.67s   p(99)=33.68s max=42.14s
+    iterations.....................: 258853 1989.380938/s
+    vus............................: 547    min=0           max=64000
+    vus_max........................: 64000  min=11496       max=64000
+
+    NETWORK
+    data_received..................: 1.3 GB 9.8 MB/s
+    data_sent......................: 61 MB  470 kB/s
+
+
+
+time="2026-12-16T22:54:48Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

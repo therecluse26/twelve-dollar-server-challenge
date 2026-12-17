@@ -1,0 +1,18 @@
+{"level":"warn","ts":1797454496.1627028,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"warn","ts":1797454496.1634588,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":"127.0.0.1:9999"}
+{"level":"warn","ts":1797454496.163474,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":"127.0.0.1:9999"}
+{"level":"info","ts":1797454496.1634765,"logger":"http.log","msg":"server running","name":"php","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1797454496.1656506,"logger":"tls","msg":"storage cleaning happened too recently; skipping for now","storage":"FileStorage:/home/bench/.local/share/caddy","instance":"cbe4db8d-8621-456b-9f00-b778755a9039","try_again":1797540896.165649,"try_again_in":86399.999999566}
+{"level":"info","ts":1797454496.1657221,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1797454496.1665204,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x19ca06226a00"}
+{"level":"info","ts":1797454496.9559085,"logger":"frankenphp","msg":"FrankenPHP started 🐘","php_version":"8.5.12","total_threads":2,"worker_threads":0,"max_threads":2,"max_requests":0}
+{"level":"info","ts":1797454496.9559777,"msg":"Caddy serving PHP app on 127.0.0.1:9999"}
+
+Session terminated, killing shell...{"level":"info","ts":1797454496.9674654,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"warn","ts":1797454496.967507,"msg":"exiting; byeee!! 👋","signal":"SIGTERM"}
+{"level":"info","ts":1797454496.9675272,"logger":"frankenphp","msg":"FrankenPHP stopped 🐘"}
+{"level":"info","ts":1797454496.9675548,"logger":"http","msg":"servers shutting down with eternal grace period"}
+{"level":"info","ts":1797454496.9676435,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x19ca06226a00"}
+{"level":"info","ts":1797454496.992468,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"info","ts":1797454496.992525,"msg":"shutdown complete","signal":"SIGTERM","exit_code":0}
+ ...killed.

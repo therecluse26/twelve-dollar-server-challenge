@@ -1,0 +1,3 @@
+== processes (pid, threads, rss kB, command)
+  22155    4 22424 ./target/release/twelve-dollar-laravel-rust
+== startup log lines about threads and workers

@@ -1,0 +1,17 @@
+
+   INFO  Configuration cached successfully.  
+
+
+   INFO  Server running….  
+
+
+  Local: http://0.0.0.0:80 
+
+  Press Ctrl+C to stop the server
+
+   WARN  server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server.  
+
+   WARN  HTTP/2 skipped because it requires TLS.  
+
+   WARN  HTTP/3 skipped because it requires TLS.  
+

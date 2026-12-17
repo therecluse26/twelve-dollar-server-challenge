@@ -1,0 +1,59 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=1.33s
+    ✗ 'p(99)<1000' p(99)=2.06s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=71.36%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 553474 4369.090802/s
+    checks_succeeded...: 28.63% 158491 out of 553474
+    checks_failed......: 71.36% 394983 out of 553474
+
+    ✗ feed 200
+      ↳  16% — ✓ 78476 / ✗ 383273
+    ✗ post 200
+      ↳  88% — ✓ 69726 / ✗ 8750
+    ✗ like 200/201
+      ↳  77% — ✓ 9053 / ✗ 2620
+    ✗ create 201
+      ↳  78% — ✓ 1236 / ✗ 340
+
+    HTTP
+    http_req_duration..............: avg=143.9ms  med=0s      p(95)=1.33s  p(99)=2.06s  max=2.14s 
+      { expected_response:true }...: avg=500.09ms med=26.89ms p(95)=2.03s  p(99)=2.09s  max=2.14s 
+    http_req_failed................: 71.36% 394983 out of 553474
+    http_reqs......................: 553474 4369.090802/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.02s    med=5.41s   p(95)=25.02s p(99)=29.04s max=36.46s
+    iterations.....................: 461749 3645.019113/s
+    vus............................: 0      min=0                max=40000
+    vus_max........................: 40000  min=12112            max=40000
+
+    NETWORK
+    data_received..................: 347 MB 2.7 MB/s
+    data_sent......................: 16 MB  122 kB/s
+
+
+
+time="2026-12-16T22:27:40Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' have been crossed"
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 381890 x Get \"http://IP/feed\": dial tcp IP->IP: connect: connection refused (first 2026-12-16T22:26:24Z, last 2026-12-16T22:27:33Z)
+# 7722 x Get \"http://IP/posts/ID\": dial tcp IP->IP: connect: connection refused (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:30Z)
+# 2452 x Post \"http://IP/posts/ID/like\": dial tcp IP->IP: connect: connection refused (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:37Z)
+# 1382 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 1028 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 326 x Post \"http://IP/posts\": dial tcp IP->IP: connect: connection refused (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:37Z)
+# 147 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 21 x Post \"http://IP/posts/ID/like\": EOF (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 11 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 3 x Post \"http://IP/posts\": EOF (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)
+# 1 x Get \"http://IP/feed\": dial tcp IP->IP: connect: connection reset by peer (first 2026-12-16T22:26:24Z, last 2026-12-16T22:26:24Z)

@@ -170,5 +170,5 @@ out.append(f'- Runs whose server wasn\'t idle (< 2% CPU) before the measurement:
 out.append(f'- Spread over 10% between rounds (METHODOLOGY.md: 2 more rounds): {"; ".join(flags) or "none"}.')
 out.append('- Failed or excluded runs: ' + ('none.' if not failed else ''))
 for f in failed:
-    out.append(f'  - {f[0]} `{f[1]}`: {f[2]}')
+    out.append(f'  - {f[0]} `{f[1]}`: ' + str(f[2]).strip().splitlines()[0])
 print('\n'.join(out))

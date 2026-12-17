@@ -1,0 +1,23 @@
+{"level":"info","ts":1797454429.1335042,"msg":"maxprocs: Leaving GOMAXPROCS=1: CPU quota undefined"}
+{"level":"info","ts":1797454429.1335397,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":1932735283,"previous":9223372036854775807}
+{"level":"info","ts":1797454429.1335433,"msg":"using config from file","file":"Caddyfile"}
+{"level":"info","ts":1797454429.1335452,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1797454429.1335518,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"info","ts":1797454429.1338756,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+{"level":"warn","ts":1797454429.134213,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"warn","ts":1797454429.1342165,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"info","ts":1797454429.1342182,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1797454429.1415215,"logger":"tls","msg":"storage cleaning happened too recently; skipping for now","storage":"FileStorage:/home/bench/.local/share/caddy","instance":"cbe4db8d-8621-456b-9f00-b778755a9039","try_again":1797540829.1415193,"try_again_in":86399.999999472}
+{"level":"info","ts":1797454429.1415946,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1797454429.1436045,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x2f1f0adb1280"}
+{"level":"warn","ts":1797454429.50873,"logger":"frankenphp","msg":"PHP Warning:  Can't preload unlinked class Doctrine\\DBAL\\Driver\\Middleware\\AbstractStatementMiddleware@anonymous: Unknown parent Doctrine\\DBAL\\Driver\\Middleware\\AbstractStatementMiddleware in /srv/bench/audit/S1/src/AuditSqlLogMiddleware.php on line 40","syslog_level":"warning"}
+{"level":"warn","ts":1797454429.5087988,"logger":"frankenphp","msg":"PHP Warning:  Can't preload unlinked class Doctrine\\DBAL\\Driver\\Middleware\\AbstractConnectionMiddleware@anonymous: Unknown parent Doctrine\\DBAL\\Driver\\Middleware\\AbstractConnectionMiddleware in /srv/bench/audit/S1/src/AuditSqlLogMiddleware.php on line 37","syslog_level":"warning"}
+{"level":"info","ts":1797454429.6333623,"logger":"frankenphp","msg":"FrankenPHP started 🐘","php_version":"8.5.12","total_threads":3,"worker_threads":2,"max_threads":3,"max_requests":0}
+{"level":"info","ts":1797454429.634364,"msg":"autosaved config (load with --resume flag)","file":"/home/bench/.config/caddy/autosave.json"}
+{"level":"info","ts":1797454429.6343768,"msg":"serving initial configuration"}
+{"level":"info","ts":1797454456.9501607,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"warn","ts":1797454456.95022,"msg":"exiting; byeee!! 👋","signal":"SIGTERM"}
+{"level":"info","ts":1797454456.9502378,"logger":"http","msg":"servers shutting down with eternal grace period"}
+{"level":"info","ts":1797454456.9503546,"logger":"frankenphp","msg":"FrankenPHP stopped 🐘"}
+{"level":"info","ts":1797454456.9506154,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x2f1f0adb1280"}
+{"level":"info","ts":1797454457.0855033,"msg":"shutdown complete","signal":"SIGTERM","exit_code":0}

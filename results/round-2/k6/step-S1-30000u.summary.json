@@ -1,0 +1,146 @@
+{
+    "metrics": {
+        "http_req_duration": {
+            "avg": 15.062384142140347,
+            "med": 1.704384,
+            "p(95)": 109.10421,
+            "p(99)": 240.284837,
+            "max": 459.653054,
+            "thresholds": {
+                "p(95)<500": false,
+                "p(99)<1000": false
+            }
+        },
+        "vus": {
+            "value": 271,
+            "min": 0,
+            "max": 30000
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "http_req_waiting": {
+            "p(99)": 240.231805,
+            "max": 459.618583,
+            "avg": 15.008984286029394,
+            "med": 1.651543,
+            "p(95)": 109.068278
+        },
+        "http_req_blocked": {
+            "p(95)": 0.200554,
+            "p(99)": 0.256186,
+            "max": 4.899199,
+            "avg": 0.024909676633354992,
+            "med": 0.00392
+        },
+        "iterations": {
+            "rate": 982.8958264783148,
+            "count": 127817
+        },
+        "http_reqs": {
+            "rate": 2388.4806136898146,
+            "count": 310601
+        },
+        "http_req_connecting": {
+            "avg": 0.016654552383926605,
+            "med": 0,
+            "p(95)": 0.159563,
+            "p(99)": 0.203924,
+            "max": 4.849248
+        },
+        "data_received": {
+            "count": 624902081,
+            "rate": 4805414.360941923
+        },
+        "iteration_duration": {
+            "avg": 20981.326517216843,
+            "med": 20931.935967,
+            "p(95)": 27101.799953399997,
+            "p(99)": 29399.217049279992,
+            "max": 34525.482498
+        },
+        "http_req_sending": {
+            "med": 0.0096,
+            "p(95)": 0.029611,
+            "p(99)": 0.054681,
+            "max": 2.671664,
+            "avg": 0.01325098176761007
+        },
+        "http_req_receiving": {
+            "avg": 0.04014887434361445,
+            "med": 0.028201,
+            "p(95)": 0.074081,
+            "p(99)": 0.210694,
+            "max": 8.39066
+        },
+        "vus_max": {
+            "value": 30000,
+            "min": 10845,
+            "max": 30000
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 109.10421,
+            "p(99)": 240.284837,
+            "max": 459.653054,
+            "avg": 15.062384142140347,
+            "med": 1.704384
+        },
+        "checks": {
+            "passes": 310601,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 30017715,
+            "rate": 230832.25857214225
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 310601,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "feed 200": {
+                "name": "feed 200",
+                "path": "::feed 200",
+                "id": "2a3c2c61b723f5457936f17befabce0e",
+                "passes": 143331,
+                "fails": 0
+            },
+            "post 200": {
+                "name": "post 200",
+                "path": "::post 200",
+                "id": "f2622e43eb8df3601203978c8216bab8",
+                "passes": 143331,
+                "fails": 0
+            },
+            "create 201": {
+                "passes": 2776,
+                "fails": 0,
+                "name": "create 201",
+                "path": "::create 201",
+                "id": "156654209db568811cc0f7da2d599478"
+            },
+            "like 200/201": {
+                "id": "d08d63a4981c57ae85942223195c7710",
+                "passes": 21163,
+                "fails": 0,
+                "name": "like 200/201",
+                "path": "::like 200/201"
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

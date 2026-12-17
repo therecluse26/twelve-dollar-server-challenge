@@ -1,0 +1,1 @@
+time="2026-12-16T21:25:50Z" level=error msg="unknown flag: --no-summary"

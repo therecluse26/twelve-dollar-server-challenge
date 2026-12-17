@@ -1,0 +1,15 @@
+{"level":"info","ts":1797459919.1067164,"msg":"maxprocs: Leaving GOMAXPROCS=1: CPU quota undefined"}
+{"level":"info","ts":1797459919.106753,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":1932735283,"previous":9223372036854775807}
+{"level":"info","ts":1797459919.1067567,"msg":"using config from file","file":"Caddyfile"}
+{"level":"info","ts":1797459919.1067584,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1797459919.1067643,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"info","ts":1797459919.106864,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+{"level":"info","ts":1797459919.1112387,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x31bf6a43300"}
+{"level":"info","ts":1797459919.1182916,"logger":"tls","msg":"storage cleaning happened too recently; skipping for now","storage":"FileStorage:/home/bench/.local/share/caddy","instance":"428444b6-343a-4a8b-becc-30602528c98c","try_again":1797546319.1182902,"try_again_in":86399.99999967}
+{"level":"info","ts":1797459919.1183467,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1797459919.695455,"logger":"frankenphp","msg":"FrankenPHP started 🐘","php_version":"8.5.12","total_threads":3,"worker_threads":2,"max_threads":3,"max_requests":0}
+{"level":"warn","ts":1797459919.6957424,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"warn","ts":1797459919.6957495,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":"0.0.0.0:80"}
+{"level":"info","ts":1797459919.6957517,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1797459919.6968307,"msg":"autosaved config (load with --resume flag)","file":"/home/bench/.config/caddy/autosave.json"}
+{"level":"info","ts":1797459919.696837,"msg":"serving initial configuration"}
