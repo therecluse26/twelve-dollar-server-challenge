@@ -134,7 +134,8 @@ def k6(script, label, env, quiet=False, no_thresholds=False):
         cmd += ['--no-thresholds']
     summary = OUT / 'k6' / f'{label}.summary.json'
     if quiet:
-        cmd += ['--no-summary']
+        # k6 v2 has no --no-summary (it exits at once with 'unknown flag'): this is its replacement
+        cmd += ['--summary-mode=disabled']
     else:
         cmd += ['--summary-export', str(summary)]
     cmd.append(str(REPO / 'bench' / script))

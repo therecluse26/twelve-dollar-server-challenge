@@ -307,6 +307,14 @@ The pilots' raw results are in `results/pilot-1/` (stopped during the sweep by a
 
 None in the 3 scored rounds of the main matrix.
 
+- **2026-12-17, every warm-up of the main rounds, the Swoole batch and the ReactPHP batch didn't run.**
+  `orchestrate.py` ran each warm-up with k6's `--no-summary` flag. k6 v2.4.0 has no such flag: it stopped at once
+  with `unknown flag: --no-summary` (all 197 `*-warm.txt` logs in `results/`). So every measured run (sweep,
+  saturation, fixed rate, and confirm) started right after a fresh start of the entry, with no warm-up. Found during
+  the local profile for the head-to-head batch. The fix: `--summary-mode=disabled`, k6 v2's replacement, in
+  `orchestrate.py`. The head-to-head batch launched before the fix; a wrapper around k6 on its 3 k6 boxes made the
+  same change before its first warm-up. So its warm-ups ran, and the other batches' didn't. Its effect on the
+  other batches is measured in RESULTS.md.
 - **2026-12-16, Swoole batch, first run stopped and redone.** The first run (`bench-20261217-005914`, from
   `6cbc49f`) was stopped by hand 33 minutes in, during the score search. L2sw left Octane's tick on: every second it
   sends a Swoole task, and L2sw has no task workers (as Ssw), so Swoole throws on each one (27 exceptions in each
