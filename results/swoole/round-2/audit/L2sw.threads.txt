@@ -1,0 +1,5 @@
+== processes (pid, threads, rss kB, command)
+  57491    1 124772 php artisan octane:start --server=swoole --host=0.0.0.0 --port=80 --workers=1 --task-workers=0 --max-requests=0
+  57509    1 125376 swoole_http_server: manager process for Laravel
+  57514    1 76652 swoole_http_server: worker process for Laravel
+== startup log lines about threads and workers

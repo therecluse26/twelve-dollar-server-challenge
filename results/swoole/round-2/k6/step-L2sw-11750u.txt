@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=68.18ms
+    ✓ 'p(99)<1000' p(99)=136.57ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.63%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 121977 938.225129/s
+    checks_succeeded...: 98.36% 119978 out of 121977
+    checks_failed......: 1.63%  1999 out of 121977
+
+    ✗ feed 200
+      ↳  98% — ✓ 55776 / ✗ 954
+    ✗ post 200
+      ↳  98% — ✓ 54865 / ✗ 911
+    ✗ like 200/201
+      ↳  98% — ✓ 8193 / ✗ 115
+    ✗ create 201
+      ↳  98% — ✓ 1144 / ✗ 19
+
+    HTTP
+    http_req_duration..............: avg=17.99ms med=7.65ms p(95)=68.18ms p(99)=136.57ms max=173.55ms
+      { expected_response:true }...: avg=17.34ms med=7.33ms p(95)=62.79ms p(99)=134.82ms max=170.03ms
+    http_req_failed................: 1.63%  1999 out of 121977
+    http_reqs......................: 121977 938.225129/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.72s  med=20.85s p(95)=27.01s  p(99)=29.31s   max=33.77s  
+    iterations.....................: 50718  390.113727/s
+    vus............................: 31     min=0              max=11750
+    vus_max........................: 11750  min=10160          max=11750
+
+    NETWORK
+    data_received..................: 241 MB 1.9 MB/s
+    data_sent......................: 12 MB  91 kB/s
+
+
+
+time="2026-12-17T02:25:27Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 954 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:25Z, last 2026-12-17T02:25:15Z)
+# 911 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:25Z, last 2026-12-17T02:25:07Z)
+# 115 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:44Z, last 2026-12-17T02:25:08Z)
+# 19 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:43Z, last 2026-12-17T02:24:58Z)

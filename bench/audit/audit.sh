@@ -8,8 +8,8 @@
 # untouched. Rust entries run unmodified, traced with bpftrace uprobes on SQLite's C API.
 set -euo pipefail
 ID="$1"; SRC="$2"; KIND="$3"; OUT="$4"
-# FW: the framework, for the SQL log overlay. PHP: FrankenPHP's PHP, or the PPA's for the Swoole entries
-FW="${KIND%-swoole}"; PHP=frankenphp-php; [[ "$KIND" == *-swoole ]] && PHP=php
+# FW: the framework, for the SQL log overlay. PHP: FrankenPHP's PHP, or the PPA's for the Swoole and ReactPHP entries
+FW="${KIND%%-*}"; PHP=frankenphp-php; [[ "$KIND" == *-swoole || "$KIND" == *-react ]] && PHP=php
 HERE="$(cd "$(dirname "$0")" && pwd)"; SERVER="$HERE/../aws/server.sh"
 mkdir -p "$OUT"
 LOG="$OUT/$ID.sql.log"; : > "$LOG"; chmod 666 "$LOG"
@@ -106,7 +106,7 @@ case "$FW" in
     curl -sf -o "$OUT/$ID.phpinfo.html" "http://127.0.0.1:9999/?html=1" || true
     kill "$INFO_PID" 2>/dev/null || true; pkill -u bench -f 'php-server|php -S 127.0.0.1:9999' 2>/dev/null || true
     [ -f "$SRC/composer.lock" ] && jq '[.packages[] | {name, version}]' "$SRC/composer.lock" > "$OUT/$ID.packages.json"
-    if [ "$PHP" = php ]; then { php -v; php --ri swoole | head -8; } > "$OUT/$ID.versions.txt"
+    if [ "$PHP" = php ]; then { php -v; php --ri swoole 2>/dev/null | head -8; php --ri ev 2>/dev/null | head -8; } > "$OUT/$ID.versions.txt"
     else frankenphp version > "$OUT/$ID.versions.txt"; fi ;;
   rust)
     python3 "$HERE/bpf2sql.py" < "$LOG" > "$OUT/$ID.sql.txt"

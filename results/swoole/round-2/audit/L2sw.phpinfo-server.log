@@ -1,0 +1,9 @@
+[Thu Dec 17 01:50:51 2026] PHP 8.5.13 Development Server (http://127.0.0.1:9999) started
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45760 Accepted
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45760 [200]: GET /
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45760 Closing
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45774 Accepted
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45774 [200]: GET /?html=1
+[Thu Dec 17 01:50:52 2026] 127.0.0.1:45774 Closing
+
+Session terminated, killing shell...

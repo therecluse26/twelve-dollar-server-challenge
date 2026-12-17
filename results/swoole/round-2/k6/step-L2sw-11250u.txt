@@ -1,0 +1,51 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=52.42ms
+    ✓ 'p(99)<1000' p(99)=74.24ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.99%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 116779 898.223105/s
+    checks_succeeded...: 99.00% 115617 out of 116779
+    checks_failed......: 0.99%  1162 out of 116779
+
+    ✗ feed 200
+      ↳  98% — ✓ 53582 / ✗ 571
+    ✗ post 200
+      ↳  99% — ✓ 53075 / ✗ 507
+    ✗ like 200/201
+      ↳  99% — ✓ 7876 / ✗ 77
+    ✗ create 201
+      ↳  99% — ✓ 1084 / ✗ 7
+
+    HTTP
+    http_req_duration..............: avg=12.76ms med=4.3ms  p(95)=52.42ms p(99)=74.24ms max=99.41ms
+      { expected_response:true }...: avg=12.54ms med=4.2ms  p(95)=51.4ms  p(99)=73.85ms max=99.41ms
+    http_req_failed................: 0.99%  1162 out of 116779
+    http_reqs......................: 116779 898.223105/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.8s   med=20.85s p(95)=27.02s  p(99)=29.39s  max=33.82s 
+    iterations.....................: 48372  372.060457/s
+    vus............................: 197    min=0              max=11250
+    vus_max........................: 11250  min=11250          max=11250
+
+    NETWORK
+    data_received..................: 232 MB 1.8 MB/s
+    data_sent......................: 11 MB  87 kB/s
+
+
+
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 571 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:20:57Z, last 2026-12-17T02:22:45Z)
+# 507 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:20:57Z, last 2026-12-17T02:22:48Z)
+# 77 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:21:13Z, last 2026-12-17T02:22:40Z)
+# 7 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:21:19Z, last 2026-12-17T02:22:05Z)

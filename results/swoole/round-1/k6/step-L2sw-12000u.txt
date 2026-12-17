@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=57.74ms
+    ✓ 'p(99)<1000' p(99)=94.22ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.36%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 124387 956.720892/s
+    checks_succeeded...: 98.63% 122688 out of 124387
+    checks_failed......: 1.36%  1699 out of 124387
+
+    ✗ feed 200
+      ↳  98% — ✓ 57104 / ✗ 788
+    ✗ post 200
+      ↳  98% — ✓ 56301 / ✗ 803
+    ✗ like 200/201
+      ↳  98% — ✓ 8210 / ✗ 96
+    ✗ create 201
+      ↳  98% — ✓ 1073 / ✗ 12
+
+    HTTP
+    http_req_duration..............: avg=14.34ms med=5.71ms p(95)=57.74ms p(99)=94.22ms max=126.98ms
+      { expected_response:true }...: avg=13.9ms  med=5.48ms p(95)=55.17ms p(99)=92.64ms max=126.98ms
+    http_req_failed................: 1.36%  1699 out of 124387
+    http_reqs......................: 124387 956.720892/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.75s  med=20.83s p(95)=27.05s  p(99)=29.37s  max=33.46s  
+    iterations.....................: 51713  397.749825/s
+    vus............................: 24     min=0              max=12000
+    vus_max........................: 12000  min=10780          max=12000
+
+    NETWORK
+    data_received..................: 247 MB 1.9 MB/s
+    data_sent......................: 12 MB  92 kB/s
+
+
+
+time="2026-12-17T02:25:48Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 803 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:49Z, last 2026-12-17T02:25:27Z)
+# 788 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:23:42Z, last 2026-12-17T02:25:27Z)
+# 96 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:24:05Z, last 2026-12-17T02:25:23Z)
+# 12 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:24:07Z, last 2026-12-17T02:25:14Z)

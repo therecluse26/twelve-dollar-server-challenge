@@ -241,6 +241,28 @@ section is committed before the batch runs. The main rounds' plan above is uncha
 - **The audit** reads Ssw's and L2sw's PHP settings with PHP's built-in server (`php -S`) and the entry's ini folder,
   since they don't run on FrankenPHP.
 
+## ReactPHP batch (added 2026-12-16, before it ran)
+
+Added after the Swoole batch, at the user's request: his ReactPHP entry is the challenge's highest-scoring PHP entry
+(30,000 users on the droplet) and the one his post's headline quotes, and the plan above left it out. This section is
+committed before the batch runs.
+
+- **Entries** (`bench/entries-react.conf`):
+  - Sre: `php-symfony-reactphp-gnugat`, unmodified. It passes `test/test.sh` 42/42.
+  - Ssw: `php-symfony-swoole-gnugat`, unmodified, as in the Swoole batch.
+  - S1: `php-symfony-gnugat`, unmodified, at its shipped setting (2 workers), as in the main rounds.
+- **What it shows**: Sre against Ssw and S1, the same Symfony application on its 3 servers, on the same pairs. Ssw ties
+  the batch to the Swoole batch, S1 to the main rounds.
+- **Plan**: the Swoole batch's (no worker sweep): tests, audit, saturation, fixed rate, score. 3 rounds in parallel,
+  one pair each. `run-all.sh` with `ENTRIES=entries-react.conf BATCH=react`. Results in `results/react/round-N/`.
+- **Harness**: a `symfony-react` kind, run as the Swoole kinds are (the PPA's PHP, Composer saved between installs).
+- **Budget**: about 2 hours a round, so 3 × 2 h × $0.435 ≈ $2.60, capped at $3.50 (`CAP_USD=3.5`). Spent before it:
+  about $10.13 (pilots $1.01, main rounds $5.80, the stopped Swoole run $0.74, the Swoole batch $2.58). The user
+  raised the total budget for it.
+- **Known limit**: Ssw, R1 and R2 stop near 50,000 users with CPU to spare. The servers' kernel counters show the
+  listen queue overflowing (about 200,000 times a round) and about 13,000 SYN retransmissions a round. Scores near
+  that limit may not rank entries; their saturated req/s and CPU per request still do.
+
 ## Pilots (before the scored rounds, not scored)
 
 Three pilot runs (shorter durations, S1, L1 and R2 measured; every entry tested and audited) tested the harness on

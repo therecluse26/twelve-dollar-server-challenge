@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=1.58s
+    ✗ 'p(99)<1000' p(99)=1.72s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=10.56%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 147443 1134.106014/s
+    checks_succeeded...: 89.43% 131860 out of 147443
+    checks_failed......: 10.56% 15583 out of 147443
+
+    ✗ feed 200
+      ↳  89% — ✓ 64419 / ✗ 7842
+    ✗ post 200
+      ↳  89% — ✓ 57782 / ✗ 6637
+    ✗ create 201
+      ↳  90% — ✓ 1140 / ✗ 118
+    ✗ like 200/201
+      ↳  89% — ✓ 8519 / ✗ 986
+
+    HTTP
+    http_req_duration..............: avg=764.71ms med=943.68ms p(95)=1.58s  p(99)=1.72s  max=1.75s 
+      { expected_response:true }...: avg=740.19ms med=933.64ms p(95)=1.58s  p(99)=1.72s  max=1.75s 
+    http_req_failed................: 10.56% 15583 out of 147443
+    http_reqs......................: 147443 1134.106014/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.72s   med=21.98s   p(95)=28.58s p(99)=30.84s max=36.26s
+    iterations.....................: 64377  495.176732/s
+    vus............................: 83     min=0               max=15000
+    vus_max........................: 15000  min=11626           max=15000
+
+    NETWORK
+    data_received..................: 277 MB 2.1 MB/s
+    data_sent......................: 14 MB  108 kB/s
+
+
+
+time="2026-12-17T02:18:03Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' have been crossed"
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 7842 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:15:59Z, last 2026-12-17T02:17:42Z)
+# 6637 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:16:02Z, last 2026-12-17T02:17:43Z)
+# 986 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:16:13Z, last 2026-12-17T02:17:37Z)
+# 118 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:16:15Z, last 2026-12-17T02:17:37Z)

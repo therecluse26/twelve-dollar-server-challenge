@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=1.47s
+    ✗ 'p(99)<1000' p(99)=1.63s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=10.21%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 148162 1139.605186/s
+    checks_succeeded...: 89.78% 133020 out of 148162
+    checks_failed......: 10.21% 15142 out of 148162
+
+    ✗ feed 200
+      ↳  89% — ✓ 64832 / ✗ 7551
+    ✗ post 200
+      ↳  90% — ✓ 58375 / ✗ 6457
+    ✗ like 200/201
+      ↳  89% — ✓ 8635 / ✗ 1003
+    ✗ create 201
+      ↳  89% — ✓ 1178 / ✗ 131
+
+    HTTP
+    http_req_duration..............: avg=719.29ms med=865.82ms p(95)=1.47s  p(99)=1.63s  max=1.67s 
+      { expected_response:true }...: avg=695.7ms  med=853.87ms p(95)=1.46s  p(99)=1.63s  max=1.67s 
+    http_req_failed................: 10.21% 15142 out of 148162
+    http_reqs......................: 148162 1139.605186/s
+
+    EXECUTION
+    iteration_duration.............: avg=20.69s   med=21.9s    p(95)=28.51s p(99)=30.68s max=37.41s
+    iterations.....................: 64614  496.986066/s
+    vus............................: 58     min=0               max=15000
+    vus_max........................: 15000  min=10848           max=15000
+
+    NETWORK
+    data_received..................: 279 MB 2.1 MB/s
+    data_sent......................: 14 MB  109 kB/s
+
+
+
+time="2026-12-17T02:15:57Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' have been crossed"
+
+# "Request Failed" warnings, counted by kind (bench/aws/orchestrate.py squash_k6_log)
+# 7551 x Get \"http://IP/feed\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:13:54Z, last 2026-12-17T02:15:38Z)
+# 6457 x Get \"http://IP/posts/ID\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:13:56Z, last 2026-12-17T02:15:38Z)
+# 1003 x Post \"http://IP/posts/ID/like\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:14:02Z, last 2026-12-17T02:15:41Z)
+# 131 x Post \"http://IP/posts\": read tcp IP->IP: read: connection reset by peer (first 2026-12-17T02:14:12Z, last 2026-12-17T02:15:26Z)
