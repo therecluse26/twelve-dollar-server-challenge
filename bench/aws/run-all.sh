@@ -18,6 +18,8 @@ PILOT="${PILOT:-0}" ROUNDS="${ROUNDS:-3}" FIRST_ROUND="${FIRST_ROUND:-1}"
 # ENTRIES: the entry list under bench/ (sent to the instances as bench/entries.conf). BATCH: results go to
 # results/<BATCH>/round-N instead of results/round-N.
 ENTRIES="${ENTRIES:-entries.conf}" BATCH="${BATCH:-}"
+# SKIP: phases the batch leaves out, comma-separated (orchestrate.py --skip): rate, score
+SKIP="${SKIP:-}"
 RESDIR="$ROOT/results${BATCH:+/$BATCH}"
 K6_VERSION=2.4.0 K6_SHA256=5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87
 [ "$PILOT" = 1 ] && ROUNDS=1
@@ -56,7 +58,7 @@ ENTRY_DIRS=($(awk '!/^#/ && NF { print "submissions/" $2 }' "bench/$ENTRIES"))
 git ls-files --cached --others --exclude-standard -z -- bench seed test schema.sql SPEC.md README.md METHODOLOGY.md "${ENTRY_DIRS[@]}" \
   | { if [ "$ENTRIES" = entries.conf ]; then cat; else grep -zv '^bench/entries\.conf$'; fi; } \
   | tar --null -T - --transform "s#^bench/${ENTRIES//./\\.}\$#bench/entries.conf#" -czf "$WORK/repo.tgz"
-log "run $RUN_ID: commit $COMMIT ($DIRTY), rounds $FIRST_ROUND..$((FIRST_ROUND + ROUNDS - 1)), pilot=$PILOT, entries $ENTRIES, batch ${BATCH:-main}, server $SERVER_MARKET, k6 $K6_MARKET"
+log "run $RUN_ID: commit $COMMIT ($DIRTY), rounds $FIRST_ROUND..$((FIRST_ROUND + ROUNDS - 1)), pilot=$PILOT, entries $ENTRIES, batch ${BATCH:-main}, skip ${SKIP:-none}, server $SERVER_MARKET, k6 $K6_MARKET"
 
 # ------------------------------------------------------------------ network, key, AMI
 MYIP="$(curl -fsS --retry 5 --retry-all-errors https://checkip.amazonaws.com)"
@@ -154,7 +156,7 @@ for r in "${!SRV[@]}"; do
     sudo chown -R ubuntu /srv/bench"
   OUTDIR=/srv/bench/results/round-$r; [ "$PILOT" = 1 ] && OUTDIR=/srv/bench/results/pilot
   # A plain background command (not a list), all its streams redirected: the SSH session can close at once
-  ssh_ "$kip" "ulimit -n \$(ulimit -Hn); cd /srv/bench; nohup python3 -u repo/bench/aws/orchestrate.py --round $r --server $spriv --key /home/ubuntu/key.pem --out $OUTDIR --local-ips $kips $([ "$PILOT" = 1 ] && echo --pilot) > /srv/bench/orchestrate-$r.log 2>&1 < /dev/null &"
+  ssh_ "$kip" "ulimit -n \$(ulimit -Hn); cd /srv/bench; nohup python3 -u repo/bench/aws/orchestrate.py --round $r --server $spriv --key /home/ubuntu/key.pem --out $OUTDIR --local-ips $kips $([ "$PILOT" = 1 ] && echo --pilot) ${SKIP:+--skip $SKIP} > /srv/bench/orchestrate-$r.log 2>&1 < /dev/null &"
   log "round $r: orchestrator started (server $sip / $spriv, k6 $kip, k6 IPs $kips)"
 done
 

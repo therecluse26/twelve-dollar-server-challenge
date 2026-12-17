@@ -23,7 +23,7 @@ SERVER = {'S1': 'FrankenPHP', 'S1*': 'FrankenPHP', 'S2': 'FrankenPHP', 'L0': 'Fr
 
 
 def rounds():
-    for batch, base in (('main', ROOT / 'results'), ('swoole', ROOT / 'results' / 'swoole'), ('react', ROOT / 'results' / 'react')):
+    for batch, base in (('main', ROOT / 'results'), ('swoole', ROOT / 'results' / 'swoole'), ('react', ROOT / 'results' / 'react'), ('h2h', ROOT / 'results' / 'h2h')):
         for d in sorted(base.glob('round-*')):
             if (d / 'runs.jsonl').exists():
                 yield batch, int(d.name.split('-')[1]), d

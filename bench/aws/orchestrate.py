@@ -2,7 +2,7 @@
 """One round of the benchmark (METHODOLOGY.md), run on the k6 box. Drives the server over SSH (server.sh), runs k6
 locally, and writes everything to OUT (results/round-N/).
 
-    orchestrate.py --round N --server IP --key KEY --out DIR [--local-ips a,b,c] [--pilot]
+    orchestrate.py --round N --server IP --key KEY --out DIR [--local-ips a,b,c] [--pilot] [--skip rate,score]
 
 --pilot: an unscored check of the harness (fewer entries, short runs). Its results go to results/pilot/.
 """
@@ -34,12 +34,15 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--local-ips', default='')
 ap.add_argument('--pilot', action='store_true')
 ap.add_argument('--skip-setup', action='store_true')
+# Phases a batch leaves out (METHODOLOGY.md names them per batch): rate, score
+ap.add_argument('--skip', default='')
 args = ap.parse_args()
 OUT = Path(args.out)
 OUT.mkdir(parents=True, exist_ok=True)
 for d in ('k6', 'audit', 'logs'):
     (OUT / d).mkdir(exist_ok=True)
 BASE_URL = f'http://{args.server}'
+SKIP = set(filter(None, args.skip.split(',')))
 T0 = time.time()
 
 # Durations (METHODOLOGY.md); the pilot only checks that every step works
@@ -326,7 +329,7 @@ for e in shuffled('saturation'):
             log(f'{label} FAILED: {ex}')
 
 # ---------------------------------------------------------------- latency at a fixed rate
-if sat32:
+if sat32 and 'rate' not in SKIP:
     rate = round(0.5 * min(sat32.values()))
     (OUT / 'rate.json').write_text(json.dumps({'rps': rate, 'from_sat32': sat32}, indent=2))
     for e in shuffled('fixed-rate'):
@@ -377,7 +380,7 @@ def load_step(e, users, kind, warm=False):
 
 
 scores = {}
-for e in shuffled('score'):
+for e in ([] if 'score' in SKIP else shuffled('score')):
     est = sat32.get(e['name'], 0) / REQ_PER_USER
     start = 2500
     while start * 2 <= est / 2 and start * 2 <= MAX_USERS:

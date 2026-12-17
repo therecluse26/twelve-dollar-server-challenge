@@ -263,6 +263,26 @@ committed before the batch runs.
   listen queue overflowing (about 200,000 times a round) and about 13,000 SYN retransmissions a round. Scores near
   that limit may not rank entries; their saturated req/s and CPU per request still do.
 
+## Head-to-head batch (added 2026-12-17, before it ran)
+
+Added at the user's request, to test the result that his ReactPHP entry (Sre) uses less CPU per request than his
+Laravel Rust entry (R1). Sre ran in the ReactPHP batch, and R1 and R2 in the main rounds, so on different pairs. The
+batches' anchor entries agree within 5%. That is close to Sre's 7% gap to R2, so the comparison needs the same pairs.
+This section is committed before the batch runs.
+
+- **Entries** (`bench/entries-h2h.conf`): R1 (`rust-laravel-gnugat`, unmodified), R2
+  (`rust-laravel-rawsql-therecluse26`, as in the main rounds) and Sre (`php-symfony-reactphp-gnugat`, unmodified).
+- **What it shows**: their saturated req/s and CPU per request on the same pairs. The question it answers: which of
+  the 3 uses the least CPU per request, and by how much.
+- **Plan**: tests, audit and saturation (32 and 64 VUs), as in the other batches. No fixed-rate runs and no score
+  search (`SKIP=rate,score`): the 3 entries' scores sit at the shared limit near 50,000 users and don't rank them
+  (see the ReactPHP batch's known limit). 3 rounds in parallel, one pair each. `run-all.sh` with
+  `ENTRIES=entries-h2h.conf BATCH=h2h SKIP=rate,score`. Results in `results/h2h/round-N/`.
+- **Budget**: about 40 minutes (setup with 2 Rust builds about 20, saturation about 14), so 40/60 h × $1.305/h ≈
+  $0.87. Capped at $1.08 (`CAP_USD=1.08`), the rest of the budget; each instance also stops after 1 hour
+  (`MAX_HOURS=1`). Spent before it: about $12.52.
+- **Not a score**: this batch gives no challenge score. The scores stay those of the earlier batches.
+
 ## Pilots (before the scored rounds, not scored)
 
 Three pilot runs (shorter durations, S1, L1 and R2 measured; every entry tested and audited) tested the harness on

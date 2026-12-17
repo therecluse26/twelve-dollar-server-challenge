@@ -73,7 +73,6 @@ R = {r: runs(r) for r in rounds}
 
 # ------------------------------------------------------------------ score
 scores = {r: load(r, 'scores.json') for r in rounds}
-out.append('## The challenge score (users passing the 5-minute hold)\n')
 rows, flags = [], []
 for e in [e for e in ORDER if any(e in scores[r] for r in rounds)]:
     vals = [scores[r].get(e, {}).get('score') for r in rounds]
@@ -87,8 +86,10 @@ for e in [e for e in ORDER if any(e in scores[r] for r in rounds)]:
     rows.append([NAMES[e], med + (' (≥ cap)' if capped else ''), lo, hi] + [fmt(v) for v in vals]
                 + [mmm([x.get('rps') for x in conf])[0], pct(mmm([x.get('server_cpu_pct') for x in conf])[0]),
                    mmm([x['memory_peak_bytes'] / 2**20 if x.get('memory_peak_bytes') else None for x in conf])[0]])
-out.append(table(['Entry', 'Median', 'Min', 'Max'] + RN + ['req/s at the score', 'server CPU at the score',
-                                                           'peak memory MiB at the score'], rows))
+if rows:  # a batch without the score phase has none
+    out.append('## The challenge score (users passing the 5-minute hold)\n')
+    out.append(table(['Entry', 'Median', 'Min', 'Max'] + RN + ['req/s at the score', 'server CPU at the score',
+                                                               'peak memory MiB at the score'], rows))
 
 # ------------------------------------------------------------------ saturation
 out.append('\n## Saturated throughput (bench/sat.js, no think time, 90 s measured)\n')
@@ -123,18 +124,19 @@ out.append(table(['Entry', 'CPU µs/request (median)', 'range', 'server CPU use'
                  rows))
 
 # ------------------------------------------------------------------ fixed rate
-out.append('\n## Latency at a fixed request rate (bench/rate.js, 2 minutes)\n')
-rates = [load(r, 'rate.json').get('rps') for r in rounds]
-out.append('Rate per round (50% of the slowest entry\'s saturated req/s at 32 VUs): '
-           + ', '.join(f'{n}: {fmt(v)} req/s' for n, v in zip(RN, rates)) + '\n')
-rows = []
-for e in entries_present('rate'):
-    recs = [next((x for x in R[r] if x['kind'] == 'rate' and x['entry'] == e), None) for r in rounds]
-    g = lambda k: mmm([x[k] if x else None for x in recs], 1)
-    rows.append([NAMES[e], g('p50')[0], g('p95')[0], f"{g('p95')[1]}–{g('p95')[2]}", g('p99')[0],
-                 f"{g('p99')[1]}–{g('p99')[2]}", pct(mmm([100 * x['failed_rate'] if x else None for x in recs], 2)[0]),
-                 g('rps')[0]])
-out.append(table(['Entry', 'p50 ms', 'p95 ms', 'p95 range', 'p99 ms', 'p99 range', 'errors', 'achieved req/s'], rows))
+if entries_present('rate'):  # a batch without the fixed-rate phase has none
+    out.append('\n## Latency at a fixed request rate (bench/rate.js, 2 minutes)\n')
+    rates = [load(r, 'rate.json').get('rps') for r in rounds]
+    out.append('Rate per round (50% of the slowest entry\'s saturated req/s at 32 VUs): '
+               + ', '.join(f'{n}: {fmt(v)} req/s' for n, v in zip(RN, rates)) + '\n')
+    rows = []
+    for e in entries_present('rate'):
+        recs = [next((x for x in R[r] if x['kind'] == 'rate' and x['entry'] == e), None) for r in rounds]
+        g = lambda k: mmm([x[k] if x else None for x in recs], 1)
+        rows.append([NAMES[e], g('p50')[0], g('p95')[0], f"{g('p95')[1]}–{g('p95')[2]}", g('p99')[0],
+                     f"{g('p99')[1]}–{g('p99')[2]}", pct(mmm([100 * x['failed_rate'] if x else None for x in recs], 2)[0]),
+                     g('rps')[0]])
+    out.append(table(['Entry', 'p50 ms', 'p95 ms', 'p95 range', 'p99 ms', 'p99 range', 'errors', 'achieved req/s'], rows))
 
 # ------------------------------------------------------------------ worker sweep
 rows = []
@@ -150,15 +152,16 @@ if rows:  # a batch without a sweep has none
     out.append(table(['Entry', 'Round', '1 worker', '2 workers', '4 workers', 'best'], rows))
 
 # ------------------------------------------------------------------ search steps
-out.append('\n## Score search steps (users: pass or FAIL)\n')
-rows = []
-for e in [e for e in ORDER if any(e in scores[r] for r in rounds)]:
-    for r, n in zip(rounds, RN):
-        s = scores[r].get(e)
-        if s:
-            steps = ', '.join(f"{u:,} {'pass' if ok else ('FAIL' if ok is False else 'error')}" for u, ok in s['search'])
-            rows.append([NAMES[e], n, steps, fmt(s['score']), s['confirm_tries']])
-out.append(table(['Entry', 'Round', 'Search steps', 'Score', 'Confirm runs'], rows))
+if any(scores[r] for r in rounds):  # a batch without the score phase has none
+    out.append('\n## Score search steps (users: pass or FAIL)\n')
+    rows = []
+    for e in [e for e in ORDER if any(e in scores[r] for r in rounds)]:
+        for r, n in zip(rounds, RN):
+            s = scores[r].get(e)
+            if s:
+                steps = ', '.join(f"{u:,} {'pass' if ok else ('FAIL' if ok is False else 'error')}" for u, ok in s['search'])
+                rows.append([NAMES[e], n, steps, fmt(s['score']), s['confirm_tries']])
+    out.append(table(['Entry', 'Round', 'Search steps', 'Score', 'Confirm runs'], rows))
 
 # ------------------------------------------------------------------ validity
 out.append('\n## Validity checks\n')
