@@ -3,4 +3,4 @@ S1,php-symfony-gnugat,#338,19000,1863,yes
 L0,php-laravel-gnugat,#603,2500,246,yes
 R1,rust-laravel-gnugat,#604,22000,2165,yes
 Ssw,php-symfony-swoole-gnugat,#615,28000,2726,swoole batch
-SR,php-symfony-reactphp-gnugat,#616,30000,2946,no
+Sre,php-symfony-reactphp-gnugat,#616,30000,2946,react batch
