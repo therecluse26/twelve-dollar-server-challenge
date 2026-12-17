@@ -1,0 +1,4 @@
+entry,name,own_code_pct,sqlite_pct,sql_compile_pct,kernel_pct,libc_pct,syscalls_per_req,pread_per_req,futex_per_req,fcntl_per_req
+R2,"Laravel Rust, raw SQL",18.5,39.2,9.4,27.4,13.8,10.04,4.27,1.52,1.55
+Sre,Symfony on ReactPHP (his),56.5,20.0,0.0,19.3,3.3,6.78,0.01,0,2.29
+R1,"Laravel Rust, ORM (his)",34.7,12.2,0.0,32.4,19.5,13.23,3.35,3.66,3.64
